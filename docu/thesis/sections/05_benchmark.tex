@@ -1,44 +1,31 @@
 \section{Systematic Evaluation} \label{sec:eval}
-
 Before we start evaluating the optimal object avoidance motion generator, a test setup is required to evaluate the performance of our solution.
 In \cref{sec:introduction:comparability} we showed the inconsistency of test setups for a selection of state of the art controllers.
+To overcome this issue we are proposing the following test and benchmark setup.
+\par
+First we are identifying required properties of such a setup and constructing it around those (\cref{sec:eval:setup}).
+During this process we develop a method to select uniformly spaced starting positions.
+A spread of suitable launch velocities is implicitly calculated to avoid oversaturated focus points (\cref{sec:eval:algo}).
+\\
+The resulting method is than used to benchmark the \textit{Neo} method from \cref{sec:neo} and measure a success rate for the defined setup (\cref{sec:eval:algo}).
+From the information gathered in this tests we identify limitations for our robot motion generator setup.
+Additionally, we are able to extract four motion classes that are mainly generated to avoid approaching objects (\cref{sec:eval:app:motionClasses}).
 
 \subsection{Benchmark Definition} \label{sec:eval:setup}
-These encapsulate a full pipeline, spanning object detection, tracking, motion generation and execution.
-An isolated evaluation of the most important component, the motion generation, is therefore difficult to achieve.
-\\
-Systems like {PAC-MAN} \cite{yang_2026} are tested in real world or physics simulations.
-Gazebo \cite{koenig_2004} or \acrfull{mujoco} \cite{todorov_2012} are two examples for such physical simulations.
-A motion generation focused analysis of complete black-box controllers therefore always includes simulation errors.
-As these physics simulations are approximations of the real-world, they model it in different ways and introduce errors for different use cases.
-A great showcase of these differences are the contact formulations.
-Gazebo allows for multiple physics engines, but comes by default with \acrfull{dart} \cite{lee_2018}.
-\acrshort{dart} models contacts and collisions using an implicit time-stepping, velocity-based \acrfull{lcp} formulation.
-In contrast \acrshort{mujoco} employs a non-complementary method, which turns it into a convex optimization problem.
-So Gazebo has a rigid contact model, while \acrshort{mujoco} uses spring-damper systems as contact models \cite{lee_2018} \cite{todorov_2012}.
-These fundamental differences remind us again that there is no such thing as a ground-truth in physics simulation and we should avoid evaluating with a single simulation.
-As our work focuses on the collision avoidance motion generation we cut out all other components and evaluate solely if the motion generator finds a suitable joint trajectory.
-\\
-The resulting motions can later be executed with a suitable whole-body controller in a physics simulation or the real-world.
-However, this would also include the errors of the chosen whole-body controller and possibly simulation.
-\par
-Our evaluation uses Karl Hupplers five characteristics of a good benchmark to derive properties our collision avoidance test setup has to implement.
-From those we formulate requirements towards the start velocity, position and impact surface.
-\\
-These lead to the problem of uniformly sampling an ellipsoid, which is our selected impact surface.
-The next section describes the impact location sampling process. (\cref{sec:eval:sampling})
-With the impact locations in place, we present the full algorithm, including the calculation of object velocities and start locations in \cref{sec:eval:algo}.
-\\
-We conclude with an extension towards spline-based trajectories in \cref{sec:eval:extension}.
-
+% Our evaluation uses Karl Hupplers five characteristics of a good benchmark to derive properties our collision avoidance test setup has to implement.
+% From those we formulate requirements towards the start velocity, position and impact surface.
+% \\
+% These lead to the problem of uniformly sampling an ellipsoid, which is our selected impact surface.
+% The next section describes the impact location sampling process. (\cref{sec:eval:sampling})
+% With the impact locations in place, we present the full algorithm, including the calculation of object velocities and start locations in \cref{sec:eval:algo}.
+%
 Our benchmark consists of multiple independent runs, where a single object approaches the robot.
 The object is on a defined trajectory, targeted towards an impact location on the robot.
 For our work we stick to linear object trajectories with constant velocity.
 \\
 A more complex definition of trajectories is also possible, however this would require small adjustments to the start position calculations.
-An extension towards spline-based trajectories is described in \cref{sec:eval:extension}.
-% \par
-\paragraph{Required Benchmark Properties} \label{par:eval:setup:properties}
+
+\subsubsection{Required Benchmark Properties} \label{sec:eval:setup:properties}
 First we are deriving the necessary properties of a suitable benchmark setup.
 "The Art of Building a Good Benchmark" \cite{huppler_2009} from Karl Huppler, mentions five characteristics: \textit{relevance}, \textit{repeatability}, \textit{fairness}, \textit{verifiability}, \textit{economicalness}, which need to be balanced in order to build a good benchmark.
 While Hupplers characteristics are formulated for computer systems, we can use them to identify properties for our benchmark.
@@ -48,8 +35,8 @@ One of the common metrics in this field is success rate \cite{yang_2026,zhang_20
 \\
 To produce a success rate that truthfully reflects the strength and weaknesses of the motion generator for a specific robot a \textit{verifiable} setup is required.
 In our context, \textit{verifiable} boils down to a testing method, which tests a range of collision avoidance scenarios, where the object approaches the robot from vastly different angles and covers various impact locations.
-% Imagine a humanoid in its default upright standing pose.
-% The method has to test impacts on the whole upper body surface with vastly differing impact angles.
+Imagine a humanoid in its default upright standing pose.
+An example would be a method, that has to test impacts on the whole upper body surface with vastly differing impact angles, so no focused areas like the head or center body are formed.
 \\
 \textit{Repeatable} is in our case straightforward.
 The benchmark should always result in the same success rate, when the generator itself is deterministic.
@@ -59,26 +46,25 @@ In general this is the weakest requirement, as long as it scales reasonably with
 \\
 The last property is derived from \textit{fairness}.
 Each evasion motion generator has to be able to perform on an even playing field.
-This is another argument, why we are evaluating the existence of a found motion instead of executing it in a physics simulation.
-Our evaluation consequently relies on the motion generators to implement a feasibility constraint and report the nonexistence avoidance motions.
+This means either solely evaluating the path planning component, providing an unknown simulation for all methods or deploying on different robots.
 \par
 In summary our benchmark has to use runs, which are equally important, so that the success rate is \textit{verifiable}, while providing \textit{fairness}.
 It should also be able to handle high and low amounts of test runs to accommodate for \textit{economicalness}.
 
-\paragraph{Start Velocity, Position and Impact Surface} \label{par:eval:setup:velPosImpact}
+\subsubsection{Start Velocity, Position and Impact Surface} \label{section:eval:setup:velPosImpact}
 The user of the benchmark has to select the impact surface $\mathcal I$, amount of objects $n_p$, time of flight $T_f$ and distance $d$ from start point to impact surface.
-Start velocities $\bm v_i$ and impact locations are than calculated for each run $i$.
+Start velocities $\bm v_i$ and impact locations $\bm p_{i,\mathcal I}$ are than calculated for each run $i$.
 \par
 To construct a \textit{verifiable} and \textit{relevant} benchmark from multiple single collision avoidance checks, all of them have to be equally important.
 As a result every run needs to test a separate ability of the robot motion generator combination.
 If runs are hitting similar impact locations or meet in a single focal point, the benchmark is weighting these areas stronger, as every run is equally weighted into the success rate.
 \\
-The solution is to sample uniformly spaced locations $\bm p_i^\mathcal I$ on the impact surface $\mathcal I$.
+The solution is to sample uniformly spaced locations $\bm p_{i,\mathcal I}$ on the impact surface $\mathcal I$.
 Normals $\bm n_i$ at the impact locations than define the impact direction.
 In order to avoid creating focal points for the object trajectories an ellipsoid can be used.
 Ellipsoids normal vectors meet in a focal cone instead of a single focal point \cite{staude_1886}, which concludes in an even penetration of the volume.
 \par
-Our use case is morpheus standing evasion, which results in an impact surface that is fitted around the torso.
+Our use case is bipedal standing evasion, which results in an impact surface that is fitted around the torso.
 It is however, also possible, to place the impact surface on other parts of the robot to evaluate collision avoidance abilities.
 An example would be an impact surface at the lower leg for near ground level threat scenarios.
 \\
@@ -92,11 +78,11 @@ As \cref{fig:eval:setup:velPosImpact:cuf-off} display, we define two vertical cu
 These enable the user to remove steep angles from the benchmark execution and puts the focus on horizontally approaching threats.
 \\
 The next section describes the impact location sampling on top of our impact surface.
-Abstractly speaking, we are therefore formulating a method to uniformly sample $n_p$ points $\bm p_i^\mathcal I$ on an ellipsoid ring $\mathcal I$, which is characterized by the ellipsoid radius $\bm r_\mathcal{I}$ and cut-offs $\underline z$, $\overline z$.
+Abstractly speaking, we are therefore formulating a method to uniformly sample $n_p$ points $\bm p_{i,\mathcal I}$ on an ellipsoid ring $\mathcal I$, which is characterized by the ellipsoid radius $\bm r_\mathcal{I}$ and cut-offs $\underline z$, $\overline z$.
 The following sections present our uniform ellipsoid sampling algorithm.
 
 \subsubsection{Ellipsoid Sampling} \label{sec:eval:sampling}
-\begin{figure}
+\begin{figure}[h]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/05_benchmark/gonzalez/comparison.pdf}
   \caption{Comparison between Latitude-longitude lattices (top) and Fibonacci lattice (bottom) from Gonz{'a}lez 2010 \cite{gonzalez_2010}.}
@@ -147,27 +133,28 @@ For low sample sizes, those methods show overpowering noise and therefore are no
 This can be seen in \cref{fig:eval:sampling:compare:rejection:low,fig:eval:sampling:compare:rejection:high} were, we display the uniformity of gradient rejection sampling for $10^2$ and $10^8$ samples.
 We can see the noise vanishing for high sample sizes, while dominating the resulting uniformity in \cref{fig:eval:sampling:compare:rejection:low}.
 In comparison sampling with Fibonacci lattices on a unit sphere and than transforming to an ellipsoid, achieves good results for low sample sizes, while introducing non uniformity for high samples (\cref{fig:eval:sampling:compare:fibonacci:low,fig:eval:sampling:compare:fibonacci:high}).
-To quantify uniformity we used the in Marples et al. 2024 \cite{marples_2024} defined points per segment metric.
-\todo[inline]{describe area weighted \acrshort{rsd}}
-\begin{figure}
-  \centering
-  \includegraphics[width=0.4\textwidth]{figures/05_benchmark/marples/segments.pdf}
-  \caption{
-  This figure from Marples et al. 2024 \cite{marples_2024} displays their segment definition for setting a quantifiable uniformity metric.
-}
-  \label{fig:eval:sampling:uniformitySegments}
-\end{figure}
-Segments are defined like shown in \cref{fig:eval:sampling:uniformitySegments}, which was taken from Marples et al. 2024 \cite{marples_2024}.
-For the comparison and noise analysis in \cref{fig:eval:sampling:compare} we used $\Delta  \theta = \SI{1}{\deg}$ and $\Delta  \Phi = \SI{1}{\deg}$.
+% To quantify uniformity we used the in Marples et al. 2024 \cite{marples_2024} defined points per segment metric.
+% \todo[inline]{describe area weighted \acrshort{rsd}}
+%
+% \begin{figure}
+%   \centering
+%   \includegraphics[width=0.4\textwidth]{figures/05_benchmark/marples/segments.pdf}
+%   \caption{
+%   This figure from Marples et al. 2024 \cite{marples_2024} displays their segment definition for setting a quantifiable uniformity metric.
+% }
+%   \label{fig:eval:sampling:uniformitySegments}
+% \end{figure}
+% Segments are defined like shown in \cref{fig:eval:sampling:uniformitySegments}, which was taken from Marples et al. 2024 \cite{marples_2024}.
+% For the comparison and noise analysis in \cref{fig:eval:sampling:compare} we used $\Delta  \theta = \SI{1}{\deg}$ and $\Delta  \Phi = \SI{1}{\deg}$.
 \par
-We propose a combination of Fibonacci Lattices \cite{gonzalez_2010} with the optimization strategy of the well-known Thomson Problem \cite{thomson_1904}, to achieve a uniform sampling technique, that is also valid for small sample sizes.
+We propose a combination of Fibonacci Lattices \cite{gonzalez_2010} stratified by a repellent potential, similar to an electrostatic potential \cite{thomson_1904}, to achieve a uniform sampling technique, that is also valid for small sample sizes.
 First our sampling places points on a sphere with the Fibonacci lattice strategy, which is described in \cref{sec:eval:sampling:fibonacci}.
 The sphere is than stretched to an ellipsoid.
 After transformation the points on the ellipsoid are not uniformly spaced anymore.
 However, as they are still roughly placed in the correct spot, we use them as starting points for our optimization (\cref{sec:eval:sampling:thomson}).
 
 \paragraph{Fibonacci Lattices} \label{sec:eval:sampling:fibonacci}
-\begin{figure}
+\begin{figure}[h]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/05_benchmark/gonzalez/algorithm.pdf}
   \caption{
@@ -197,16 +184,16 @@ For a typical humanoid upper body, the hull ellipsoid is stretched upwards and c
 Because of the cut-offs in \cref{fig:eval:setup:velPosImpact:cuf-off}, we ignore the high error regions at the top and bottom.
 The horizontal compression, however, introduces clumping of points at the sides of the robot, while fewer points are found at the front and back.
 \\
-We trim down both errors by applying optimization, which is also used to solve the Thomson problem \cite{thomson_1904} or also known as electrons on a sphere problem.
-The solution in Dolan et al. 2004 \cite{dolan_2004} minimizes the electrostatic potential energy, which results in an even spread of electrons across the unit sphere.
-In our case it maximizes the accumulated inter-point distances for impact locations $\bm p_i^\mathcal I$ between the upper $\overline z$ and lower ring cut-off $\underline z$ on our ellipsoid impact surface.
-\Cref{eq:eval:sampling:thomson} is the adapted formulation for the point count $n_p$.
+We trim down both errors by optimizing the inter-point distance.
+A similar formulation can be found in Dolan et al. 2004 \cite{dolan_2004} to minimize the electrostatic potential energy on a sphere between electrons.
+In our case it maximizes the accumulated inter-point distances for impact locations $\bm p_{i,\mathcal I}$ between the upper $\overline z$ and lower ring cut-off $\underline z$ on our ellipsoid impact surface.
+The adapted formulation for a point count $n_p$ on an ellipsoid ring reads as follows:
 \begin{subequations}
 \label{eq:eval:sampling:thomson}
   \begin{align}
-    \min_{\bm p} \sum^{n_p-1}_{i=1} \sum^{n_p}_{j=i+1} & \frac{1}{\|\bm p_i^{\mathcal I}- \bm p_j^{\mathcal I}\|_2} & \label{eq:eval:thomson:obj} \\
-  \text{s.t.} \qquad \left|\left|\frac{\bm p_i^\mathcal I}{\bm r}\right|\right|_2^2 & = 1 & \forall i \in \left[ 1, n_p \right] \label{eq:eval:thomson:ellipsoid} \\
-\overline z \leq \bm e_3^T \cdot p_i^{\mathcal I} & \leq \underline z &  \forall i \in \left[ 1, n_p \right] \label{eq:eval:thomson:cut}
+    \min_{\bm p} \sum^{n_p-1}_{i=1} \sum^{n_p}_{j=i+1} & \frac{1}{\|\bm p_{i,\mathcal I}- \bm p_{j,\mathcal I}\|_2} & \label{eq:eval:thomson:obj} \\
+  \text{s.t.} \qquad \left|\left|\frac{\bm p_{i,\mathcal I}}{\bm r}\right|\right|_2^2 & = 1 & \forall i \in \left[ 1, n_p \right] \label{eq:eval:thomson:ellipsoid} \\
+\overline z \leq \bm p_{i,\mathcal I}|_z & \leq \underline z &  \forall i \in \left[ 1, n_p \right] \label{eq:eval:thomson:cut}
   \end{align}
 \end{subequations}
 We adjusted the formulation from Dolan et al. 2004 \cite{dolan_2004} to \cref{eq:eval:sampling:thomson} with an additional cut-off constraint (\cref{eq:eval:thomson:cut}) and reparametrization (\cref{eq:eval:thomson:ellipsoid}). \\
@@ -215,7 +202,7 @@ In order to produce a reproducible sampling, the optimization algorithm has a fi
 NLopt \cite{NLopt}, with its implementation of the \acrshort{slsqp} \cite{kraft_1994} solver, was chosen for solving \cref{eq:eval:sampling:thomson}.
 
 \paragraph{Resulting Sampling Algorithm} \label{sec:eval:sampling:algo}
-We proposed an ellipsoid sampling algorithm to produces a uniform spread of points $\bm p_i^\mathcal I$ across the chosen impact ellipsoid surface $\mathcal I$.
+We proposed an ellipsoid sampling algorithm to produces a uniform spread of points $\bm p_{i,\mathcal I}$ across the chosen impact ellipsoid surface $\mathcal I$.
 \\
 \begin{figure}
   \centering
@@ -237,7 +224,7 @@ We proposed an ellipsoid sampling algorithm to produces a uniform spread of poin
     \label{fig:eval:sampling:overview:thomson}
   \end{subfigure}
   \caption{
-  To compute impact locations $\bm p_i^\mathcal I$ on the surface $\mathcal I$, we first sample on a unit sphere, using Fibonacci lattices (a).
+    To compute impact locations $\bm p_{i,\mathcal I}$ on the surface $\mathcal I$, we first sample on a unit sphere, using Fibonacci lattices (a).
   Afterwards we reparameterize the unit sphere with the ellipsoid radius $\bm r$ (b).
   The impact locations are not uniformly spread on the impact surface anymore.
   We apply an optimization strategy that is also used to solve the Thomson problem and restore the uniformity of the samples.
@@ -253,11 +240,11 @@ We extended Dolans optimization with an ellipsoid constraint and cut-off limitat
 The full optimization can be found in \cref{eq:eval:sampling:thomson}.
 For the implementation NLopt \cite{NLopt}, with its implementation of the \acrshort{slsqp} \cite{kraft_1994} solver, was chosen.
 \\
-Next up we present the complete benchmark algorithm of which the previous section is the core part.
+Next up we present the complete benchmark algorithm of which the previous section is a core part.
 
-\subsubsection{Algorithm Structure} \label{sec:eval:algo}
+\subsubsection{Resulting Benchmark} \label{sec:eval:algo}
 We derived an ellipsoid sampling method, which is able to select uniformly on low sample counts.
-It is used to extract $n_p$ impact locations $\bm p_i^\mathcal I$ from the user defined surface $\mathcal I$.
+It is used to extract $n_p$ impact locations $\bm p_{i,\mathcal I}$ from the user defined surface $\mathcal I$.
 \begin{figure}
   \centering
   \begin{subfigure}[b]{0.45\textwidth}
@@ -295,21 +282,47 @@ It is used to extract $n_p$ impact locations $\bm p_i^\mathcal I$ from the user 
 The impact surface was chosen to cover the upper body and head area with a dense grid.
 We cut the surface on the top and bottom to primarily test for horizontally approaching objects.
 \par
-From the sampled impact locations we are able to derive velocities $\bm v$ and $\bm p_i^0$.
-In \cref{fig:eval:algoStructure:impactArea} object start positions $\bm p_i^0$ are marked as blue points.
-The distance $d$ between impact location $\bm p_i^\mathcal I$ and $\bm p_i^0$ is set by the user to control the trajectory.
+From the sampled impact locations we are able to derive velocities $\bm v$ and $\bm p_{i,0}$.
+In \cref{fig:eval:algoStructure:impactArea} object start positions $\bm p_{i,0}$ are marked as blue points.
+The distance $d$ between impact location $\bm p_{i,\mathcal I}$ and $\bm p_{i,0}$ (blue points in \cref{fig:eval:algoStructure:impactArea}) is set by the user to control the trajectory.
 % start position p_0 based on d
 Velocities are in the direction of surface normals $\bm n_i$.
 % velocity magnitude based on d
-\par
+The last step is to execute and record the independent runs.
 % motion generation and success rate calculation
+From this data we can not only get the success rate for a given scenario, but also analyse the shortcomings of a method during development.
+\\
+The benchmark can be summarize in the following steps:
+\begin{enumerate}
+  \item select impact hule $\mathcal I$, start to impact distance $d$ and sample count $n_p$
+  \item sample impact locations $\bm p_{i,\mathcal I}$
+  \item derive start positions $\bm p_{i,0}$, velocities $\bm v_{i}$
+  \item execute independent runs
+\end{enumerate}
 \par
-Together with the previously described benchmarking method, any humanoid collision avoidance motion generator can be tested and investigated for its limitations.
+Our benchmarking method, allows to evaluate any humanoid approaching object collision avoidance planner or controller to be tested and analyzed for its limitations.
 
 \subsection{Evaluation of the Optimal Motion Generator} \label{sec:eval:app}
-\subsubsection{Results} \label{sec:eval:app:result}
+% As our work focuses on formulating a motion generator and not a full pipeline like \cite{yang_2026,kohlbrenner_2026} we solely need to evaluate the path planning and rely on already existing frameworks for the object detection, tracking and execution.
+% \par
+Systems like {PAC-MAN} \cite{yang_2026} are tested in real world or physics simulations.
+Gazebo \cite{koenig_2004} or \acrfull{mujoco} \cite{todorov_2012} are two examples for such physical simulations.
+A motion generation focused analysis of complete black-box controllers therefore always includes simulation errors.
+As these physics simulations are approximations of the real-world, they model it in different ways and introduce errors for different use cases.
+A great showcase of these differences are the contact formulations.
+Gazebo allows for multiple physics engines, but comes by default with \acrfull{dart} \cite{lee_2018}.
+\acrshort{dart} models contacts and collisions using an implicit time-stepping, velocity-based \acrfull{lcp} formulation.
+In contrast \acrshort{mujoco} employs a non-complementary method, which turns it into a convex optimization problem.
+So Gazebo has a rigid contact model, while \acrshort{mujoco} uses spring-damper systems as contact models \cite{lee_2018} \cite{todorov_2012}.
+These fundamental differences remind us again that there is no such thing as a ground-truth in physics simulation and we should avoid evaluating with a single simulation.
+\\
+As our work focuses on the collision avoidance motion generation we cut out all other components and evaluate solely if the motion generator finds a suitable joint trajectory.
+\par
+The resulting motions can later be executed with a suitable whole-body controller in a physics simulation or the real-world.
+However, this would also include the errors of the chosen whole-body controller and possibly simulation.
 
-\begin{figure}
+\subsubsection{Results} \label{sec:eval:app:result}
+\begin{figure}[h]
   \centering
   \begin{subfigure}[b]{0.45\textwidth}
     \includegraphics[width=\textwidth]{figures/05_benchmark/ZZ_results/conv/top.pdf}
@@ -338,12 +351,11 @@ Together with the previously described benchmarking method, any humanoid collisi
   \caption{orange: no convergence, gray lines are not converged runs}
   \label{fig:eval:results:conv}
 \end{figure}
-The benchmark results from 500 individual test runs shown earlier are visualized in \cref{fig:eval:results:conv}.
+The benchmark results from 500 individual test runs are visualized in \cref{fig:eval:results:conv}.
 The figure displays the starting position of each object, as well as the impact locations of trajectories that could not be evaded.
 Green marks a successfully generated avoidance trajectory, while orange shows occasions where the solver could not find an optimal motion.
 These failed runs originate from different causes, ranging from significantly exceeding the typical iteration count to divergence in the \acrfull{qp} problem.
 Overall, our optimal trajectory generator achieved an 85.0\% (425) success rate.
-
 \begin{figure}
   \centering
   \makebox[\textwidth]{
