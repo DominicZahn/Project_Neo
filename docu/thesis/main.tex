@@ -6,18 +6,15 @@
 \usepackage{fancyhdr}
 \usepackage[parfill]{parskip}
 \usepackage[utf8]{inputenc}
-\usepackage[acronym]{glossaries}
 % \glsdisablehyper
 \usepackage[colorinlistoftodos, textwidth=2.1cm, textsize=small]{todonotes}
 \usepackage{tikz}
 \usetikzlibrary{positioning, fit, calc}
 \usepackage[T1]{fontenc}
 \usepackage[linktocpage=true]{hyperref}
-\usepackage{cleveref}
-\Crefname{figure}{Fig.}{Figs.}
-\Crefname{equation}{Eq.}{Eqs.}
-\Crefname{section}{Sec.}{Secs.}
-\Crefname{paragraph}{Par.}{Pars.}
+\usepackage[acronym]{glossaries}
+\makeglossaries
+\input{glossary.tex}
 \usepackage{graphicx}
 \usepackage{float}
 \usepackage{caption}
@@ -49,6 +46,11 @@
 \usepackage{amsthm}
 \usepackage{dsfont}
 \usepackage{csquotes}
+\usepackage{cleveref}
+\Crefname{figure}{Fig.}{Figs.}
+\Crefname{equation}{Eq.}{Eqs.}
+\Crefname{section}{Sec.}{Secs.}
+\Crefname{paragraph}{Par.}{Pars.}
 
 \usepackage{titlesec}
 
@@ -152,6 +154,9 @@
 \newpage
 \input{sections/prefix/ai_acknowledgment.tex}
 
+\newpage
+\printglossary[type=\acronymtype, title=Acronyms and Abbreviations]
+
 % \newpage
 % \input{sections/prefix/personal_acknowledgements.tex}
 
@@ -177,9 +182,6 @@
 %
 
 %
-\input{glossary.tex}
-\printglossary[type=\acronymtype, title=Akronyme und Abkürzungen, toctitle=Akronyme und Abkürzungen]
-% \printglossary
 \newpage
 %
 %
@@ -204,16 +206,17 @@
 \cleardoublepage
 \input{sections/05_benchmark.tex}
 \cleardoublepage
+
 \input{sections/06_discussion.tex}
-\cleardoublepage
+% \cleardoublepage
+\newpage
 \input{sections/98_conclusion.tex}
-\cleardoublepage
+% \cleardoublepage
+\newpage
 \input{sections/99_futureWork.tex}
 %%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
 \newpage
 \printbibliography
-
-% \newpage
 % \input{sections/ZZ_appendix.tex}
 
 \end{document}
