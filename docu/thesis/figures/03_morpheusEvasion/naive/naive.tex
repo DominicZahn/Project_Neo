@@ -1,17 +1,20 @@
 \documentclass{standalone}
 \usepackage{pgfplots}
+\usepackage{bm}
 \pgfplotsset{compat=newest}
 
 \begin{document}
 \begin{tikzpicture}
   \begin{axis}[
       axis lines = middle,
-      xlabel = $x$,
+      xlabel = $\bm p_\text{head}|_x$,
       xlabel style ={anchor=west},
-      ylabel = $\text{s}(x)$,
+      ylabel = $m(\bm p_\text{head}|_x)^2$,
       ylabel style = {anchor=south},
       ytick distance = 0.5,
       ytick pos = right,
+      ymin = 0,
+      ymax = 1,
       enlargelimits = 0.05,
   ]
   % PoS footprint
@@ -25,7 +28,7 @@
       samples=100,
       color=red,
       ]
-      {x^2^(1/2)};
+      {x^2};
   % example marker
   \addplot[
     only marks,
@@ -33,10 +36,10 @@
     mark options={scale=0.75,fill=white},
     point meta=explicit symbolic,
     nodes near coords,
-    nodes near coords style={anchor=south west},
+    nodes near coords style={anchor=south west,rotate=30,xshift=3pt,yshift=-4pt},
     every node near coord/.append style={font=\small},
     ] coordinates {
-      (0.175, 0.9948) [($\overline{\textbf{PoS}}|_x$, 0.995)]
+      (0.175, 0.0306) [($\overline{\textbf{PoS}}|_x$, 0.031)]
     };
   \addplot[
     only marks,
@@ -44,10 +47,10 @@
     mark options={scale=0.75,fill=white},
     point meta=explicit symbolic,
     nodes near coords,
-    nodes near coords style={anchor=east},
+    nodes near coords style={anchor=south east,rotate=-25,xshift=-2pt,yshift=-5pt},
     every node near coord/.append style={font=\small},
     ] coordinates {
-      (-0.07, 0.109) [($\underline{\textbf{PoS}}|_x$, 0.109)]
+      (-0.07, 0.0049) [($\underline{\textbf{PoS}}|_x$, 0.005)]
     };
   \end{axis}
 \end{tikzpicture}

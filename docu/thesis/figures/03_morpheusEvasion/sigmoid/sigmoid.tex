@@ -1,14 +1,15 @@
 \documentclass{standalone}
 \usepackage{pgfplots}
+\usepackage{bm}
 \pgfplotsset{compat=newest}
 
 \begin{document}
 \begin{tikzpicture}
   \begin{axis}[
       axis lines = middle,
-      xlabel = $x$,
+      xlabel = $\bm p_\text{head}|_x$,
       xlabel style ={anchor=west},
-      ylabel = $\text{s}(x)$,
+      ylabel = $m(\bm p_\text{head}|_x)^2$,
       ylabel style = {anchor=south},
       ytick distance = 0.5,
       ytick pos = right,
@@ -25,7 +26,7 @@
       samples=100,
       color=red,
       ]
-      {1 / (1+e^(-30*(x-0)))};
+      {1 / (1+e^(-30*(x-0)))^2};
   % example marker
   \addplot[
     only marks,
@@ -36,7 +37,7 @@
     nodes near coords style={anchor=south west},
     every node near coord/.append style={font=\small},
     ] coordinates {
-      (0.175, 0.9948) [($\overline{\textbf{PoS}}|_x$, 0.995)]
+      (0.175, 0.989587) [($\overline{\textbf{PoS}}|_x$, 0.990)]
     };
   \addplot[
     only marks,
@@ -44,10 +45,10 @@
     mark options={scale=0.75,fill=white},
     point meta=explicit symbolic,
     nodes near coords,
-    nodes near coords style={anchor=east},
+    nodes near coords style={anchor=south east},
     every node near coord/.append style={font=\small},
     ] coordinates {
-      (-0.07, 0.109) [($\underline{\textbf{PoS}}|_x$, 0.109)]
+      (-0.07, 0.01190) [($\underline{\textbf{PoS}}|_x$, 0.012)]
     };
   \end{axis}
 \end{tikzpicture}

@@ -99,38 +99,36 @@ For low sample sizes, those methods show overpowering noise and therefore are no
 \\
 \begin{figure}
   \centering
-  \begin{subfigure}[b]{0.3\textwidth}
-    \includegraphics[draft,width=\textwidth,height=5cm]{figures/05_benchmark/ZZ_results/compare/rejection_1e2.pdf}
-    \caption{Rejection Sampling ($10^2$)}
-    \label{fig:eval:sampling:compare:rejection:low}
-  \end{subfigure}
-  \hspace{4em}
-  \begin{subfigure}[b]{0.3\textwidth}
-    \includegraphics[draft,width=\textwidth,height=5cm]{figures/05_benchmark/ZZ_results/compare/rejection_1e8.pdf}
-    \caption{Rejection Sampling ($10^8$)}
-    \label{fig:eval:sampling:compare:rejection:high}
-  \end{subfigure}
-  \\
-  \vspace{2em}
-  \begin{subfigure}[b]{0.3\textwidth}
-    \includegraphics[draft,width=\textwidth,height=5cm]{figures/05_benchmark/ZZ_results/compare/fibonacci_1e2.pdf}
-    \caption{Fibonacci Lattices ($10^2$)}
+  \begin{subfigure}[b]{0.42\textwidth}
+    \includegraphics[width=\textwidth]{figures/05_benchmark/compare/10/fibonacciThomson_front-crop.pdf}
+    \caption{Our Method ($10$)}
     \label{fig:eval:sampling:compare:fibonacci:low}
   \end{subfigure}
   \hspace{4em}
-  \begin{subfigure}[b]{0.3\textwidth}
-    \includegraphics[draft,width=\textwidth,height=5cm]{figures/05_benchmark/ZZ_results/compare/fibonacci_1e8.pdf}
-    \caption{Fibonacci Lattices ($10^8$)}
+  \begin{subfigure}[b]{0.4\textwidth}
+    \includegraphics[width=\textwidth]{figures/05_benchmark/compare/10/gradientRejection_front-crop.pdf}
+    \caption{Rejection Sampling ($10$)}
+    \label{fig:eval:sampling:compare:rejection:low}
+  \end{subfigure}
+  \\
+  \vspace{2em}
+  \begin{subfigure}[b]{0.4\textwidth}
+    \includegraphics[draft,width=\textwidth,height=5cm]{figures/05_benchmark/compare/1000/fibonacciThomson_front.pdf}
+    \caption{Our Method ($10^3$)}
     \label{fig:eval:sampling:compare:fibonacci:high}
   \end{subfigure}
+  \hspace{4em}
+  \begin{subfigure}[b]{0.4\textwidth}
+    \includegraphics[draft,width=\textwidth,height=5cm]{figures/05_benchmark/compare/1000/gradientRejection_front.pdf}
+    \caption{Rejection Sampling ($10^3$)}
+    \label{fig:eval:sampling:compare:rejection:high}
+  \end{subfigure}
   \caption{
-  Comparison between gradient vector rejection and Fibonacci lattices with an ellipsoid reparametrization.
-  We compute $10^2$ (left) and $10^8$ (right) samples.
-  It is clearly visible, that the sampling in (a) is dominated by noise.
+  TODO
   }
   \label{fig:eval:sampling:compare}
 \end{figure}
-This can be seen in \cref{fig:eval:sampling:compare:rejection:low,fig:eval:sampling:compare:rejection:high} were, we display the uniformity of gradient rejection sampling for $10^2$ and $10^8$ samples.
+This can be seen in \cref{fig:eval:sampling:compare:rejection:low,fig:eval:sampling:compare:rejection:high} were, we display the uniformity of gradient rejection sampling for $10$ and $10^3$ samples.
 We can see the noise vanishing for high sample sizes, while dominating the resulting uniformity in \cref{fig:eval:sampling:compare:rejection:low}.
 In comparison sampling with Fibonacci lattices on a unit sphere and than transforming to an ellipsoid, achieves good results for low sample sizes, while introducing non uniformity for high samples (\cref{fig:eval:sampling:compare:fibonacci:low,fig:eval:sampling:compare:fibonacci:high}).
 % To quantify uniformity we used the in Marples et al. 2024 \cite{marples_2024} defined points per segment metric.
