@@ -345,7 +345,9 @@ After applying direct multiple shooting to \cref{eq:oc:noc}, we achieve the disc
 \end{subequations}
 Such problems are now solvable with standard \acrfull{nlp} solvers like \acrfull{ipopt} \cite{wachter_2006} or specifically catered ones, that abuse the structure of the system.
 Acados does this, by using an \acrfull{sqp} algorithm to break the solution up into a cascade of smaller \acrfull{qp} formulations, which are easier to solve.
-The solution of discretized problem \cref{eq:oc:multiple} also results in an optimum for \cref{eq:oc:noc}, by applying the piecewise polynomial or constant controls.
+During this process derivatives of most of the formulations are required.
+These can be calculated either by automatic, also known as algorithmic differentiation or finite differences.
+The solution of the discretized problem \cref{eq:oc:multiple} results in an optimum for \cref{eq:oc:noc}, by applying the piecewise polynomial or constant controls.
 %
 % \begin{subequations}
 %   \label{eq:oc:sqp}

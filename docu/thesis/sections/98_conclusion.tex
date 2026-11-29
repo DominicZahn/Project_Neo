@@ -1,20 +1,60 @@
 \section{Conclusion} \label{sec:conclusion}
-\begin{itemize}
-  \item execute with \acrshort{mpc} in sim or real robot
-  \item environment aware dodging
-  \item kinematic analysis of feasible pose
-  \item higher \acrshort{dof} model
-  \item advance dynamic stability
-\end{itemize}
-
-\begin{itemize}
-  \item \acrshort{crocoddyl} implements impact formulation with e.g \acrshort{fddp}
-\end{itemize}
-
-\todo[inline]{TODO at the end}
-\begin{itemize}
-  \item Splines are defined in local coordinate system
-  \item cs: origin at start point, with up in normal direction, right along equator
-  \item Middle of spline at impact location
-\end{itemize}
-
+At the start of this thesis we identified a gap in current research for an approaching object evasion motion generator on humanoids.
+Most of the existing results are achieved by providing an enclosed black-box approach, that reimplements already well-established components in object detection tracking and motion execution.
+\par
+The first step was to formulate a motion generate, that is able to find collision avoidance motions for the H1-2 from Unitree.
+We chose this model as it is a lot taller, stronger and unstable than for example the G2.
+It is more likely that humanoids this size will be used in factories or health care.
+\\
+Our full \textit{Morpheus} optimal control problem can be found in \cref{eq:morpheus:dyn,eq:morpheus:constraints}.
+To test the abilities of this formulation cater it towards performing a bullet-doge motion from the movie "The Matrix", where the main character leans backwards to avoid incoming bullets.
+\Cref{fig:morpheus:results:banner} shows the resulting motion.
+From the optimized trajectories it is apparent, that the found motion is limited by the maximum ankle torques.
+The mentioned torque limits, however are already an step up from the ones from Unitree.
+By inspection of the robotics internal hardware \cref{fig:morpheus:ankle} we found that both the pitch and roll joint are driven together.
+As our robot is modelled to solely move in the sagittal, we can allocate the peak performance of both driving motors to pitch joint, which is almost double the torque Unitree sets as a maximum.
+\\
+In order to create the iconic motion the final head height of the robot had to be reduced.
+Additionally, an objective function is added to force head as far as possible back.
+The last objective function was set to maximize the stability of the robot by holding the \acrshort{zmp} in the center of the \acrshort{pos}.
+\par
+As we moved forward and introduced a more complex dodge constraint the stability objective function was scraped in favor of a joint pose objective to hold the initial pose as long as possible.
+\textit{Neo} introduces a \acrshort{sdf}-based collision hull, merged from multiple manually fitted ellipsoids.
+The usage of ellipsoid \acrshort{sdf} functions allows us to create a smooth transition between the independent primitives.
+The resulting distance can also be analytically evaluated and is smooth in its derivatives.
+Both are excellent properties, as our implementation of acados and pinocchio relies on automatic differentiation.
+In our example scenario of a horizontally approaching object towards the head, \textit{Neo} manged to synthesis a motion that uses the full capabilities of the robotic hardware, even driving the knees to its limits.
+From this example alone it is obvious, that \textit{Neo} is able to highly dynamic motions with minimal joint pose perturbation.
+\par
+Another gap, that we found in \cref{sec:introduction:comparability} is the comparability between different collision avoidance solutions.
+The main problem is that most proposed system include randomness based real-world or simulation testing.
+\\
+We present in \cref{sec:eval:setup} a benchmark build on the principles of Huppler \cite{huppler_2009}.
+The testing method produces a meaningful success rate by assuring uniformly spread impact locations and angles.
+As described in \Cref{sec:eval:algo} the algorithm first selects the impact locations.
+The user picked beforehand the amount and impact hull, so that we can sample them with a combination of Fibonacci lattices and inter-point optimization.
+Start positions for the objects are then chosen by projecting the uniformly spaced impact points outwards.
+As a result we achieve a benchmark that is applicable for either enclosed black-box systems or testing solely path planning algorithms.
+\\
+After putting \textit{Neo} under the test of this benchmark we achieved a success rate of $85\%$ on $500$ samples targeted on the upper body and head area.
+Object trajectories that could not be evaded are most likely due to the hardware and stability restriction of the robot, as the found motions already drive the robot to its ankle and knee torque limits.
+\par
+To push this success rate further we are suggesting adjustments to the \acrshort{pos}.
+Small controlled steps should be the tool of choice, to widen the allowed area for the \acrshort{zmp}.
+Using the same \acrshort{sdf} approach, we would be able to model the environment of the robot.
+Research like \cite{jacquet_2025} allows for approximation of real world environment by \acrshort{sdf}s.
+An additional evasion constraint could therefore serve to keep a safe distance from the robots surroundings.
+\\
+When it comes to the formulation of our \textit{Neo} motion generator there are even more possibilities to explore.
+We showed that the current one allows for producing feasible object avoidance motions.
+But what happens if we change our formulation of dynamic stability?
+The current implementation could serve as a good test bed for developing and testing other definitions of stability.
+\\
+Another direction for further development is the benchmark.
+With some simple adjustments even the current state of the system is able to execute tests with spline based object trajectories.
+Improvements are also possible for the success rate.
+The benchmark method has no idea or concept of the robot.
+As a result it is possible to test object trajectories, that the robot even from the standpoint of pure kinematics wont have a chance to avoid.
+\par
+As a closing thought it would obviously be really interesting to put the system to the test in the real world.
+This would however required tests in a physics simulation like Gazebo before, as well as a suitable object tracking model and an executing controller.

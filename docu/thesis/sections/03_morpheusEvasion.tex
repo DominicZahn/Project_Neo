@@ -231,7 +231,7 @@ The exact weights are as follows:
 We already covered some elementary constraints of the optimal control problem.
 The next section fills in the gaps by describing the rational behind the initial pose \cref{eq:morpheus:constraints:initialPose}, evasion constraint \cref{eq:morpheus:constraints:dodge}, hardware limits \cref{eq:morpheus:constraints:joint} and terminal constraint \cref{eq:morpheus:constraints:terminal}.
 
-\subsubsection{Additional Constraints}
+\subsubsection{Additional Constraints} \label{sec:morpheus:formulation:constraints}
 Additional to the already discussed stability and friction constraints (\cref{eq:morpheus:constraints:dodge,eq:morpheus:constraints:F,eq:morpheus:constraints:Fz}) there are initial as well as terminal pose constraints, plus hardware limits in form of joint angle and torque constraints.
 \\
 The initial pose constraint \cref{eq:morpheus:constraints:initialPose}, ensures, that the solver is generating a trajectory, where the robot starts from a stationary predefined pose.
