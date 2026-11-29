@@ -189,7 +189,45 @@ The consequence is the removal of the stability $l_s$ and head term $m_h$ in fav
     \label{eq:neo:obj:joint}
 \end{equation}
 These changes to \cref{eq:morpheus:constraints} form our new \textit{Neo} formulation:
-\todo[inline]{adding full formulation here}
+\begin{subequations}
+  \label{eq:neo:full}
+  \begin{align}
+    & \qquad \textbf{Objective Function} \nonumber \\
+    \min_{\bm x(\cdot),\bm u(\cdot)} \quad
+      & \int_0^{T_f} \frac 1 2 \left(\omega_q l_q(\bm q)^2 + \omega_r l_r(\bm{u})^2 \right) dt \label{neo:full:obj} \\
+    % Dynamics
+    & \qquad \textbf{System Dynamics} \nonumber \\
+    \textrm{s.t.} \quad & \bm{\dot x} =
+    \begin{bmatrix}
+      \bm{\dot q} \\
+      \text{cons. FD}(\bm q,\bm{\dot q},\bm{\tau})
+    \end{bmatrix} \label{eq:neo:full:f} \\
+    % Constraints
+    & \qquad \textbf{Initial Pose Constraint} \nonumber \\
+    & \begin{bmatrix} \bm q_0 \\ 0 \end{bmatrix} = \bm x(0) & & \label{eq:neo:full:initialPose} \\
+    & \qquad \textbf{Dodge Constraint} \nonumber \\
+    & d_\text{safe} \leq d(\bm q) & & \forall t \in [0,T_f) \label{eq:neo:full:dodge} \\
+    & \qquad \textbf{Stability Constraint} \nonumber \\
+    & \text{ZMP} \in \gamma \text{PoS} & & \forall t \in [0,T_f) \label{eq:neo:full:stability} \\
+    & \qquad \textbf{Joint Constraints} \nonumber \\
+    & \bm{\underline q} \leq \bm{q} \leq \bm{\overline q} & & \forall t \in [0,T_f] \label{eq:neo:full:joint}\\
+    & -\bm{\tau}_\text{max} \leq \bm u \leq \bm{\tau}_\text{max} & & \forall t \in [0,T_f)\label{eq:neo:full:torque}\\
+    & \qquad \textbf{Friction Constraints} \nonumber \\
+    & 0 \leq (\mu F_j|_z)^2-\|\bm{F}_j\|^2_2 & \forall j \in \{ \text{left}, \text{right} \} \qquad & \forall t \in [0,T_f) \label{eq:neo:full:F} \\
+    & 0 \leq F_j|_z & \forall j \in \{ \text{left}, \text{right} \} \qquad & \forall t \in [0,T_f) \label{eq:neo:full:Fz} \\
+    & \qquad \textbf{Terminal Pose Constraint} \nonumber \\
+    & \begin{bmatrix}
+    \bm q - q_\epsilon \\
+    - v_\text{stat.}
+  \end{bmatrix}
+  \leq \bm x_f \leq
+  \begin{bmatrix}
+    \bm q + q_\epsilon \\
+    v_\text{stat.}
+  \end{bmatrix}
+  \label{eq:neo:full:terminal}
+  \end{align}
+\end{subequations}
 For the next section we are taking a look at the resulting motion for an object that is targeted towards the robots head.
 
 % \subsubsection{Initial Values}
