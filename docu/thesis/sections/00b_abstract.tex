@@ -2,26 +2,25 @@
 
 During this master thesis we developed an optimal collision avoidance motion generator for approaching objects.
 The utilized robot was the H1-2 from Unitree as it has human like statue and capabilities to execute highly dynamic motions.
-In contrast to most current works we selected an optimal control based open-loop approach, cutting away the object tracking and motion execution, as these can be covered by established solutions.
-Another advantage of such a model-based system is the formulation of evasion constraints, which ensure the robots body is not hit by the object.
+In contrast to most current works we selected an optimal control based open-loop approach, focusing on motion generation and the formulation of evasion constraints, which ensure the robots body is not hit by the object.
 \\
 The robot is modeled for evasion maneuvers in bipedal stance.
 Therefore, we solely use the pitch joints of the robots lower body plus the torso joint.
 This model already provides enough range of motion, while reducing the size of our to optimize states.
 \par
-As a first step in the development process we focused on the building an optimal control formulation, that is able to reliably generate dynamically stable motions under arbitrary constraints.
-For our system test we generate the "bullet-dodge" move from the movie "The Matrix", where the protagonist leans over backwards to avoid approaching projectiles.
+As a first step in the development process we focused on the building an optimal control formulation that is able to reliably generate dynamically stable motions under arbitrary constraints.
+For our system test we reproduce the "bullet-dodge" move from the movie "The Matrix", where the protagonist leans over backwards to avoid approaching projectiles.
 By inspecting the found motion, as well as joint and torque profiles, we confirm the correct function of our motion synthesis.
 Additionally, we find that the motion pushes the robot to its defined hardware limits.
 Especially the ankle joints are found to be a constraining factor when it comes to generating extreme motions on the H1-2.
 \\
-To extend the formulation to a full object avoidance path planner, that respects the object position during the whole motion, we had to reliably evaluate the distance between object and robot.
+To extend the formulation to a full object avoidance path planner that respects the object position during the whole motion, we had to reliably evaluate the distance between object and robot.
 For this case we chose an \acrlong{sdf}-based collision hull.
 It not only provides an analytical solution for the distance, but also is smooth in its derivations, which is an excellent property for our automatic differentiation based framework.
 \\
 This final formulation was implemented by using Pinocchio as rigid-body dynamics library and acados as the nonlinear optimal control solver.
 \par
-In order to conduct in depth testing and evaluation we created a benchmark.
+In order to conduct in-depth testing and evaluation we created a benchmark.
 As a result it outputs a collection of object trajectories to test.
 These are uniformly spread across the ellipsoid impact hull, which leads to a representative success rate.
 \\

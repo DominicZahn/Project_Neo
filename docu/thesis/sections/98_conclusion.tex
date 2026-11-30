@@ -1,16 +1,13 @@
-\section{Conclusion} \label{sec:conclusion}
-At the start of this thesis we identified a gap in current research for an approaching object evasion motion generator on humanoids.
-Most of the existing results are achieved by providing an enclosed black-box approach, that reimplements already well-established components in object detection tracking and motion execution.
-\par
-The first step was to formulate a motion generate, that is able to find collision avoidance motions for the H1-2 from Unitree.
-We chose this model as it is a lot taller, stronger and unstable than for example the G2.
-It is more likely that humanoids this size will be used in factories or health care.
-\\
+\section{Conclusion \& Outlook} \label{sec:conclusion}
+% At the start of this thesis we identified a gap in current research for an approaching object evasion motion generator on humanoids.
+% Most of the existing results are achieved by providing an enclosed black-box approach, that reimplements already well-established components in object detection tracking and motion execution.
+% \par
+Firstly we formulated a motion generation, that is able to find collision avoidance motions for the H1-2 from Unitree.
 Our full \textit{Morpheus} optimal control problem can be found in \cref{eq:morpheus:dyn,eq:morpheus:constraints}.
 To test the abilities of this formulation cater it towards performing a bullet-doge motion from the movie "The Matrix", where the main character leans backwards to avoid incoming bullets.
 \Cref{fig:morpheus:results:banner} shows the resulting motion.
-From the optimized trajectories it is apparent, that the found motion is limited by the maximum ankle torques.
-The mentioned torque limits, however are already an step up from the ones from Unitree.
+From the optimized trajectories it is apparent that the found motion is limited by the maximum ankle torques.
+The mentioned torque limits, however, are already a step up from the ones provided by Unitree in their model.
 By inspection of the robotics internal hardware \cref{fig:morpheus:ankle} we found that both the pitch and roll joint are driven together.
 As our robot is modelled to solely move in the sagittal, we can allocate the peak performance of both driving motors to pitch joint, which is almost double the torque Unitree sets as a maximum.
 \\
@@ -18,16 +15,16 @@ In order to create the iconic motion the final head height of the robot had to b
 Additionally, an objective function is added to force head as far as possible back.
 The last objective function was set to maximize the stability of the robot by holding the \acrshort{zmp} in the center of the \acrshort{pos}.
 \par
-As we moved forward and introduced a more complex dodge constraint the stability objective function was scraped in favor of a joint pose objective to hold the initial pose as long as possible.
+As we moved forward and introduced a more complex dodge constraint the stability objective function was replaced by a joint pose objective to hold the initial pose as long as possible.
 \textit{Neo} introduces a \acrshort{sdf}-based collision hull, merged from multiple manually fitted ellipsoids.
 The usage of ellipsoid \acrshort{sdf} functions allows us to create a smooth transition between the independent primitives.
 The resulting distance can also be analytically evaluated and is smooth in its derivatives.
-Both are excellent properties, as our implementation of acados and pinocchio relies on automatic differentiation.
+Both are properties that synergizes well with our implementation of acados and pinocchio relies on automatic differentiation.
 In our example scenario of a horizontally approaching object towards the head, \textit{Neo} manged to synthesis a motion that uses the full capabilities of the robotic hardware, even driving the knees to its limits.
-From this example alone it is obvious, that \textit{Neo} is able to highly dynamic motions with minimal joint pose perturbation.
+From this example alone it is obvious that \textit{Neo} is able to highly dynamic motions with minimal joint pose perturbation.
 \par
-Another gap, that we found in \cref{sec:introduction:comparability} is the comparability between different collision avoidance solutions.
-The main problem is that most proposed system include randomness based real-world or simulation testing.
+Another gap that we found in \cref{sec:introduction:comparability} is the comparability between different collision avoidance solutions.
+The main problem is that most proposed systems include randomness based real-world or simulation testing.
 \\
 We present in \cref{sec:eval:setup} a benchmark build on the principles of Huppler \cite{huppler_2009}.
 The testing method produces a meaningful success rate by assuring uniformly spread impact locations and angles.
@@ -56,5 +53,5 @@ Improvements are also possible for the success rate.
 The benchmark method has no idea or concept of the robot.
 As a result it is possible to test object trajectories, that the robot even from the standpoint of pure kinematics wont have a chance to avoid.
 \par
-As a closing thought it would obviously be really interesting to put the system to the test in the real world.
+As a closing thought it the next step is to put the system to the test in the real world.
 This would however required tests in a physics simulation like Gazebo before, as well as a suitable object tracking model and an executing controller.

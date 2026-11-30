@@ -267,8 +267,7 @@ All of the previously shown topics, rigid body dynamics, contact formulations an
 
 \subsection{Optimal Control} \label{sec:fundamentals:optimalControl}
 Optimal Control is used in multiple different areas, controlling legged robots, or chemical processes.
-It can come to use, whenever an dynamic system needs to be optimized.
-At least in robotics its most popular applications are in real-time control or motion generation.
+In robotics its most popular applications are in real-time control or motion generation.
 \\
 During this section we are closely following the philosophy and implementation of acados \cite{verschueren_2021}, as this is the software we are using in this project.
 A general non-linear optimal control problem can be formulated as follows:
@@ -281,25 +280,25 @@ A general non-linear optimal control problem can be formulated as follows:
       + m(\bm x(T_f)) \label{eq:oc:noc:obj} \\
     % Dynamics
     & \qquad \textbf{System Dynamics} \nonumber \\
-    \textrm{s.t.} \quad & \bm{\dot x}(t) = f(\bm x(t),\bm u(t)), & t \in \left[0,T_f \right], \label{eq:oc:noc:dyn} \\
+    \textrm{s.t.} \quad & \bm{\dot x}(t) = f(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:dyn} \\
     % Equality Constraints
     & \qquad \textbf{Equality Constraint} \nonumber \\
-    & 0 \leq g(\bm x(t),\bm u(t)), & t \in \left[0,T_f \right], \label{eq:oc:noc:eqCons} \\
+    & 0 \leq g(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:eqCons} \\
     % Inequality Constraints
     & \qquad \textbf{Inequality Constraint} \nonumber \\
-    & 0 = h(\bm x(t),\bm u(t)), & t \in \left[0,T_f \right]. \label{eq:oc:noc:ineqCons}
+    & 0 = h(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:ineqCons}
   \end{align}
 \end{subequations}
 The problem is defined by the dynamics $f(\bm x(t),\bm u(t))$, states $\bm x(t)$ and controls $\bm u(t)$ of the system.
 \Cref{eq:oc:noc:obj} is the objective function for which the states and controls will be optimized, this can for example be the total energy of the system.
 Additionally equality (\cref{eq:oc:noc:eqCons}) and inequality (\cref{eq:oc:noc:eqCons}) constraints are formulated.
-Constraints are used to limit for example the previously mentioned \acrshort{zmp} to a shrunken \acrshort{pos}, to ensure dynamic stability.
+Constraints are used to limit for example the previously mentioned \acrshort{zmp} to a \acrshort{pos} to ensure dynamic stability.
 \\
-As the problem is described over a duration $\left[0,T_f\right]$, time, states and controls are continuous.
+To turn this into a solvable \acrfull{nlp} is described over a duration $\left[0,T_f\right]$, time, states and controls are continuous.
 Controls are mostly discretized through piecewise polynomials or constants.
 To transfer the states $\bm x$ there are in general two classes of approaches: direct and indirect.
 Direct methods first discretize and than optimize, while indirect choose an inverse idea.
-Indirect methods are therefore a lot harder to solve and are mostly used as ground-truth of direct methods.
+Indirect methods are therefore a lot harder to solve.
 \\
 A popular solution is direct multiple shooting \cite{bock_1984}, where the states are discretized by forward simulating with the given controls to the next state over the span of time.
 
@@ -314,17 +313,17 @@ Despite the differing naming schema, \cref{fig:oc:multiple} from Gros and Diehl 
 \begin{figure}[h]
   \centering
   \includegraphics[width=0.7\textwidth]{figures/02_fundamentals/nocses/multiple.pdf}
-  \caption{This example of a multiple shooting approach was taken from \cite{gros_}. The piecewise constant controls here $\bm q_k$ are used to forward integrate the states and create a discrete \acrfull{nlp}, like \cref{eq:oc:multiple}.}
+  \caption{This example of a multiple shooting approach was taken from \cite{gros_}. The piecewise constant controls here $\bm q_k$ are used to forward integrate the states and create a discrete \acrshort{nlp}, like \cref{eq:oc:multiple}.}
   \label{fig:oc:multiple}
 \end{figure}
 To be precise the in \cref{fig:oc:multiple} visualized approach is direct multiple shooting.
 In contrast to direct single shooting it uses multiple intervals over which the method is optimized simultaneously.
-Single shooting uses solely a single interval is therefore fully sequential and tends to diverge for long integration times.
+Single shooting uses solely a single interval but piecewise defined controls is therefore fully sequential and tends to diverge for long integration times.
 This long time span is cut down by introducing multiple smaller intervals in multiple shooting.
-To make sure, that there is no jump in states, equality constraints are introduced to close the gaps at the end of each interval (\cref{fig:oc:multiple}.
+To make sure, that there is no jump in states, equality constraints are introduced to close the gaps at the end of each interval (\cref{fig:oc:multiple}).
 The general multiple shooting method was first published by Brock and Plitt \cite{bock_1984}.
 \\
-After applying direct multiple shooting to \cref{eq:oc:noc}, we achieve the discrete \acrshort{nlp} formulation:
+After applying direct multiple shooting to \cref{eq:oc:noc}, we obtain the discrete \acrshort{nlp} formulation:
 \begin{subequations}
   \label{eq:oc:multiple}
   \begin{align}
@@ -332,15 +331,15 @@ After applying direct multiple shooting to \cref{eq:oc:noc}, we achieve the disc
     \min_{\substack{\bm x_0, \dots, \bm x_N, \\ \bm u_0, \dots, \bm u_{N-1}}} \quad
     & \sum_{k=0}^{N-1} (t_{k+1}-t_k) \cdot l\left(\bm x_k, \bm u_k\right) dt
       + m(\bm x_N) \label{eq:oc:multiple:obj} \\
-    % Dynamics
-    & \qquad \textbf{System Dynamics} \nonumber \\
-    \textrm{s.t.} \quad & \bm x_{k+1} = \bm \Phi(\bm x_k, \bm u_k), & k = 0,\dots,N-1, \label{eq:oc:multiple:dyn} \\
+    % Continuity
+    & \qquad \textbf{Continuity Constraint} \nonumber \\
+    \textrm{s.t.} \quad & \bm x_{k+1} = \bm \Phi(\bm x_k, \bm u_k) & k = 0,\dots,N-1 \label{eq:oc:multiple:dyn} \\
     % Equality Constraints
     & \qquad \textbf{Equality Constraint} \nonumber \\
-    & 0 \leq g_k(\bm x_k,\bm u_k), & k=1,\dots,N-1, \label{eq:oc:multiple:eqCons} \\
+    & 0 \leq g_k(\bm x_k,\bm u_k) & k=1,\dots,N-1 \label{eq:oc:multiple:eqCons} \\
     % Inequality Constraints
     & \qquad \textbf{Inequality Constraint} \nonumber \\
-    & 0 = h(\bm x_k,\bm u_k), & k=1,\dots,N-1. \label{eq:oc:multiple:ineqCons}
+    & 0 = h(\bm x_k,\bm u_k) & k=1,\dots,N-1. \label{eq:oc:multiple:ineqCons}
   \end{align}
 \end{subequations}
 Such problems are now solvable with standard \acrfull{nlp} solvers like \acrfull{ipopt} \cite{wachter_2006} or specifically catered ones, that abuse the structure of the system.

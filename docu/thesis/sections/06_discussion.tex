@@ -1,14 +1,14 @@
 \section{Discussion} \label{sec:discussion}
-We formulated with \textit{Morpheus} (\cref{sec:morpheus}) and \textit{Neo} (\cref{sec:neo}) two approaching object avoidance synthesizers, that we tested in a new generally defined test setup (\cref{sec:eval}).
-Now it is time to put the pieces together and discuss the previously achieved results in full context.
-\par
-\textit{Morpheus} formulation is characterized by the idea of using "The Matrix" style bullet-dodge motions to avoid head level objects.
-In the global context of our development process it is primarily the steppingstone towards \textit{Neo}, which has a more nuanced evasion constraint.
-This means \textit{Morpheus} goal was to achieve stable motion synthesize on the H1-2 platform, outlining the main constraints and objective functions.
+% We formulated with \textit{Morpheus} (\cref{sec:morpheus}) and \textit{Neo} (\cref{sec:neo}) two approaching object avoidance synthesizers, that we tested in a new generally defined test setup (\cref{sec:eval}).
+% Now it is time to put the pieces together and discuss the previously achieved results in full context.
+% \par
+\textit{Morpheus}' formulation is characterized by the idea of using "The Matrix" style bullet-dodge motions to avoid head level objects.
+In the global context of our development process it is primarily the steppingstone towards \textit{Neo}, which has a more nuanced evasion formulation.
+This means \textit{Morpheus}' goal was to achieve stable motion synthesize on the H1-2 platform, outlining the main formulation and objective functions.
 We demonstrate this in \cref{fig:morpheus:results:banner} and \cref{fig:morpheus:results:graphs} with a bullet-dodge move, that is, regarding to the \acrshort{zmp}, dynamically stable.
 The torque profile additionally shows that the motion generator explores the abilities of the hardware by driving the joints to their limits.
 Through the Mayer head objective function $m_h$ \cref{eq:morpheus:obj:head} we forced the robot in a potentially unstable position.
-Unitrees seems to be inherently modelled after the human body as a quick comparison of the torque capabilities underlined (\cref{sec:morpheus:results}).
+The Unitree H1-2 seems to be inherently modelled after the human body as a quick comparison of the torque capabilities underlined (\cref{sec:morpheus:results}).
 This philosophy does not only have advantages.
 While it is easier to therefore transfer human motions to the robot it still holds the same limitations, if not more in some cases.
 One apparent limitation for bipedal dynamic motions are the short feet with angels at the far end of the feet.
@@ -16,11 +16,10 @@ Other more statically focused robots like Talos from PAL-Robotics use feet, whic
 As a result such humanoids extend their \acrshort{pos} to the back, what increases the allowed area for the \acrshort{zmp}.
 \\
 The experiments with \textit{Morpheus} also made a problem with our stability objective function \cref{eq:morpheus:constraints:stability} visible.
-\todo[inline]{is low weighting a solution for this?}
 Especially when it comes to dynamic motions, it can be unfavourable to hold the \acrshort{zmp} in the middle of the \acrshort{pos}.
 This eliminates a great amount potentially stable motions, as they are not considered to be optimal.
 A much more suitable solution is to not optimize for stability, but define a limit at which the robot is considered unstable.
-As a result we left the stability objective out for our predecessor \textit{Neo}.
+As a result we left the stability objective out for successor \textit{Neo}.
 \par
 Here we aim to lift up the motion generator to fully respecting the objects trajectory.
 The system generates therefore a combined evasion recovery motion.
@@ -41,7 +40,7 @@ To achieve such distance calculations more advanced methods \cite{karney_2026} w
 Another shortcoming is the currently employed solver.
 \acrshort{slsqp} is sufficient for small sample sizes under $10^3$, for larger samples a different one like \acrshort{ipopt} would be required.
 \\
-Through out the whole benchmarking process in \cref{sec:eval:algo} the only point were randomness could come in is during the optimization of the inter-point distance.
+Through out the whole benchmarking process in \cref{sec:eval:algo} the only point where randomness could come in is during the optimization of the inter-point distance.
 As these can be seeded a full reproducible algorithm was defined.
 \\
 Even though \cref{sec:eval:app} employs the benchmark method to solely the path planning component of the collision avoidance problem, it is also an option to evaluate a fully closed pipeline like \cite{kohlbrenner_2026}.
@@ -61,7 +60,7 @@ For objects coming from the front a long hold of these leaned over pose would al
 \\
 In reality these object are best avoided by small capture steps to increase the \acrshort{pos} and deliver a higher stability.
 \par
-\textit{Neo} found used four major motion classes to evade the variety of different object launched at the humanoid.
+\textit{Neo} found four major motion classes to evade the variety of different object launched at the humanoid.
 The motion generator managed to find these through optimization instead of using predefined motion primitives.
 It is however unclear, how different warm starts of the solver would have effected the solution, as our current implementation is optimizing without any initially defined values.
 \par
