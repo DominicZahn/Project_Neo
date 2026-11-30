@@ -1,36 +1,51 @@
 \section{Discussion} \label{sec:discussion}
-% We formulated with \textit{Morpheus} (\cref{sec:morpheus}) and \textit{Neo} (\cref{sec:neo}) two approaching object avoidance synthesizers, that we tested in a new generally defined test setup (\cref{sec:eval}).
-% Now it is time to put the pieces together and discuss the previously achieved results in full context.
-% \par
-\textit{Morpheus}' formulation is characterized by the idea of using "The Matrix" style bullet-dodge motions to avoid head level objects.
-In the global context of our development process it is primarily the steppingstone towards \textit{Neo}, which has a more nuanced evasion formulation.
-This means \textit{Morpheus}' goal was to achieve stable motion synthesize on the H1-2 platform, outlining the main formulation and objective functions.
-We demonstrate this in \cref{fig:morpheus:results:banner} and \cref{fig:morpheus:results:graphs} with a bullet-dodge move, that is, regarding to the \acrshort{zmp}, dynamically stable.
-The torque profile additionally shows that the motion generator explores the abilities of the hardware by driving the joints to their limits.
-Through the Mayer head objective function $m_h$ \cref{eq:morpheus:obj:head} we forced the robot in a potentially unstable position.
-The Unitree H1-2 seems to be inherently modelled after the human body as a quick comparison of the torque capabilities underlined (\cref{sec:morpheus:results}).
+\textit{Morpheus}' goal was to achieve stable motion synthesize on the H1-2 platform, outlining the main formulation and objective functions.
+ \Cref{fig:morpheus:results:banner} and \cref{fig:morpheus:results:graphs} show the motion generators ability for stable motion synthesize on the H1-2 platform, by successfully finding torque trajectories to execute the bullet-dodge move from the movie "The Matrix".
+The torque profile additionally shows that the motion generator explores the capabilities of the hardware by driving the joints to their limits, especially in the ankle area.
+From further research we found, that Unitree inherently modelled its H1-2 after the average human body.
 This philosophy does not only have advantages.
-While it is easier to therefore transfer human motions to the robot it still holds the same limitations, if not more in some cases.
-One apparent limitation for bipedal dynamic motions are the short feet with angels at the far end of the feet.
-Other more statically focused robots like Talos from PAL-Robotics use feet, which resamble a T-shape.
+While it is easier to therefore transfer human motions to the robot, it still holds the same limitations.
+Its electric motors can not produce the same torque peaks as a human muscle does.
+An example are the knee joints, which for a human are able to generate around $\SI{230}{\N\m}$ in orthogonal joint position, while the H1-2 is limited to $\SI{130}{\N\m}$.
+\\
+Another limitation for bipedal dynamic motions are the short feet and the ankle placed at the far end of it.
+Other more statically focused robots like Talos from PAL-Robotics or the H1-1 variant use feet, which resamble a T-shape.
 As a result such humanoids extend their \acrshort{pos} to the back, what increases the allowed area for the \acrshort{zmp}.
+The by \textit{Morpheus} generated bullet-dodge motion would benefit from such a larger symmetrical \acrshort{pos}.
 \\
 The experiments with \textit{Morpheus} also made a problem with our stability objective function \cref{eq:morpheus:constraints:stability} visible.
-Especially when it comes to dynamic motions, it can be unfavourable to hold the \acrshort{zmp} in the middle of the \acrshort{pos}.
-This eliminates a great amount potentially stable motions, as they are not considered to be optimal.
+Through our experiments with the bullet-dodge motion it showed, that forcing the \acrshort{zmp} into the middle of the \acrshort{pos} hinders the motion generator to find highly dynamic motions, that push the edge of stability.
+Even though a centered \acrshort{zmp} creates motions, that are more stable against perturbations, it limits our \textit{Morpheus} approach to pushing the head lower than $\SI{0.5}{\m}$ from its initial pose.
 A much more suitable solution is to not optimize for stability, but define a limit at which the robot is considered unstable.
-As a result we left the stability objective out for successor \textit{Neo}.
+As a result we left the stability objective out for successor \textit{Neo} and produced a deep squat.
 \par
-Here we aim to lift up the motion generator to fully respecting the objects trajectory.
-The system generates therefore a combined evasion recovery motion.
-To avoid unnecessary movements and simulate a robot working on a concurrent task, the joint pose constraint \cref{eq:neo:obj:joint} is added.
-It keeps the humanoid as long as possible approximately in the initial pose and initiates the collision avoidance reaction in the last possible moments.
-An example of such a motion can be seen in \cref{fig:neo:results:banner} and \cref{fig:neo:results:graphs}.
-The figures also demonstrate together with the later run benchmark (\cref{fig:eval:results:distance}), the correct estimation of robot to object distance via the \acrshort{sdf}-based collision hull.
-Through the removal of the stability objective a more dynamic motion could be achieved by \textit{Neo} in comparison to the one from \textit{Morpheus}.
+\textit{Neo} lifts the motion specific head constraint, as well as the lean objective functions.
+When comparing the results with the ones from \textit{Morpheus}, we find a much higher usage of joint torques in knee and ankle.
+However, the motion is also dodging the object through out the full motion instead for solely setting end constraints.
+The combined evasion recovery motion is also kept mostly upright, by the inclusion of the pose objective.
+While the torque profiles still show some momentum gain at the start it is much less of a problem compared to the previous bullet-dodge.
+As we can already see there is a disadvantage to this.
+The pose objective function not only penalizes parking the robot in an optimium, but also finding more momentum, or energy efficient moves during the evasion process.
+Though the head targeted object is avoided by fully squatting downwards, which requires high torques in the ankles and knees.
+For a certain height this might be a good strategy, but as we can see in the in-depth benchmark it hinders the motion synthesizer in finding leaned forward solutions.
+\\
+Another indication for penalized lean forward motions is, that only lean backwards motions are found.
+Even for objects, which are approaching from the behind the robot a leaned back move (reverse neo) is generated.
+The from \textit{Morpheus} generated motion shows that forwarded leaned poses are \acrshort{zmp} position optimal and can lead to dynamically stable motions.
+In conclusion this specific motion must be penalized by the joint objective term we added for \textit{Neo}.
+\\
+The global success rate and the object trajectories of the failed scenarios tell the same story.
+Mostly objects from the back with a low height or downwards angle are having convergence issues.
+These are all situations, where large hip joint angles are required.
+Another possible reason could be the torque limitation of the robot as this poses also demand high torques.
+The results of our benchmark also show, that the solutions utilize the full ability of the robot in most joints.
+Ankles and knees are for going up to the limits for nearly all the trajectories, which also points into the direction of possible hardware limitations.
 \par
-To test the capabilities of \textit{Neo}, \cref{sec:eval:algo} introduced a methodology to benchmark and analyze any collision avoidance controller for approaching objects.
-Our goal was to find a benchmark with \textit{verifiable} success rate that has \textit{repeatable} test runs, which are also \textit{relevant} for \textit{economical} sample sizes and rates \textit{fair} for vastly different methods.
+\Cref{fig:eval:results:distance} demonstrates the correct estimation of robot to object distance via the \acrshort{sdf}-based collision hull and that the object is closing in as much as it is allowed to.
+Despite our dodge constraint \cref{eq:neo:constraints:dodge} only being enforced on the $90$ shooting nodes over the $\SI{2.5}{\s}$ no trajectory was found, that created a distance, which undergoes the safety distance.
+In a real or simulation application a grid this thin would probably be enough to detect collisions.
+\par
+The overarching benchmark is also found to have a \textit{verifiable} success rate that has \textit{repeatable} test runs, which are also \textit{relevant} for \textit{economical} sample sizes and rates \textit{fair} for vastly different methods.
 \\
 \Cref{fig:eval:sampling:overview} and \cref{fig:eval:sampling:compare} visualize the \textit{fairness} of the success rate in form of uniformly spread impact locations.
 This spread allows the benchmark to cover the impact volume equally and result in a success rate, where every sample has the approximately same weight.
@@ -38,7 +53,7 @@ However, a potentially crocked sampling spread can be reached by an extremely lo
 The root cause is the euclidean distance, which is substantially shorter than the surface distance for samples at the sharper edge of the triaxial ellipsoid.
 To achieve such distance calculations more advanced methods \cite{karney_2026} would be required.
 Another shortcoming is the currently employed solver.
-\acrshort{slsqp} is sufficient for small sample sizes under $10^3$, for larger samples a different one like \acrshort{ipopt} would be required.
+\acrshort{slsqp} is sufficient for small sample sizes under $10^4$, for larger samples a different one like \acrshort{ipopt} would be required.
 \\
 Through out the whole benchmarking process in \cref{sec:eval:algo} the only point where randomness could come in is during the optimization of the inter-point distance.
 As these can be seeded a full reproducible algorithm was defined.
@@ -50,20 +65,5 @@ To avoid these we benchmarked the isolated path planning component.
 A drawback of the removal of the input and output systems is, that the path planning algorithm allows decides if a sufficient solution was found.
 This could be extended by introducing an independent stability check.
 However, as there is no ground truth stability criteria, this will screw the test towards specific methods.
-\par
-\Cref{sec:eval:app} proves the ability of our \textit{Neo} method to generate collision avoidance motions for objects on different trajectories.
-As mentioned before the synthesizer manged to capitalize on the substantial range of motion the H1-2 offers.
-\Cref{fig:eval:results:limits} suggests, that in order to push the success rate a smaller \acrshort{pos} reduction and higher torque limits in the ankle and knee joints would be necessary.
-This is also supported by the fact, that most of the failed tests were triggered by shallow angled objects targeted towards the chest or neck of the H1-2 (\cref{fig:eval:results:convSide}).
-A human would probably avoid these by lean over motions, which result in high strain on the weak ankle joints.
-For objects coming from the front a long hold of these leaned over pose would also be necessary, what raises the required torques even more.
-\\
-In reality these object are best avoided by small capture steps to increase the \acrshort{pos} and deliver a higher stability.
-\par
-\textit{Neo} found four major motion classes to evade the variety of different object launched at the humanoid.
-The motion generator managed to find these through optimization instead of using predefined motion primitives.
-It is however unclear, how different warm starts of the solver would have effected the solution, as our current implementation is optimizing without any initially defined values.
-\par
-To wrap up, we conclude the achievements of this project and list sensible future work tasks.
 
 

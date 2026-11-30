@@ -355,7 +355,7 @@ However, this would also include the errors of the chosen whole-body controller 
 The benchmark results from 500 individual test runs are visualized in \cref{fig:eval:results:conv}.
 The figure displays the starting position of each object, as well as the impact locations of trajectories that could not be evaded.
 Green marks a successfully generated avoidance trajectory, while orange shows occasions where the solver could not find an optimal motion.
-These failed runs originate from different causes, ranging from significantly exceeding the typical iteration count to divergence in the \acrfull{qp} problem.
+These failed runs originate from different causes, ranging from significantly exceeding the typical iteration count to divergence in the \acrshort{qp}.
 Overall, \textit{Neo} achieved an 85.0\% (425) success rate.
 % distance figure
 \begin{figure}
@@ -381,23 +381,25 @@ Overall, \textit{Neo} achieved an 85.0\% (425) success rate.
 Before we take a closer look at the non-converged cases, we visualize in \cref{fig:eval:results:distance} the distance between the robot and the projectile at each time step.
 \Cref{fig:eval:results:distance} displays the sequence of distances for every individual successful object trajectory.
 For better visualization, a convex hull around all sequences is drawn.
-All generated motions come closest to the robot around the middle of the trajectory.
+Most of the generated motions come closest to the robot around the middle of the trajectory.
 We also view the safety distance $d_\text{safe}$ in the form of a blue limit.
 As is typical for optimal control, the solutions found run the robot as close as allowed to the limitations, sometimes even going down to the minimal allowed distance.
 \\
 Another interesting insight is that for a minority of trajectories the robot is closest to the object before or after the mid time.
-These are probably object trajectories, which are extremely steep.
+These are object trajectories, which are extremely steep.
 For such evasion maneuvers, a leaning motion with long durations of close proximity to the object is the result.
-It is clear that the optimal collision-avoidance motion generator goes right up to the set constraint.
+It is clear that the optimal motions go right up to the set safety distance.
 \par
 To better understand limitations imposed by either the trajectory generator or Unitrees H1-2, we investigate the impact locations and velocity vectors of the non-converged trajectories.
 \Cref{fig:eval:results:conv} marks failed trajectory generation attempts as orange object starting points.
 For most of the trajectories our controller struggles with, the objects come either directly from the front or the back.
 The impact area for those objects lie primarily between the head and the upper torso.
+\Cref{fig:eval:results:convSide} shows that half of the trajectories path are launched from approximately behind the robots head.
+These objects all fly in a downwards slope, requiring the robot to lean its upper body forward, or execute a fast backwards lean over.
+It is likely that such quick upper body leans are outside the capabilities of the hardware.
 \par
-In order to investigate potential hardware restrictions, we examine the motion-defining torque controls in \cref{fig:eval:results:limits}.
+In order to investigate these potential hardware restrictions, we examine the motion-defining torque controls in \cref{fig:eval:results:limits}.
 As in the distance plot \cref{fig:eval:results:distance}, we display controls for each converged motion.
-A convex hull helps again to visualize the extreme values of all controls.
 The hardware torque limit for each joint is shown on the side of each plot, with minima and maxima marked for clarity.
 We find that the robot is relying heavily on ankle and negative knee torque to stabilize and balance itself, as all reach their boundaries over an excessive time frame.
 While hips and knees seem to be sufficiently powered, especially the ankle torques possibly limit the abilities of the robot to perform more demanding avoidance motions.
@@ -409,13 +411,13 @@ Our strategy, however, keeps the robot in a bipedal stance in order to avoid ris
 \\
 Another interesting point is the usage of high torque and range of motion usage in the torso joint.
 It was found that some of the explored motions, especially for steep or sideways approaching objects, were solved by aggressively moving the torso around the object to minimize the amount of time outside the default pose.
-\\
+\par
 Finally, we inspect the range of motion through \cref{fig:eval:results:limits}.
 While the hip joints offer a huge range of motion, which is barely used, ankles and especially knee joints are driven towards their joint boundaries.
 It is reasonable to assume that having the humanoid bend over could violate its dynamic stability constraint; therefore, the robot exploits squatting or upper body rotation to avoid collisions.
-Crouching, in particular, is bound by the lower joint limit of the knees, as shown in \cref{fig:eval:results:limits}. \par
-After we analyzed the generated motions, we found four distinct types, as well as clear hardware limitation of the employed H1-2 for fixed-feet bipedal object evasion.
-Our benchmark found these shortcomings and made them visible.
+Crouching, in particular, is bound by the lower joint limit of the knees, as shown in \cref{fig:eval:results:limits}.
+\\
+All of the successfully generated motions we found can be put into one of four classes.
 
 \subsubsection{Motion Classes} \label{sec:eval:app:motionClasses}
 \begin{figure}[h]
@@ -450,15 +452,22 @@ Our benchmark found these shortcomings and made them visible.
   }
   \label{fig:eval:results:motion}
 \end{figure}
-As a next step we explore the different strategies our optimal object avoidance generator \textit{Neo} found.
+Next up we present the different strategies our optimal object avoidance generator \textit{Neo} found.
 \Cref{fig:eval:results:motion} displays the four major evasion motions.
 By far the most common motion is a leaning pose perturbation.
 The robot mainly adjusts its upper body by tilting it away from the incoming object (\cref{fig:eval:results:motion:lean}).
 Two interesting strategies result from low-flying objects, orthogonally targeted towards the robot's front or back (\cref{fig:eval:results:motion:inverseNeo,fig:eval:results:motion:neo}).
 These object trajectories can be evaded by leaning back significantly, almost like the protagonist of the famous movie "The Matrix".
 We therefore call these extremely dynamic strategies reverse and classic neo evasion.
-% Additionally, both leverage a small rotation around the torso joint to keep the robot's balance.
 The last motion type is a crouching or squatting strategy.
 The humanoid crouches underneath low horizontal flying targets, as seen in \cref{fig:eval:results:motion:crouch}.
-For further visualization we provide a video with exemplary trajectories of the mentioned motion classes.
-We suspect a weakness in the robot's ability to avoid front- and back-targeted objects, as those need to be evaded by employing difficult and highly dynamic strategies, like crouching, as well as the neo motions.
+Together with the locations, where no motion could be generated (\cref{fig:eval:results:conv}), we suspect a weakness in the robot's ability to avoid front- and back-targeted objects, as those need to be evaded by employing difficult and highly dynamic strategies, like crouching, as well as the neo motions.
+Another problem for these scenarios could be the large deviation from the initial pose.
+As the joint pose objective term \cref{eq:neo:obj:joint} pulls the robot in an upright pose, such poses with strong lean over are penalized.
+\par
+On the flip side, \textit{Neo} managed to find four major motion classes to evade the variety of different objects launched at the H1-2.
+The motion generator managed to explore these through optimization instead of using predefined motion primitives.
+It especially rediscovered our previous bullet-dodge evasion maneuver, which we manually formulated in \cref{eq:morpheus:constraints}.
+This shows that the backwards lean over motion can not only be employed to amaze in theaters full of actions fans, but also serve as valid strategy to evade approaching objects.
+The classic and inverse neo moves however, force the robotics hardware towards its limits and balancing on the edge of stability.
+

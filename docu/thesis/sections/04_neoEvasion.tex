@@ -251,10 +251,10 @@ Its trajectory is not perturbed by gravity and therefore remains horizontal.
 As we want to test the motion generators ability to find a collision avoidance motion containing an evasion and recovering move, the whole duration is raised to $\SI{2.5}{\s}$.
 The amount of shooting nodes is raised to $90$.
 This is necessary as the constraints solely apply in between intervals.
-A sparse shooting gird what lead to possibly ignored collisions during the forward simulation.
+A sparse shooting gird would lead to possibly ignored collisions during the forward simulation.
 \\
 For the terminal pose we define an allowed joint angle offset of $\SI{0.1}{\radian}$.
-The newly introduced pose term (\cref{eq:neo:obj:joint}) of the objective function is weighted with $\omega_q = 10^{-6}$ to overshadow the regularization term \cref{eq:morpheus:obj:regularization}.
+The newly introduced pose term \cref{eq:neo:obj:joint} of the objective function is weighted with $\omega_q = 10^{-6}$ to overshadow the regularization term \cref{eq:morpheus:obj:regularization}.
 \Cref{tab:neo:variables} lists the above described changes to the earlier described \textit{Morpheus} setup (\cref{tab:morpheus:variables}).
 \begin{table}[H]
   \centering
@@ -343,27 +343,25 @@ The generated motion corresponding trajectories can be found in \cref{fig:neo:re
 \par
 Our first step is to walk through the motion sequence and analyze the calculated solution.
 As the generator optimizes for keeping the initial pose as long as possible the robot remains in an upright position until the fourth image.
-However, if we look at second and third image with the corresponding joint angles in \cref{fig:neo:results:graphs} at around $\SI{0.5}{\s}$, we find a change in joint angles.
+However, if we look at the second and third image with the corresponding joint angles in \cref{fig:neo:results:graphs} at around $\SI{0.5}{\s}$, we find a change in joint angles.
 It seems that the robot lowers its torso, to move into a more torque efficient pose and prepare for the following swing up motion.
 \Cref{fig:neo:results:graphs:leftAnkle,fig:neo:results:graphs:leftKnee} show a substantial temporal dip in torques, for the ankle and knee joint.
 To counter this, the hip joint angle needs to be slightly increased (\cref{fig:neo:results:graphs:leftHip}).
 \\
 Shortly before the object reaches the head, the robot is propelled back up and into a lean over pose.
-While the previous torque minimization was likely caused by the objective regularization term \cref{eq:morpheus:obj:regularization}, we did not include any initiative for leaning over.
-The fifth image in \cref{fig:morpheus:results:banner} displays the lean over part of the motion.
-The H1-2 is pushed to its limits, regarding the ankle and knee hardware limitations (\cref{fig:neo:results:graphs:leftKnee,fig:neo:results:graphs:leftAnkle}), as well as the \acrshort{zmp} position.
+This pose is induced by the approaching object, which pushes the robot to its limits, regarding the ankle and knee hardware limitations (\cref{fig:neo:results:graphs:leftKnee,fig:neo:results:graphs:leftAnkle}), as well as the \acrshort{zmp} position inside the \acrshort{pos}.
 \\
 At this point the object is approximately above the robots root.
-To avoid the object the robot squats underneath the object.
-It can be seen that \textit{Neo} pushes during the squat to the limit of the H1-2 hardware capabilities, using as much of the allowed hip and ankle torque as possible (\cref{fig:neo:results:graphs:leftKnee,fig:neo:results:graphs:leftAnkle}).
+To avoid it the robot moves into a low squat.
+It can be seen that \textit{Neo} uses high torques in the hip and ankle joints to deepen the squat as far as possible (\cref{fig:neo:results:graphs:leftKnee,fig:neo:results:graphs:leftAnkle}).
 \\
-Now that the object fully passed the robot, it recovers back into the initial pose.
+Now that the object fully passed the robots head, it recovers back into the initial pose.
 The torque profiles show, that most of the torques are coming from the ankle joints (\cref{fig:neo:results:graphs:leftAnkle,fig:neo:results:graphs:rightAnkle}).
 An explanation for the high torques at that point could be the slow recovery motion, as it drags on for roughly $\SI{0.7}{\s}$.
 \par
 Through out the motion it is apparent, that the motion generator successfully explores the capabilities of the H1-2, pushing it to the in \cref{eq:morpheus:constraints:joint} defined hardware limitations.
 The \acrshort{zmp} for example is pushed to the bounds of our reduced \acrshort{pos} during the lean phase at around $\SI{1.4}{\s}$.
-Also, the knee joints range of motion as well as available is also fully used for the squatting part of this specific motion.
+Also, the knee joints range of motion as well as available torque is fully used for the squatting part of this specific motion.
 Compared to the previous motion, this one not only uses high torques in the ankles, but also for the knee joints.
 This results in a lower squat and more dynamic motion overall.
 \\
