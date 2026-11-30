@@ -13,6 +13,7 @@
 \usepackage[T1]{fontenc}
 \usepackage[linktocpage=true]{hyperref}
 \usepackage[acronym]{glossaries}
+\usepackage{geometry}
 \makeglossaries
 \input{glossary.tex}
 \usepackage{graphicx}
@@ -154,18 +155,18 @@
 \newpage
 \input{sections/prefix/ai_acknowledgment.tex}
 
-\newpage
-\printglossary[type=\acronymtype, title=Acronyms and Abbreviations]
-
 % \newpage
 % \input{sections/prefix/personal_acknowledgements.tex}
 
 \ \\
-\newpage
+\newgeometry{left=5cm, right=5cm, top=5cm, bottom=5cm}
 \input{sections/00b_abstract.tex}
+\restoregeometry
+
+\input{sections/00a_zusammenfassung.tex}
 
 \newpage
-\input{sections/00a_zusammenfassung.tex}
+\printglossary[type=\acronymtype, title=Acronyms and Abbreviations]
 
 % \newpage
 % \input{sections/prefix/mathematicalNotation.tex}

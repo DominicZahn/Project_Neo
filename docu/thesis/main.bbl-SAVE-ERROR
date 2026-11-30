@@ -1,0 +1,3240 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{tong_2024}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=aa2b329134c9b102168f0336ac261db7}{%
+           family={Tong},
+           familyi={T\bibinitperiod},
+           given={Yuchuang},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=a580d4b27cb901a9aa355d400bd9c16e}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Haotian},
+           giveni={H\bibinitperiod}}}%
+        {{hash=aee5eda4e9b2cd6f3104757a41243d9e}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Zhengtao},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{d449676e776b4c4902220d954a2da332}
+      \strng{fullhash}{d449676e776b4c4902220d954a2da332}
+      \strng{fullhashraw}{d449676e776b4c4902220d954a2da332}
+      \strng{bibnamehash}{d449676e776b4c4902220d954a2da332}
+      \strng{authorbibnamehash}{d449676e776b4c4902220d954a2da332}
+      \strng{authornamehash}{d449676e776b4c4902220d954a2da332}
+      \strng{authorfullhash}{d449676e776b4c4902220d954a2da332}
+      \strng{authorfullhashraw}{d449676e776b4c4902220d954a2da332}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{2329-9274}
+      \field{journaltitle}{IEEE/CAA Journal of Automatica Sinica}
+      \field{month}{2}
+      \field{number}{2}
+      \field{shorttitle}{Advancements in {{Humanoid Robots}}}
+      \field{title}{Advancements in {{Humanoid Robots}}: {{A Comprehensive Review}} and { {Future Prospects}}}
+      \field{volume}{11}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{pages}{301\bibrangedash 328}
+      \range{pages}{28}
+      \verb{doi}
+      \verb 10.1109/JAS.2023.124140
+      \endverb
+    \endentry
+    \entry{sun_2026}{article}{}{}
+      \name{author}{10}{}{%
+        {{hash=f428c76a6843bb35eaba5b205967df85}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Zhenguo},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=213e651c4f346ebdcfe7c1403bf61e39}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Yibo},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=a3475b008db29203851454b87d30ed95}{%
+           family={Meng},
+           familyi={M\bibinitperiod},
+           given={Yuan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=448b0430fb4d3d7ed29d2f950988934c}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Xukun},
+           giveni={X\bibinitperiod}}}%
+        {{hash=17b6a43f5598c7efd897f9d254090fdd}{%
+           family={Sun},
+           familyi={S\bibinitperiod},
+           given={Yu},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e5b145345a59ec56d2a2747ae81c40f6}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Haojun},
+           giveni={H\bibinitperiod}}}%
+        {{hash=5fdf20bed5739f876e1093dca5c9fbf6}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Bo-Sheng},
+           giveni={B\bibinithyphendelim S\bibinitperiod}}}%
+        {{hash=a7e1cd481a680d5ca7664dfa2abb5958}{%
+           family={Bing},
+           familyi={B\bibinitperiod},
+           given={Zhenshan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=f0b30f46a1651ff938af38e8ee0ea476}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Xinlong},
+           giveni={X\bibinitperiod}}}%
+        {{hash=c45d8c33e4ef56b7d84b362173fe9d96}{%
+           family={Knoll},
+           familyi={K\bibinitperiod},
+           given={Alois},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{fc2dd6021611503f676c913fac4bc6df}
+      \strng{fullhash}{b22fd1a605f7a823f35cd02039dc03dc}
+      \strng{fullhashraw}{b22fd1a605f7a823f35cd02039dc03dc}
+      \strng{bibnamehash}{fc2dd6021611503f676c913fac4bc6df}
+      \strng{authorbibnamehash}{fc2dd6021611503f676c913fac4bc6df}
+      \strng{authornamehash}{fc2dd6021611503f676c913fac4bc6df}
+      \strng{authorfullhash}{b22fd1a605f7a823f35cd02039dc03dc}
+      \strng{authorfullhashraw}{b22fd1a605f7a823f35cd02039dc03dc}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{2377-3766}
+      \field{journaltitle}{IEEE Robotics and Automation Letters}
+      \field{month}{10}
+      \field{number}{10}
+      \field{shorttitle}{{{RobotDancing}}}
+      \field{title}{{{RobotDancing}}: {{Residual-Action Reinforcement Learning Enables Robust Long-Horizon Humanoid Motion Tracking}}}
+      \field{volume}{11}
+      \field{year}{2026}
+      \field{pages}{11267\bibrangedash 11274}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/LRA.2026.3723309
+      \endverb
+    \endentry
+    \entry{ren_2026}{misc}{}{}
+      \name{author}{10}{}{%
+        {{hash=2d83d0d73ce9f19c3ec16b7ba45122dc}{%
+           family={Ren},
+           familyi={R\bibinitperiod},
+           given={Junli},
+           giveni={J\bibinitperiod}}}%
+        {{hash=40c73b663e88cf239f4859900260008a}{%
+           family={Long},
+           familyi={L\bibinitperiod},
+           given={Junfeng},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f39d73c2040236ebf9896a42646cfa06}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Tao},
+           giveni={T\bibinitperiod}}}%
+        {{hash=734959db07abd1068cdae8074827c3c6}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Huayi},
+           giveni={H\bibinitperiod}}}%
+        {{hash=e0662b7b8be5a7a0b1581114b2c86f34}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Zirui},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=9498a47f9c8b4c49e39a3a89ea89847a}{%
+           family={Jia},
+           familyi={J\bibinitperiod},
+           given={Feiyu},
+           giveni={F\bibinitperiod}}}%
+        {{hash=617c3dfefd9eb92b86137977ec96fa36}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Wentao},
+           giveni={W\bibinitperiod}}}%
+        {{hash=9d02bba7e4893c3e13e5c1fd3739858c}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Jingbo},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e85079235b2a8c88ee9360e55b37523a}{%
+           family={Luo},
+           familyi={L\bibinitperiod},
+           given={Ping},
+           giveni={P\bibinitperiod}}}%
+        {{hash=78c3efd65257b83eadb84e53bb73b894}{%
+           family={Pang},
+           familyi={P\bibinitperiod},
+           given={Jiangmiao},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{f6c263a03d6791c54c234a8329fdb6b4}
+      \strng{fullhash}{070718c66c50aee956bc7809fc1dce8a}
+      \strng{fullhashraw}{070718c66c50aee956bc7809fc1dce8a}
+      \strng{bibnamehash}{f6c263a03d6791c54c234a8329fdb6b4}
+      \strng{authorbibnamehash}{f6c263a03d6791c54c234a8329fdb6b4}
+      \strng{authornamehash}{f6c263a03d6791c54c234a8329fdb6b4}
+      \strng{authorfullhash}{070718c66c50aee956bc7809fc1dce8a}
+      \strng{authorfullhashraw}{070718c66c50aee956bc7809fc1dce8a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{eprintclass}{cs.RO}
+      \field{eprinttype}{arXiv}
+      \field{month}{3}
+      \field{number}{arXiv:2510.18002}
+      \field{shorttitle}{Humanoid {{Goalkeeper}}}
+      \field{title}{Humanoid {{Goalkeeper}}: {{Learning}} from {{Position Conditioned Task-Motion Constraints}}}
+      \field{year}{2026}
+      \verb{doi}
+      \verb 10.48550/arXiv.2510.18002
+      \endverb
+      \verb{eprint}
+      \verb 2510.18002
+      \endverb
+    \endentry
+    \entry{yang_2026}{misc}{}{}
+      \name{author}{3}{}{%
+        {{hash=b4b88b892e1b1d4420596992090a0ac6}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Lizhi},
+           giveni={L\bibinitperiod}}}%
+        {{hash=e3c41bb58a98b411e333e968aea88231}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Junheng},
+           giveni={J\bibinitperiod}}}%
+        {{hash=26ca3c454a548ddf7d6f1d59d368af6f}{%
+           family={Ames},
+           familyi={A\bibinitperiod},
+           given={Aaron\bibnamedelima D.},
+           giveni={A\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{b00512b5f91bf32c5731ed502e7188aa}
+      \strng{fullhash}{b00512b5f91bf32c5731ed502e7188aa}
+      \strng{fullhashraw}{b00512b5f91bf32c5731ed502e7188aa}
+      \strng{bibnamehash}{b00512b5f91bf32c5731ed502e7188aa}
+      \strng{authorbibnamehash}{b00512b5f91bf32c5731ed502e7188aa}
+      \strng{authornamehash}{b00512b5f91bf32c5731ed502e7188aa}
+      \strng{authorfullhash}{b00512b5f91bf32c5731ed502e7188aa}
+      \strng{authorfullhashraw}{b00512b5f91bf32c5731ed502e7188aa}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{eprintclass}{cs.RO}
+      \field{eprinttype}{arXiv}
+      \field{month}{7}
+      \field{number}{arXiv:2607.28623}
+      \field{shorttitle}{{{PAC-MAN}}}
+      \field{title}{{{PAC-MAN}}: {{Perception-Aware CBF-RL}} for {{Whole-Body Safety}} in {{Humanoid Dodgeball}}}
+      \field{year}{2026}
+      \verb{doi}
+      \verb 10.48550/arXiv.2607.28623
+      \endverb
+      \verb{eprint}
+      \verb 2607.28623
+      \endverb
+    \endentry
+    \entry{kaneko_2004}{inproceedings}{}{}
+      \name{author}{8}{}{%
+        {{hash=da7f1f09e8e61b2ee70df6838eb6fa67}{%
+           family={Kaneko},
+           familyi={K\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=3267c3ce0a3b9326637a42bc9c2706b1}{%
+           family={Kanehiro},
+           familyi={K\bibinitperiod},
+           given={F.},
+           giveni={F\bibinitperiod}}}%
+        {{hash=2eef7c0e6258a41786c9906e7fb5e66c}{%
+           family={Kajita},
+           familyi={K\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=86e365b9a3dfec9777c2bfe622867b8c}{%
+           family={Hirukawa},
+           familyi={H\bibinitperiod},
+           given={H.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=1afbcf3911929c4b133b7ab52b55cdf9}{%
+           family={Kawasaki},
+           familyi={K\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+        {{hash=86c2897394419855da7b6a0a34ad6877}{%
+           family={Hirata},
+           familyi={H\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a602ddc578275f31d94a4c88e0377799}{%
+           family={Akachi},
+           familyi={A\bibinitperiod},
+           given={K.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=ccf20b01fc86b996670f7090245aab31}{%
+           family={Isozumi},
+           familyi={I\bibinitperiod},
+           given={T.},
+           giveni={T\bibinitperiod}}}%
+      }
+      \strng{namehash}{c82ed91921c831003cd836554d87a3fe}
+      \strng{fullhash}{b177333df89304fc20b1e94fbfe51af8}
+      \strng{fullhashraw}{b177333df89304fc20b1e94fbfe51af8}
+      \strng{bibnamehash}{c82ed91921c831003cd836554d87a3fe}
+      \strng{authorbibnamehash}{c82ed91921c831003cd836554d87a3fe}
+      \strng{authornamehash}{c82ed91921c831003cd836554d87a3fe}
+      \strng{authorfullhash}{b177333df89304fc20b1e94fbfe51af8}
+      \strng{authorfullhashraw}{b177333df89304fc20b1e94fbfe51af8}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{{{IEEE International Conference}} on {{Robotics}} and {{ Automation}}, 2004. {{Proceedings}}. {{ICRA}} '04. 2004}
+      \field{eventtitle}{{{IEEE International Conference}} on {{Robotics}} and {{ Automation}}, 2004. {{ICRA}} '04. 2004}
+      \field{issn}{1050-4729}
+      \field{month}{4}
+      \field{title}{Humanoid Robot {{HRP-2}}}
+      \field{volume}{2}
+      \field{year}{2004}
+      \field{dateera}{ce}
+      \field{pages}{1083\bibrangedash 1090 Vol.2}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1109/ROBOT.2004.1307969
+      \endverb
+    \endentry
+    \entry{pratt_2006}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=7aada8d85f6ca72305930b4e798a6c15}{%
+           family={Pratt},
+           familyi={P\bibinitperiod},
+           given={Jerry},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f5201910495bdb448680a7ebce370163}{%
+           family={Carff},
+           familyi={C\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+        {{hash=bc8d2a98abf667545c648c70f52d4e05}{%
+           family={Drakunov},
+           familyi={D\bibinitperiod},
+           given={Sergey},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a96f0fe3df036230e25dcc494fc0fe5a}{%
+           family={Goswami},
+           familyi={G\bibinitperiod},
+           given={Ambarish},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{e710f39a17a61ff4b205b779b10d6590}
+      \strng{fullhash}{bb0f483d5c5365af9dcbe2703e21be32}
+      \strng{fullhashraw}{bb0f483d5c5365af9dcbe2703e21be32}
+      \strng{bibnamehash}{e710f39a17a61ff4b205b779b10d6590}
+      \strng{authorbibnamehash}{e710f39a17a61ff4b205b779b10d6590}
+      \strng{authornamehash}{e710f39a17a61ff4b205b779b10d6590}
+      \strng{authorfullhash}{bb0f483d5c5365af9dcbe2703e21be32}
+      \strng{authorfullhashraw}{bb0f483d5c5365af9dcbe2703e21be32}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{booktitle}{2006 6th {IEEE}-{RAS} {International} {Conference} on {Humanoid} {Robots}}
+      \field{month}{12}
+      \field{note}{ISSN: 2164-0580}
+      \field{shorttitle}{Capture {Point}}
+      \field{title}{Capture {Point}: {A} {Step} toward {Humanoid} {Push} {Recovery}}
+      \field{year}{2006}
+      \field{pages}{200\bibrangedash 207}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/ICHR.2006.321385
+      \endverb
+    \endentry
+    \entry{huang_2022}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=637489fac60df5e69370e7df161796d7}{%
+           family={Huang},
+           familyi={H\bibinitperiod},
+           given={Qiang},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=a9d7d8ee1c80e427d7871438edc01921}{%
+           family={Dong},
+           familyi={D\bibinitperiod},
+           given={Chencheng},
+           giveni={C\bibinitperiod}}}%
+        {{hash=dd7f045b8fbe804890b12e0c56527d46}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Zhangguo},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=8775a61464bbcc28df1f61af2da5ba4a}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Xuechao},
+           giveni={X\bibinitperiod}}}%
+        {{hash=ac0d2a9c74a8b02d53414be52b6bc029}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Qingqing},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=2b7f83f95c5a8383ab23a7abd93e4eac}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Huanzhong},
+           giveni={H\bibinitperiod}}}%
+        {{hash=7bcdda5f3140669ec6a911ffe7475168}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Huaxin},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{00bf1923f8809f0882dfada92f97dccb}
+      \strng{fullhash}{e03af19d0f0626f88d01230bd0c689db}
+      \strng{fullhashraw}{e03af19d0f0626f88d01230bd0c689db}
+      \strng{bibnamehash}{00bf1923f8809f0882dfada92f97dccb}
+      \strng{authorbibnamehash}{00bf1923f8809f0882dfada92f97dccb}
+      \strng{authornamehash}{00bf1923f8809f0882dfada92f97dccb}
+      \strng{authorfullhash}{e03af19d0f0626f88d01230bd0c689db}
+      \strng{authorfullhashraw}{e03af19d0f0626f88d01230bd0c689db}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1941-014X}
+      \field{journaltitle}{IEEE/ASME Transactions on Mechatronics}
+      \field{month}{10}
+      \field{number}{5}
+      \field{title}{Resistant {{Compliance Control}} for {{Biped Robot Inspired}} by {{ Humanlike Behavior}}}
+      \field{volume}{27}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{pages}{3463\bibrangedash 3473}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1109/TMECH.2021.3139332
+      \endverb
+    \endentry
+    \entry{mccartney_2020}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=b4731ec67638ae27eeb75dce0d19ee32}{%
+           family={McCartney},
+           familyi={M\bibinitperiod},
+           given={Glenn},
+           giveni={G\bibinitperiod}}}%
+        {{hash=ff57de832bb63966a46c295d1b70a656}{%
+           family={McCartney},
+           familyi={M\bibinitperiod},
+           given={Andrew},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{2f2b8ad809d66bdcf3c7f736387f0f14}
+      \strng{fullhash}{2f2b8ad809d66bdcf3c7f736387f0f14}
+      \strng{fullhashraw}{2f2b8ad809d66bdcf3c7f736387f0f14}
+      \strng{bibnamehash}{2f2b8ad809d66bdcf3c7f736387f0f14}
+      \strng{authorbibnamehash}{2f2b8ad809d66bdcf3c7f736387f0f14}
+      \strng{authornamehash}{2f2b8ad809d66bdcf3c7f736387f0f14}
+      \strng{authorfullhash}{2f2b8ad809d66bdcf3c7f736387f0f14}
+      \strng{authorfullhashraw}{2f2b8ad809d66bdcf3c7f736387f0f14}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{26}
+      \field{issn}{0959-6119}
+      \field{journaltitle}{International Journal of Contemporary Hospitality Management}
+      \field{month}{10}
+      \field{number}{12}
+      \field{shortjournal}{International Journal of Contemporary Hospitality Management}
+      \field{shorttitle}{Rise of the Machines}
+      \field{title}{Rise of the Machines: Towards a Conceptual Service-Robot Research Framework for the Hospitality and Tourism Industry}
+      \field{volume}{32}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \field{pages}{3835\bibrangedash 3851}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1108/IJCHM-05-2020-0450
+      \endverb
+    \endentry
+    \entry{canny_1988}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=fa344b67077711bfaa0525254de2977a}{%
+           family={Canny},
+           familyi={C\bibinitperiod},
+           given={John},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {MIT press}%
+      }
+      \strng{namehash}{fa344b67077711bfaa0525254de2977a}
+      \strng{fullhash}{fa344b67077711bfaa0525254de2977a}
+      \strng{fullhashraw}{fa344b67077711bfaa0525254de2977a}
+      \strng{bibnamehash}{fa344b67077711bfaa0525254de2977a}
+      \strng{authorbibnamehash}{fa344b67077711bfaa0525254de2977a}
+      \strng{authornamehash}{fa344b67077711bfaa0525254de2977a}
+      \strng{authorfullhash}{fa344b67077711bfaa0525254de2977a}
+      \strng{authorfullhashraw}{fa344b67077711bfaa0525254de2977a}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{The complexity of robot motion planning}
+      \field{year}{1988}
+    \endentry
+    \entry{kohlbrenner_2026}{misc}{}{}
+      \name{author}{6}{}{%
+        {{hash=78d5fed343471757470b5325b201c206}{%
+           family={Kohlbrenner},
+           familyi={K\bibinitperiod},
+           given={Carson},
+           giveni={C\bibinitperiod}}}%
+        {{hash=76b1cfef78153ae82bedb5683758d929}{%
+           family={Pudasaini},
+           familyi={P\bibinitperiod},
+           given={Niraj},
+           giveni={N\bibinitperiod}}}%
+        {{hash=bef59d3ffdc9e66b11c94553857c1fb7}{%
+           family={Xie},
+           familyi={X\bibinitperiod},
+           given={William},
+           giveni={W\bibinitperiod}}}%
+        {{hash=2012bdda362cf427cecc0084bc3ae50c}{%
+           family={Sivagnanadasan},
+           familyi={S\bibinitperiod},
+           given={Naren},
+           giveni={N\bibinitperiod}}}%
+        {{hash=9ae6ceca64dceedf87ea64f70860cd62}{%
+           family={Correll},
+           familyi={C\bibinitperiod},
+           given={Nikolaus},
+           giveni={N\bibinitperiod}}}%
+        {{hash=be3eaa574f827d40c2a9fbad51585b81}{%
+           family={Roncone},
+           familyi={R\bibinitperiod},
+           given={Alessandro},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{857e40666c48097b85f6588716de7108}
+      \strng{fullhash}{2c06c6e233321a2435a6179f251b3f02}
+      \strng{fullhashraw}{2c06c6e233321a2435a6179f251b3f02}
+      \strng{bibnamehash}{857e40666c48097b85f6588716de7108}
+      \strng{authorbibnamehash}{857e40666c48097b85f6588716de7108}
+      \strng{authornamehash}{857e40666c48097b85f6588716de7108}
+      \strng{authorfullhash}{2c06c6e233321a2435a6179f251b3f02}
+      \strng{authorfullhashraw}{2c06c6e233321a2435a6179f251b3f02}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{28}
+      \field{eprinttype}{arxiv}
+      \field{month}{4}
+      \field{number}{{arXiv}:2604.25554}
+      \field{title}{Egocentric Tactile and Proximity Sensors as Observation Priors for Humanoid Collision Avoidance}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.48550/arXiv.2604.25554
+      \endverb
+      \verb{eprint}
+      \verb 2604.25554 [cs.RO]
+      \endverb
+    \endentry
+    \entry{casas_2025}{inproceedings}{}{}
+      \name{author}{7}{}{%
+        {{hash=d38865cd7bb8eef4e806a1eda05b30aa}{%
+           family={Casas},
+           familyi={C\bibinitperiod},
+           given={Sergio},
+           giveni={S\bibinitperiod}}}%
+        {{hash=c28129ad57a57d4b64abadfd8169aca0}{%
+           family={Agro},
+           familyi={A\bibinitperiod},
+           given={Ben},
+           giveni={B\bibinitperiod}}}%
+        {{hash=f75e0187fe262cc5bd18341002bf197a}{%
+           family={Mao},
+           familyi={M\bibinitperiod},
+           given={Jiageng},
+           giveni={J\bibinitperiod}}}%
+        {{hash=5febbf27e7f7a9bd0596244d7a746290}{%
+           family={Gilles},
+           familyi={G\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod}}}%
+        {{hash=549735684f8f401d62ffcc0522e4694e}{%
+           family={Cui},
+           familyi={C\bibinitperiod},
+           given={Alexander},
+           giveni={A\bibinitperiod}}}%
+        {{hash=d259e1ecac1b63f36e8b848bba9d82eb}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod}}}%
+        {{hash=bc58c1e920023b071a4d0695299cf804}{%
+           family={Urtasun},
+           familyi={U\bibinitperiod},
+           given={Raquel},
+           giveni={R\bibinitperiod}}}%
+      }
+      \name{editor}{6}{}{%
+        {{hash=4b50e741a7dba42c324c39c81ef815a9}{%
+           family={Leonardis},
+           familyi={L\bibinitperiod},
+           given={Aleš},
+           giveni={A\bibinitperiod}}}%
+        {{hash=a33944841ee65fd69c36a4585fe3263d}{%
+           family={Ricci},
+           familyi={R\bibinitperiod},
+           given={Elisa},
+           giveni={E\bibinitperiod}}}%
+        {{hash=507b5db9b42e37f1dc7fd50bac7cd869}{%
+           family={Roth},
+           familyi={R\bibinitperiod},
+           given={Stefan},
+           giveni={S\bibinitperiod}}}%
+        {{hash=2a74ec28b731b015747e2af5f0b519e1}{%
+           family={Russakovsky},
+           familyi={R\bibinitperiod},
+           given={Olga},
+           giveni={O\bibinitperiod}}}%
+        {{hash=a5137e6d768f19138ed8c6cfdd862a1d}{%
+           family={Sattler},
+           familyi={S\bibinitperiod},
+           given={Torsten},
+           giveni={T\bibinitperiod}}}%
+        {{hash=ae9ab57e4b78bc8d8d15dd0850fae037}{%
+           family={Varol},
+           familyi={V\bibinitperiod},
+           given={Gül},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Cham}%
+      }
+      \list{publisher}{1}{%
+        {Springer Nature Switzerland}%
+      }
+      \strng{namehash}{dd457a1ff33ff243201d0290547f0e9b}
+      \strng{fullhash}{d7b8b3c6f3d4d218c0c4653cc1e0016a}
+      \strng{fullhashraw}{d7b8b3c6f3d4d218c0c4653cc1e0016a}
+      \strng{bibnamehash}{dd457a1ff33ff243201d0290547f0e9b}
+      \strng{authorbibnamehash}{dd457a1ff33ff243201d0290547f0e9b}
+      \strng{authornamehash}{dd457a1ff33ff243201d0290547f0e9b}
+      \strng{authorfullhash}{d7b8b3c6f3d4d218c0c4653cc1e0016a}
+      \strng{authorfullhashraw}{d7b8b3c6f3d4d218c0c4653cc1e0016a}
+      \strng{editorbibnamehash}{7ecf1cd59056deb8971bb63792e474eb}
+      \strng{editornamehash}{7ecf1cd59056deb8971bb63792e474eb}
+      \strng{editorfullhash}{60e06d3f39495a9acc1c0a51ecb627dc}
+      \strng{editorfullhashraw}{60e06d3f39495a9acc1c0a51ecb627dc}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{booktitle}{Computer {{Vision}} -- {{ECCV}} 2024}
+      \field{isbn}{978-3-031-73223-2}
+      \field{langid}{english}
+      \field{shorttitle}{{{DeTra}}}
+      \field{title}{{{DeTra}}: {{A Unified Model}} for~{{Object Detection}} and~{{ Trajectory Forecasting}}}
+      \field{year}{2025}
+      \field{pages}{326\bibrangedash 342}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1007/978-3-031-73223-2_19
+      \endverb
+    \endentry
+    \entry{gad_2022}{article}{}{}
+      \name{author}{6}{}{%
+        {{hash=b3f2c50bffce2f89718d952561fd4aa4}{%
+           family={Gad},
+           familyi={G\bibinitperiod},
+           given={Abdalla},
+           giveni={A\bibinitperiod}}}%
+        {{hash=4af9eaded03a8467be25d916bc7edeeb}{%
+           family={Basmaji},
+           familyi={B\bibinitperiod},
+           given={Tasnim},
+           giveni={T\bibinitperiod}}}%
+        {{hash=f755bf6451232ed64f9153cc3f223805}{%
+           family={Yaghi},
+           familyi={Y\bibinitperiod},
+           given={Maha},
+           giveni={M\bibinitperiod}}}%
+        {{hash=3a232ef18c0d6118ef8184282dc02c00}{%
+           family={Alheeh},
+           familyi={A\bibinitperiod},
+           given={Huda},
+           giveni={H\bibinitperiod}}}%
+        {{hash=ca06f655076bbae1757d8884dd478692}{%
+           family={Alkhedher},
+           familyi={A\bibinitperiod},
+           given={Mohammad},
+           giveni={M\bibinitperiod}}}%
+        {{hash=1f250e5e033d611f6473e724a433606b}{%
+           family={Ghazal},
+           familyi={G\bibinitperiod},
+           given={Mohammed},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Multidisciplinary Digital Publishing Institute}%
+      }
+      \strng{namehash}{159d8429e23d8d1a3b6c5a32a5de65f5}
+      \strng{fullhash}{7ea68bf74273d03d590a8998f6016619}
+      \strng{fullhashraw}{7ea68bf74273d03d590a8998f6016619}
+      \strng{bibnamehash}{159d8429e23d8d1a3b6c5a32a5de65f5}
+      \strng{authorbibnamehash}{159d8429e23d8d1a3b6c5a32a5de65f5}
+      \strng{authornamehash}{159d8429e23d8d1a3b6c5a32a5de65f5}
+      \strng{authorfullhash}{7ea68bf74273d03d590a8998f6016619}
+      \strng{authorfullhashraw}{7ea68bf74273d03d590a8998f6016619}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{2076-3417}
+      \field{journaltitle}{Applied Sciences}
+      \field{langid}{english}
+      \field{month}{10}
+      \field{number}{19}
+      \field{shorttitle}{Multiple {{Object Tracking}} in {{Robotic Applications}}}
+      \field{title}{Multiple {{Object Tracking}} in {{Robotic Applications}}: {{Trends}} and {{Challenges}}}
+      \field{volume}{12}
+      \field{year}{2022}
+      \field{dateera}{ce}
+      \field{pages}{9408}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.3390/app12199408
+      \endverb
+    \endentry
+    \entry{gu_2026}{article}{}{}
+      \name{author}{18}{}{%
+        {{hash=9d5f795f2caf97961c0131a425f7247c}{%
+           family={Gu},
+           familyi={G\bibinitperiod},
+           given={Zhaoyuan},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=e3c41bb58a98b411e333e968aea88231}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Junheng},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0a51cfe77df3dc95d25f6124be22e316}{%
+           family={Shen},
+           familyi={S\bibinitperiod},
+           given={Wenlan},
+           giveni={W\bibinitperiod}}}%
+        {{hash=4106141d002345c5f77e0e562f203b64}{%
+           family={Yu},
+           familyi={Y\bibinitperiod},
+           given={Wenhao},
+           giveni={W\bibinitperiod}}}%
+        {{hash=b6e5032c87afef786dc9f8f9e8c569fa}{%
+           family={Xie},
+           familyi={X\bibinitperiod},
+           given={Zhaoming},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=ff46c331d0916874bdda69b1d2ef41fe}{%
+           family={McCrory},
+           familyi={M\bibinitperiod},
+           given={Stephen},
+           giveni={S\bibinitperiod}}}%
+        {{hash=7f2bde3291c3377555abe93865c35ffd}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Xianyi},
+           giveni={X\bibinitperiod}}}%
+        {{hash=93e78ed8631c3aedfb1d08e8b86c49ba}{%
+           family={Shamsah},
+           familyi={S\bibinitperiod},
+           given={Abdulaziz},
+           giveni={A\bibinitperiod}}}%
+        {{hash=c7398bdba8dc03b08c43a3f57333d7e9}{%
+           family={Griffin},
+           familyi={G\bibinitperiod},
+           given={Robert},
+           giveni={R\bibinitperiod}}}%
+        {{hash=f5c7bbcb64010ff9557a4a84200a4f49}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={C.\bibnamedelimi Karen},
+           giveni={C\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=bc2f56429a9eeb8b728ddd8e382267df}{%
+           family={Kheddar},
+           familyi={K\bibinitperiod},
+           given={Abderrahmane},
+           giveni={A\bibinitperiod}}}%
+        {{hash=eaf6d025c486d283ccc7c617f05b7214}{%
+           family={Peng},
+           familyi={P\bibinitperiod},
+           given={Xue\bibnamedelima Bin},
+           giveni={X\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=f86434cb0d86ba7eac5b0e3f3236abf0}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Yuke},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=a65e0dcf7d61134ee634d3a12fbc6fc9}{%
+           family={Shi},
+           familyi={S\bibinitperiod},
+           given={Guanya},
+           giveni={G\bibinitperiod}}}%
+        {{hash=45a180aa104e06e090f2c1e0636cfec5}{%
+           family={Nguyen},
+           familyi={N\bibinitperiod},
+           given={Quan},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=37c1b69f2ac4372d4b131098b0b60766}{%
+           family={Cheng},
+           familyi={C\bibinitperiod},
+           given={Gordon},
+           giveni={G\bibinitperiod}}}%
+        {{hash=b2058bd06cf63096abcd492595c342f3}{%
+           family={Gao},
+           familyi={G\bibinitperiod},
+           given={Huijun},
+           giveni={H\bibinitperiod}}}%
+        {{hash=da728d317e48db6ee2f1cd63d2c9bc80}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Ye},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{972359cb09e9dde64e5885bccaeb9403}
+      \strng{fullhash}{e173d14d3d9f2fad55866993af1a836d}
+      \strng{fullhashraw}{e173d14d3d9f2fad55866993af1a836d}
+      \strng{bibnamehash}{972359cb09e9dde64e5885bccaeb9403}
+      \strng{authorbibnamehash}{972359cb09e9dde64e5885bccaeb9403}
+      \strng{authornamehash}{972359cb09e9dde64e5885bccaeb9403}
+      \strng{authorfullhash}{e173d14d3d9f2fad55866993af1a836d}
+      \strng{authorfullhashraw}{e173d14d3d9f2fad55866993af1a836d}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{1941-014X}
+      \field{journaltitle}{IEEE/ASME Transactions on Mechatronics}
+      \field{month}{4}
+      \field{number}{2}
+      \field{shorttitle}{Humanoid {{Locomotion}} and {{Manipulation}}}
+      \field{title}{Humanoid {{Locomotion}} and {{Manipulation}}: {{Current Progress}} and {{Challenges}} in {{Control}}, {{Planning}}, and {{Learning}}}
+      \field{volume}{31}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \field{pages}{2300\bibrangedash 2330}
+      \range{pages}{31}
+      \verb{doi}
+      \verb 10.1109/TMECH.2025.3579247
+      \endverb
+    \endentry
+    \entry{zhao_2026}{misc}{}{}
+      \name{author}{5}{}{%
+        {{hash=5fe574225f6b7b66a39aa94c33fb1b54}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Yongen},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=e1ff6f8d4b7baf55e248486d4ae50e7b}{%
+           family={Xu},
+           familyi={X\bibinitperiod},
+           given={Zihao},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=681ff92045b01a50a055da529ef853ec}{%
+           family={Lu},
+           familyi={L\bibinitperiod},
+           given={Wenzhi},
+           giveni={W\bibinitperiod}}}%
+        {{hash=9a4896e5009a3a21d30ca66a16a706c0}{%
+           family={Chu},
+           familyi={C\bibinitperiod},
+           given={Zhen},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=04109df5c2569cd80518e4a5994db994}{%
+           family={Hao},
+           familyi={H\bibinitperiod},
+           given={Ce},
+           giveni={C\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{30ac2be9d3e61cd19cacd47e5c18ce0d}
+      \strng{fullhash}{317611e1db2b6931f4e5b854500f5b87}
+      \strng{fullhashraw}{317611e1db2b6931f4e5b854500f5b87}
+      \strng{bibnamehash}{30ac2be9d3e61cd19cacd47e5c18ce0d}
+      \strng{authorbibnamehash}{30ac2be9d3e61cd19cacd47e5c18ce0d}
+      \strng{authornamehash}{30ac2be9d3e61cd19cacd47e5c18ce0d}
+      \strng{authorfullhash}{317611e1db2b6931f4e5b854500f5b87}
+      \strng{authorfullhashraw}{317611e1db2b6931f4e5b854500f5b87}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{eprintclass}{cs.RO}
+      \field{eprinttype}{arXiv}
+      \field{month}{4}
+      \field{number}{arXiv:2604.23761}
+      \field{title}{Unleashing the {{Agility}} of {{Wheeled-Legged Robots}} for {{ High-Dynamic Reflexive Obstacle Evasion}}}
+      \field{year}{2026}
+      \verb{doi}
+      \verb 10.48550/arXiv.2604.23761
+      \endverb
+      \verb{eprint}
+      \verb 2604.23761
+      \endverb
+    \endentry
+    \entry{zhang_2026}{article}{}{}
+      \name{author}{7}{}{%
+        {{hash=3e198c277b61eb94a13cf16f9b6278cc}{%
+           family={Zhang},
+           familyi={Z\bibinitperiod},
+           given={Yuying},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=c06526f26e442b50e337a7f73c7a9047}{%
+           family={Fan},
+           familyi={F\bibinitperiod},
+           given={Na},
+           giveni={N\bibinitperiod}}}%
+        {{hash=a347810af476abcde6514b92824a42a3}{%
+           family={Zheng},
+           familyi={Z\bibinitperiod},
+           given={Haowen},
+           giveni={H\bibinitperiod}}}%
+        {{hash=317e4914a4b938b31bfc5d4b3ad4edda}{%
+           family={Liang},
+           familyi={L\bibinitperiod},
+           given={Junning},
+           giveni={J\bibinitperiod}}}%
+        {{hash=f235052d672b0e7f4cdd912c65732bc7}{%
+           family={Pan},
+           familyi={P\bibinitperiod},
+           given={Zongliang},
+           giveni={Z\bibinitperiod}}}%
+        {{hash=7928a0b7e3ee0c5a35a82d179201a4d7}{%
+           family={Chen},
+           familyi={C\bibinitperiod},
+           given={Qifeng},
+           giveni={Q\bibinitperiod}}}%
+        {{hash=74df904e237a6e78563554f4a0ab16c7}{%
+           family={Lyu},
+           familyi={L\bibinitperiod},
+           given={Ximin},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{8536d6c5d018d8128c0c88bc710c78dd}
+      \strng{fullhash}{e4a481a028c9d211829c503e458f5ece}
+      \strng{fullhashraw}{e4a481a028c9d211829c503e458f5ece}
+      \strng{bibnamehash}{8536d6c5d018d8128c0c88bc710c78dd}
+      \strng{authorbibnamehash}{8536d6c5d018d8128c0c88bc710c78dd}
+      \strng{authornamehash}{8536d6c5d018d8128c0c88bc710c78dd}
+      \strng{authorfullhash}{e4a481a028c9d211829c503e458f5ece}
+      \strng{authorfullhashraw}{e4a481a028c9d211829c503e458f5ece}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{2377-3766}
+      \field{journaltitle}{IEEE Robotics and Automation Letters}
+      \field{month}{2}
+      \field{number}{2}
+      \field{title}{Threat-{{Aware UAV Dodging}} of {{Human-Thrown Projectiles With}} an {{RGB-D Camera}}}
+      \field{volume}{11}
+      \field{year}{2026}
+      \field{pages}{1178\bibrangedash 1185}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/LRA.2025.3641149
+      \endverb
+    \endentry
+    \entry{jacquet_2025}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=8624b7bddc56499c29a969bb67cf6237}{%
+           family={Jacquet},
+           familyi={J\bibinitperiod},
+           given={Martin},
+           giveni={M\bibinitperiod}}}%
+        {{hash=32da3a5cc78dafad0ae7545549a1664a}{%
+           family={Harms},
+           familyi={H\bibinitperiod},
+           given={Marvin},
+           giveni={M\bibinitperiod}}}%
+        {{hash=607eea23552518c3e54a04a592995738}{%
+           family={Alexis},
+           familyi={A\bibinitperiod},
+           given={Kostas},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {SAGE Publications Ltd STM}%
+      }
+      \strng{namehash}{71e8a502970d43c66e1bf4ccb0f081ea}
+      \strng{fullhash}{71e8a502970d43c66e1bf4ccb0f081ea}
+      \strng{fullhashraw}{71e8a502970d43c66e1bf4ccb0f081ea}
+      \strng{bibnamehash}{71e8a502970d43c66e1bf4ccb0f081ea}
+      \strng{authorbibnamehash}{71e8a502970d43c66e1bf4ccb0f081ea}
+      \strng{authornamehash}{71e8a502970d43c66e1bf4ccb0f081ea}
+      \strng{authorfullhash}{71e8a502970d43c66e1bf4ccb0f081ea}
+      \strng{authorfullhashraw}{71e8a502970d43c66e1bf4ccb0f081ea}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0278-3649}
+      \field{journaltitle}{The International Journal of Robotics Research}
+      \field{langid}{english}
+      \field{month}{12}
+      \field{title}{Neural {{NMPC}} through Signed Distance Field Encoding for Collision Avoidance}
+      \field{year}{2025}
+      \field{pages}{02783649251401223}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1177/02783649251401223
+      \endverb
+    \endentry
+    \entry{mercy_2016}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=6813aaabf84c99c80bdcf1f987a84ba7}{%
+           family={Mercy},
+           familyi={M\bibinitperiod},
+           given={Tim},
+           giveni={T\bibinitperiod}}}%
+        {{hash=b5157a2935290455b60b88396030d883}{%
+           family={Van\bibnamedelima Loock},
+           familyi={V\bibinitperiod\bibinitdelim L\bibinitperiod},
+           given={Wannes},
+           giveni={W\bibinitperiod}}}%
+        {{hash=9308a79a031e501e2cc0205a403a882b}{%
+           family={Pipeleers},
+           familyi={P\bibinitperiod},
+           given={Goele},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{2c0f5ca6125e589639baf8ec57e4c412}
+      \strng{fullhash}{2c0f5ca6125e589639baf8ec57e4c412}
+      \strng{fullhashraw}{2c0f5ca6125e589639baf8ec57e4c412}
+      \strng{bibnamehash}{2c0f5ca6125e589639baf8ec57e4c412}
+      \strng{authorbibnamehash}{2c0f5ca6125e589639baf8ec57e4c412}
+      \strng{authornamehash}{2c0f5ca6125e589639baf8ec57e4c412}
+      \strng{authorfullhash}{2c0f5ca6125e589639baf8ec57e4c412}
+      \strng{authorfullhashraw}{2c0f5ca6125e589639baf8ec57e4c412}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2016 {{European Control Conference}} ({{ECC}})}
+      \field{month}{6}
+      \field{title}{Real-Time Motion Planning in the Presence of Moving Obstacles}
+      \field{year}{2016}
+      \field{pages}{1586\bibrangedash 1591}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1109/ECC.2016.7810517
+      \endverb
+    \endentry
+    \entry{haviland_2021}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=5cf4011557c6e066f9cebf152de0c7e5}{%
+           family={Haviland},
+           familyi={H\bibinitperiod},
+           given={Jesse},
+           giveni={J\bibinitperiod}}}%
+        {{hash=c0e503339314930d140b67b5e7c55c3e}{%
+           family={Corke},
+           familyi={C\bibinitperiod},
+           given={Peter},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{3e3033021b32ad19e0746c6b871cc6f0}
+      \strng{fullhash}{3e3033021b32ad19e0746c6b871cc6f0}
+      \strng{fullhashraw}{3e3033021b32ad19e0746c6b871cc6f0}
+      \strng{bibnamehash}{3e3033021b32ad19e0746c6b871cc6f0}
+      \strng{authorbibnamehash}{3e3033021b32ad19e0746c6b871cc6f0}
+      \strng{authornamehash}{3e3033021b32ad19e0746c6b871cc6f0}
+      \strng{authorfullhash}{3e3033021b32ad19e0746c6b871cc6f0}
+      \strng{authorfullhashraw}{3e3033021b32ad19e0746c6b871cc6f0}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{2377-3766}
+      \field{journaltitle}{IEEE Robotics and Automation Letters}
+      \field{month}{4}
+      \field{number}{2}
+      \field{shorttitle}{{{NEO}}}
+      \field{title}{{{NEO}}: {{A Novel Expeditious Optimisation Algorithm}} for {{ Reactive Motion Control}} of {{Manipulators}}}
+      \field{volume}{6}
+      \field{year}{2021}
+      \field{pages}{1043\bibrangedash 1050}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/LRA.2021.3056060
+      \endverb
+    \endentry
+    \entry{wang_2023}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=50d149e03c96a432da7caf5af849488c}{%
+           family={Wang},
+           familyi={W\bibinitperiod},
+           given={Yuquan},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=221b563fdced58dbe82fa0384e596ad5}{%
+           family={Dehio},
+           familyi={D\bibinitperiod},
+           given={Niels},
+           giveni={N\bibinitperiod}}}%
+        {{hash=903bf2af93a7eca97c9f1b103908de15}{%
+           family={Tanguy},
+           familyi={T\bibinitperiod},
+           given={Arnaud},
+           giveni={A\bibinitperiod}}}%
+        {{hash=bc2f56429a9eeb8b728ddd8e382267df}{%
+           family={Kheddar},
+           familyi={K\bibinitperiod},
+           given={Abderrahmane},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {SAGE Publications Ltd STM}%
+      }
+      \strng{namehash}{e10b07d399d30e25528664f7853db9ea}
+      \strng{fullhash}{039b70b99569cd36820457d7be966a93}
+      \strng{fullhashraw}{039b70b99569cd36820457d7be966a93}
+      \strng{bibnamehash}{e10b07d399d30e25528664f7853db9ea}
+      \strng{authorbibnamehash}{e10b07d399d30e25528664f7853db9ea}
+      \strng{authornamehash}{e10b07d399d30e25528664f7853db9ea}
+      \strng{authorfullhash}{039b70b99569cd36820457d7be966a93}
+      \strng{authorfullhashraw}{039b70b99569cd36820457d7be966a93}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{0278-3649}
+      \field{journaltitle}{The International Journal of Robotics Research}
+      \field{month}{12}
+      \field{number}{14}
+      \field{title}{Impact-Aware Task-Space Quadratic-Programming Control}
+      \field{volume}{42}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{pages}{1265\bibrangedash 1282}
+      \range{pages}{18}
+      \verb{doi}
+      \verb 10.1177/02783649231198558
+      \endverb
+    \endentry
+    \entry{pinocchioweb}{misc}{}{}
+      \true{moreauthor}
+      \true{morelabelname}
+      \name{author}{3}{}{%
+        {{hash=492a59b068152d6708bd8335a84eee32}{%
+           family={Carpentier},
+           familyi={C\bibinitperiod},
+           given={Justin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=4450085acb76cc9f20712737a7bcc2d5}{%
+           family={Valenza},
+           familyi={V\bibinitperiod},
+           given={Florian},
+           giveni={F\bibinitperiod}}}%
+        {{hash=3f7794b74ff9702f164ae4a90da61243}{%
+           family={Mansard},
+           familyi={M\bibinitperiod},
+           given={Nicolas},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{de7dfe9179cbdc2cf40f3ddfdf99649a}
+      \strng{fullhash}{de7dfe9179cbdc2cf40f3ddfdf99649a}
+      \strng{fullhashraw}{de7dfe9179cbdc2cf40f3ddfdf99649a}
+      \strng{bibnamehash}{de7dfe9179cbdc2cf40f3ddfdf99649a}
+      \strng{authorbibnamehash}{de7dfe9179cbdc2cf40f3ddfdf99649a}
+      \strng{authornamehash}{de7dfe9179cbdc2cf40f3ddfdf99649a}
+      \strng{authorfullhash}{de7dfe9179cbdc2cf40f3ddfdf99649a}
+      \strng{authorfullhashraw}{de7dfe9179cbdc2cf40f3ddfdf99649a}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{https://stack-of-tasks.github.io/pinocchio}
+      \field{title}{Pinocchio: fast forward and inverse dynamics for poly-articulated systems}
+      \field{year}{2015--2021}
+    \endentry
+    \entry{verschueren_2021}{article}{}{}
+      \name{author}{10}{}{%
+        {{hash=e1e25cfd34a5849bfbfe1777cd64329e}{%
+           family={Verschueren},
+           familyi={V\bibinitperiod},
+           given={Robin},
+           giveni={R\bibinitperiod}}}%
+        {{hash=655f2fe78711c1720070739d183b435d}{%
+           family={Frison},
+           familyi={F\bibinitperiod},
+           given={Gianluca},
+           giveni={G\bibinitperiod}}}%
+        {{hash=e25ef7f961afda84dcf3090687a16d30}{%
+           family={Kouzoupis},
+           familyi={K\bibinitperiod},
+           given={Dimitris},
+           giveni={D\bibinitperiod}}}%
+        {{hash=ead8ce19a82128f613a63997655f3ffd}{%
+           family={Frey},
+           familyi={F\bibinitperiod},
+           given={Jonathan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=21f65f22808d4c721d5408e3ba527e79}{%
+           family={Duijkeren},
+           familyi={D\bibinitperiod},
+           given={Niels},
+           giveni={N\bibinitperiod},
+           prefix={van},
+           prefixi={v\bibinitperiod}}}%
+        {{hash=4f8697eba76eba69dc5572e6193a2606}{%
+           family={Zanelli},
+           familyi={Z\bibinitperiod},
+           given={Andrea},
+           giveni={A\bibinitperiod}}}%
+        {{hash=29f210695137fdb47fe348784d650ddc}{%
+           family={Novoselnik},
+           familyi={N\bibinitperiod},
+           given={Branimir},
+           giveni={B\bibinitperiod}}}%
+        {{hash=8d5b12c584755daa2ce588ec584a1568}{%
+           family={Albin},
+           familyi={A\bibinitperiod},
+           given={Thivaharan},
+           giveni={T\bibinitperiod}}}%
+        {{hash=efc44b088d77c6df3b26c7a849f614f6}{%
+           family={Quirynen},
+           familyi={Q\bibinitperiod},
+           given={Rien},
+           giveni={R\bibinitperiod}}}%
+        {{hash=ec732fd9120f390fd38c8132a3079900}{%
+           family={Diehl},
+           familyi={D\bibinitperiod},
+           given={Moritz},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{0639b021bf6cf06f1d617991677d53aa}
+      \strng{fullhash}{fa5255835d24d0b3cee6cecdcef68c3a}
+      \strng{fullhashraw}{fa5255835d24d0b3cee6cecdcef68c3a}
+      \strng{bibnamehash}{0639b021bf6cf06f1d617991677d53aa}
+      \strng{authorbibnamehash}{0639b021bf6cf06f1d617991677d53aa}
+      \strng{authornamehash}{0639b021bf6cf06f1d617991677d53aa}
+      \strng{authorfullhash}{fa5255835d24d0b3cee6cecdcef68c3a}
+      \strng{authorfullhashraw}{fa5255835d24d0b3cee6cecdcef68c3a}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematical Programming Computation}
+      \field{title}{acados -- a modular open-source framework for fast embedded optimal control}
+      \field{year}{2021}
+    \endentry
+    \entry{carpentier2019pinocchio}{inproceedings}{}{}
+      \name{author}{7}{}{%
+        {{hash=492a59b068152d6708bd8335a84eee32}{%
+           family={Carpentier},
+           familyi={C\bibinitperiod},
+           given={Justin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=ee5049b1403748d3187b60e9d685a1d5}{%
+           family={Saurel},
+           familyi={S\bibinitperiod},
+           given={Guilhem},
+           giveni={G\bibinitperiod}}}%
+        {{hash=b57485845bf9c520da76ac1acbd5f5d9}{%
+           family={Buondonno},
+           familyi={B\bibinitperiod},
+           given={Gabriele},
+           giveni={G\bibinitperiod}}}%
+        {{hash=60168270a3c5eefb3591fc4dc8781bcc}{%
+           family={Mirabel},
+           familyi={M\bibinitperiod},
+           given={Joseph},
+           giveni={J\bibinitperiod}}}%
+        {{hash=e912189b158ada9a5662c2620dc49b09}{%
+           family={Lamiraux},
+           familyi={L\bibinitperiod},
+           given={Florent},
+           giveni={F\bibinitperiod}}}%
+        {{hash=d976a252b6fa0efe1839e7c6de032d43}{%
+           family={Stasse},
+           familyi={S\bibinitperiod},
+           given={Olivier},
+           giveni={O\bibinitperiod}}}%
+        {{hash=3f7794b74ff9702f164ae4a90da61243}{%
+           family={Mansard},
+           familyi={M\bibinitperiod},
+           given={Nicolas},
+           giveni={N\bibinitperiod}}}%
+      }
+      \strng{namehash}{396fa96e56ee7349de7afa49959e7027}
+      \strng{fullhash}{b4acd5191d6d8cd1c98edf96efbb0c44}
+      \strng{fullhashraw}{b4acd5191d6d8cd1c98edf96efbb0c44}
+      \strng{bibnamehash}{396fa96e56ee7349de7afa49959e7027}
+      \strng{authorbibnamehash}{396fa96e56ee7349de7afa49959e7027}
+      \strng{authornamehash}{396fa96e56ee7349de7afa49959e7027}
+      \strng{authorfullhash}{b4acd5191d6d8cd1c98edf96efbb0c44}
+      \strng{authorfullhashraw}{b4acd5191d6d8cd1c98edf96efbb0c44}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{IEEE International Symposium on System Integrations (SII)}
+      \field{title}{The Pinocchio C++ library -- A fast and flexible implementation of rigid body dynamics algorithms and their analytical derivatives}
+      \field{year}{2019}
+    \endentry
+    \entry{Felis2016}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=f9bf235afa816e07f0d4a3057e0983a8}{%
+           family={Felis},
+           familyi={F\bibinitperiod},
+           given={Martin\bibnamedelima L.},
+           giveni={M\bibinitperiod\bibinitdelim L\bibinitperiod}}}%
+      }
+      \strng{namehash}{f9bf235afa816e07f0d4a3057e0983a8}
+      \strng{fullhash}{f9bf235afa816e07f0d4a3057e0983a8}
+      \strng{fullhashraw}{f9bf235afa816e07f0d4a3057e0983a8}
+      \strng{bibnamehash}{f9bf235afa816e07f0d4a3057e0983a8}
+      \strng{authorbibnamehash}{f9bf235afa816e07f0d4a3057e0983a8}
+      \strng{authornamehash}{f9bf235afa816e07f0d4a3057e0983a8}
+      \strng{authorfullhash}{f9bf235afa816e07f0d4a3057e0983a8}
+      \strng{authorfullhashraw}{f9bf235afa816e07f0d4a3057e0983a8}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1573-7527}
+      \field{journaltitle}{Autonomous Robots}
+      \field{title}{RBDL: an efficient rigid-body dynamics library using recursive algorithms}
+      \field{year}{2016}
+      \field{pages}{1\bibrangedash 17}
+      \range{pages}{17}
+      \verb{doi}
+      \verb 10.1007/s10514-016-9574-0
+      \endverb
+      \verb{urlraw}
+      \verb http://dx.doi.org/10.1007/s10514-016-9574-0
+      \endverb
+      \verb{url}
+      \verb http://dx.doi.org/10.1007/s10514-016-9574-0
+      \endverb
+    \endentry
+    \entry{featherstone_2008}{book}{}{}
+      \name{author}{1}{}{%
+        {{hash=fa3cce175250fcafb8ef938e29b16b05}{%
+           family={Featherstone},
+           familyi={F\bibinitperiod},
+           given={Roy},
+           giveni={R\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Boston, MA}%
+      }
+      \list{publisher}{1}{%
+        {Springer US}%
+      }
+      \strng{namehash}{fa3cce175250fcafb8ef938e29b16b05}
+      \strng{fullhash}{fa3cce175250fcafb8ef938e29b16b05}
+      \strng{fullhashraw}{fa3cce175250fcafb8ef938e29b16b05}
+      \strng{bibnamehash}{fa3cce175250fcafb8ef938e29b16b05}
+      \strng{authorbibnamehash}{fa3cce175250fcafb8ef938e29b16b05}
+      \strng{authornamehash}{fa3cce175250fcafb8ef938e29b16b05}
+      \strng{authorfullhash}{fa3cce175250fcafb8ef938e29b16b05}
+      \strng{authorfullhashraw}{fa3cce175250fcafb8ef938e29b16b05}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-0-387-74314-1}
+      \field{langid}{english}
+      \field{title}{Rigid {{Body Dynamics Algorithms}}}
+      \field{year}{2008}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.1007/978-1-4899-7560-7
+      \endverb
+    \endentry
+    \entry{flores_2010}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=9dd94ae48fc99d2e56706340876d3031}{%
+           family={Flores},
+           familyi={F\bibinitperiod},
+           given={Paulo},
+           giveni={P\bibinitperiod}}}%
+        {{hash=ada809a5974786b0255f80ccb139e042}{%
+           family={Machado},
+           familyi={M\bibinitperiod},
+           given={Margarida},
+           giveni={M\bibinitperiod}}}%
+        {{hash=07637d9037820e728bc7d6394ce11d52}{%
+           family={Seabra},
+           familyi={S\bibinitperiod},
+           given={Eurico},
+           giveni={E\bibinitperiod}}}%
+        {{hash=398bbe4c6408972271ce0a982afff3c2}{%
+           family={Tavares\bibnamedelimb da\bibnamedelima Silva},
+           familyi={T\bibinitperiod\bibinitdelim d\bibinitperiod\bibinitdelim S\bibinitperiod},
+           given={Miguel},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{0742cfddb2bf3f0ec499ddc5da6f6803}
+      \strng{fullhash}{c46a31368df7599480fa39c10ccc574b}
+      \strng{fullhashraw}{c46a31368df7599480fa39c10ccc574b}
+      \strng{bibnamehash}{0742cfddb2bf3f0ec499ddc5da6f6803}
+      \strng{authorbibnamehash}{0742cfddb2bf3f0ec499ddc5da6f6803}
+      \strng{authornamehash}{0742cfddb2bf3f0ec499ddc5da6f6803}
+      \strng{authorfullhash}{c46a31368df7599480fa39c10ccc574b}
+      \strng{authorfullhashraw}{c46a31368df7599480fa39c10ccc574b}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{13}
+      \field{issn}{1555-1415}
+      \field{journaltitle}{Journal of Computational and Nonlinear Dynamics}
+      \field{month}{10}
+      \field{number}{011019}
+      \field{shortjournal}{J. Comput. Nonlinear Dynam}
+      \field{title}{A {{Parametric Study}} on the {{Baumgarte Stabilization Method}} for {{Forward Dynamics}} of {{Constrained Multibody Systems}}}
+      \field{volume}{6}
+      \field{year}{2010}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.1115/1.4002338
+      \endverb
+    \endentry
+    \entry{carpentier_2021}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=492a59b068152d6708bd8335a84eee32}{%
+           family={Carpentier},
+           familyi={C\bibinitperiod},
+           given={Justin},
+           giveni={J\bibinitperiod}}}%
+        {{hash=eb8d01fe90ef0c9b677ad3647a803f76}{%
+           family={Budhiraja},
+           familyi={B\bibinitperiod},
+           given={Rohan},
+           giveni={R\bibinitperiod}}}%
+        {{hash=3f7794b74ff9702f164ae4a90da61243}{%
+           family={Mansard},
+           familyi={M\bibinitperiod},
+           given={Nicolas},
+           giveni={N\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Austin / Virtual, United States}%
+      }
+      \strng{namehash}{1ab0616de7f4fcf2671c93d168304c86}
+      \strng{fullhash}{1ab0616de7f4fcf2671c93d168304c86}
+      \strng{fullhashraw}{1ab0616de7f4fcf2671c93d168304c86}
+      \strng{bibnamehash}{1ab0616de7f4fcf2671c93d168304c86}
+      \strng{authorbibnamehash}{1ab0616de7f4fcf2671c93d168304c86}
+      \strng{authornamehash}{1ab0616de7f4fcf2671c93d168304c86}
+      \strng{authorfullhash}{1ab0616de7f4fcf2671c93d168304c86}
+      \strng{authorfullhashraw}{1ab0616de7f4fcf2671c93d168304c86}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Robotics: {{Science}} and {{Systems}} 2021}
+      \field{month}{7}
+      \field{title}{Proximal and {{Sparse Resolution}} of {{Constrained Dynamic Equations }}}
+      \field{year}{2021}
+      \field{dateera}{ce}
+    \endentry
+    \entry{parikh_2014}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=2e1b520f90d2b5de02de6cf5f9896399}{%
+           family={Parikh},
+           familyi={P\bibinitperiod},
+           given={Neal},
+           giveni={N\bibinitperiod}}}%
+        {{hash=ec94d94cc487dd71939a90cbeaaf47d0}{%
+           family={Boyd},
+           familyi={B\bibinitperiod},
+           given={Stephen},
+           giveni={S\bibinitperiod}}}%
+      }
+      \strng{namehash}{05c18423218cfff8f407fe111419ae33}
+      \strng{fullhash}{05c18423218cfff8f407fe111419ae33}
+      \strng{fullhashraw}{05c18423218cfff8f407fe111419ae33}
+      \strng{bibnamehash}{05c18423218cfff8f407fe111419ae33}
+      \strng{authorbibnamehash}{05c18423218cfff8f407fe111419ae33}
+      \strng{authornamehash}{05c18423218cfff8f407fe111419ae33}
+      \strng{authorfullhash}{05c18423218cfff8f407fe111419ae33}
+      \strng{authorfullhashraw}{05c18423218cfff8f407fe111419ae33}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{13}
+      \field{issn}{2167-3888}
+      \field{journaltitle}{Foundations and Trends in Optimization}
+      \field{month}{1}
+      \field{number}{3}
+      \field{title}{Proximal {{Algorithms}}}
+      \field{volume}{1}
+      \field{year}{2014}
+      \field{dateera}{ce}
+      \field{pages}{127\bibrangedash 239}
+      \range{pages}{113}
+      \verb{doi}
+      \verb 10.1561/2400000003
+      \endverb
+    \endentry
+    \entry{sharbafi_2017}{incollection}{}{}
+      \name{author}{2}{}{%
+        {{hash=52e791655dd0f52f8a6932f4555cc8bf}{%
+           family={Mombaur},
+           familyi={M\bibinitperiod},
+           given={Katja},
+           giveni={K\bibinitperiod}}}%
+        {{hash=ce6eef3ae599d4dbec2dd8f5059db88f}{%
+           family={Vallery},
+           familyi={V\bibinitperiod},
+           given={Heike},
+           giveni={H\bibinitperiod}}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=7fd37e32eac23223686be173777517ca}{%
+           family={Sharbafi},
+           familyi={S\bibinitperiod},
+           given={Maziar\bibnamedelima Ahmad},
+           giveni={M\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=b5c935b9590f0dde70affeebafed6dc8}{%
+           family={Seyfarth},
+           familyi={S\bibinitperiod},
+           given={André},
+           giveni={A\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Butterworth-Heinemann}%
+      }
+      \strng{namehash}{5ea3369d12c6e9d0775601be3660dbee}
+      \strng{fullhash}{5ea3369d12c6e9d0775601be3660dbee}
+      \strng{fullhashraw}{5ea3369d12c6e9d0775601be3660dbee}
+      \strng{bibnamehash}{5ea3369d12c6e9d0775601be3660dbee}
+      \strng{authorbibnamehash}{5ea3369d12c6e9d0775601be3660dbee}
+      \strng{authornamehash}{5ea3369d12c6e9d0775601be3660dbee}
+      \strng{authorfullhash}{5ea3369d12c6e9d0775601be3660dbee}
+      \strng{authorfullhashraw}{5ea3369d12c6e9d0775601be3660dbee}
+      \strng{editorbibnamehash}{05b63f5c0201bbcda7ead59f5eb6f1d0}
+      \strng{editornamehash}{05b63f5c0201bbcda7ead59f5eb6f1d0}
+      \strng{editorfullhash}{05b63f5c0201bbcda7ead59f5eb6f1d0}
+      \strng{editorfullhashraw}{05b63f5c0201bbcda7ead59f5eb6f1d0}
+      \field{sortinit}{4}
+      \field{sortinithash}{9381316451d1b9788675a07e972a12a7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{booktitle}{Bioinspired {{Legged Locomotion}}: {{Models}}, {{Concepts}}, {{ Control}} and {{Applications}}}
+      \field{day}{21}
+      \field{isbn}{978-0-12-803774-4}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{pagetotal}{698}
+      \field{shorttitle}{Bioinspired {{Legged Locomotion}}}
+      \field{title}{Stability and Robustness of Bipedal Walking}
+      \field{year}{2017}
+      \field{dateera}{ce}
+    \endentry
+    \entry{kajita_2014}{book}{}{}
+      \name{author}{4}{}{%
+        {{hash=26b4b6c6afae0ed0bbba0b59039c7054}{%
+           family={Kajita},
+           familyi={K\bibinitperiod},
+           given={Shuuji},
+           giveni={S\bibinitperiod}}}%
+        {{hash=347a0e00c93f8a61ebd6953fff32b397}{%
+           family={Hirukawa},
+           familyi={H\bibinitperiod},
+           given={Hirohisa},
+           giveni={H\bibinitperiod}}}%
+        {{hash=d745a060a2fb50258544d992d12ae018}{%
+           family={Harada},
+           familyi={H\bibinitperiod},
+           given={Kensuke},
+           giveni={K\bibinitperiod}}}%
+        {{hash=32b460aa32e5b05bcaa8f076a7a794c7}{%
+           family={Yokoi},
+           familyi={Y\bibinitperiod},
+           given={Kazuhito},
+           giveni={K\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin, Heidelberg}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{ca9d9e4907f74f3e8af8e4e08c5d144b}
+      \strng{fullhash}{09768ef208679da3cabe87b81446547e}
+      \strng{fullhashraw}{09768ef208679da3cabe87b81446547e}
+      \strng{bibnamehash}{ca9d9e4907f74f3e8af8e4e08c5d144b}
+      \strng{authorbibnamehash}{ca9d9e4907f74f3e8af8e4e08c5d144b}
+      \strng{authornamehash}{ca9d9e4907f74f3e8af8e4e08c5d144b}
+      \strng{authorfullhash}{09768ef208679da3cabe87b81446547e}
+      \strng{authorfullhashraw}{09768ef208679da3cabe87b81446547e}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{isbn}{978-3-642-54535-1 978-3-642-54536-8}
+      \field{langid}{english}
+      \field{series}{Springer {{Tracts}} in {{Advanced Robotics}}}
+      \field{title}{Introduction to {{Humanoid Robotics}}}
+      \field{volume}{101}
+      \field{year}{2014}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.1007/978-3-642-54536-8
+      \endverb
+    \endentry
+    \entry{vukobratovic_1990}{incollection}{}{}
+      \name{author}{4}{}{%
+        {{hash=3017fed0bd70f7e281ca13b087336460}{%
+           family={Vukobratović},
+           familyi={V\bibinitperiod},
+           given={Miomir},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9c9cd46184d17e6f7af5a6d02175c128}{%
+           family={Borovac},
+           familyi={B\bibinitperiod},
+           given={Branislav},
+           giveni={B\bibinitperiod}}}%
+        {{hash=a8a0f2bcb121433f3a0518dbcca79d82}{%
+           family={Surla},
+           familyi={S\bibinitperiod},
+           given={Duš\bibnamedelima an},
+           giveni={D\bibinitperiod\bibinitdelim a\bibinitperiod}}}%
+        {{hash=fecda67e2609d201ae5b2ebb8bb44118}{%
+           family={Stokić},
+           familyi={S\bibinitperiod},
+           given={Dragan},
+           giveni={D\bibinitperiod}}}%
+      }
+      \name{editor}{4}{}{%
+        {{hash=3017fed0bd70f7e281ca13b087336460}{%
+           family={Vukobratović},
+           familyi={V\bibinitperiod},
+           given={Miomir},
+           giveni={M\bibinitperiod}}}%
+        {{hash=9c9cd46184d17e6f7af5a6d02175c128}{%
+           family={Borovac},
+           familyi={B\bibinitperiod},
+           given={Branislav},
+           giveni={B\bibinitperiod}}}%
+        {{hash=a8a0f2bcb121433f3a0518dbcca79d82}{%
+           family={Surla},
+           familyi={S\bibinitperiod},
+           given={Duš\bibnamedelima an},
+           giveni={D\bibinitperiod\bibinitdelim a\bibinitperiod}}}%
+        {{hash=fecda67e2609d201ae5b2ebb8bb44118}{%
+           family={Stokić},
+           familyi={S\bibinitperiod},
+           given={Dragan},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin, Heidelberg}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{1c13b310d8045622c6f2500edb4f8456}
+      \strng{fullhash}{91fc589eab5b037542a8cf629e111143}
+      \strng{fullhashraw}{91fc589eab5b037542a8cf629e111143}
+      \strng{bibnamehash}{1c13b310d8045622c6f2500edb4f8456}
+      \strng{authorbibnamehash}{1c13b310d8045622c6f2500edb4f8456}
+      \strng{authornamehash}{1c13b310d8045622c6f2500edb4f8456}
+      \strng{authorfullhash}{91fc589eab5b037542a8cf629e111143}
+      \strng{authorfullhashraw}{91fc589eab5b037542a8cf629e111143}
+      \strng{editorbibnamehash}{1c13b310d8045622c6f2500edb4f8456}
+      \strng{editornamehash}{1c13b310d8045622c6f2500edb4f8456}
+      \strng{editorfullhash}{91fc589eab5b037542a8cf629e111143}
+      \strng{editorfullhashraw}{91fc589eab5b037542a8cf629e111143}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Biped {{Locomotion}}: {{Dynamics}}, {{Stability}}, {{Control}} and {{Application}}}
+      \field{isbn}{978-3-642-83006-8}
+      \field{langid}{english}
+      \field{title}{Dynamics of {{Biped Locomotion}}}
+      \field{year}{1990}
+      \field{pages}{1\bibrangedash 52}
+      \range{pages}{52}
+      \verb{doi}
+      \verb 10.1007/978-3-642-83006-8_1
+      \endverb
+    \endentry
+    \entry{lyapunov_1992}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=8a56196788c7a7e4b08fdd72f276a2da}{%
+           family={Lyapunov},
+           familyi={L\bibinitperiod},
+           given={A.\bibnamedelimi M.},
+           giveni={A\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{8a56196788c7a7e4b08fdd72f276a2da}
+      \strng{fullhash}{8a56196788c7a7e4b08fdd72f276a2da}
+      \strng{fullhashraw}{8a56196788c7a7e4b08fdd72f276a2da}
+      \strng{bibnamehash}{8a56196788c7a7e4b08fdd72f276a2da}
+      \strng{authorbibnamehash}{8a56196788c7a7e4b08fdd72f276a2da}
+      \strng{authornamehash}{8a56196788c7a7e4b08fdd72f276a2da}
+      \strng{authorfullhash}{8a56196788c7a7e4b08fdd72f276a2da}
+      \strng{authorfullhashraw}{8a56196788c7a7e4b08fdd72f276a2da}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{0020-7179}
+      \field{journaltitle}{International Journal of Control}
+      \field{month}{3}
+      \field{number}{3}
+      \field{title}{The General Problem of the Stability of Motion}
+      \field{volume}{55}
+      \field{year}{1992}
+      \field{dateera}{ce}
+      \field{pages}{531\bibrangedash 534}
+      \range{pages}{4}
+      \verb{doi}
+      \verb 10.1080/00207179208934253
+      \endverb
+    \endentry
+    \entry{bock_1984}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=77eae1b99cbd1ebdb266589388212547}{%
+           family={Bock},
+           familyi={B\bibinitperiod},
+           given={H.\bibnamedelimi G.},
+           giveni={H\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+        {{hash=a6932ff25d05ed872b6ad86812241f22}{%
+           family={Plitt},
+           familyi={P\bibinitperiod},
+           given={K.\bibnamedelimi J.},
+           giveni={K\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+      }
+      \strng{namehash}{7e6cdab759449ba758d7a0b90187c5f1}
+      \strng{fullhash}{7e6cdab759449ba758d7a0b90187c5f1}
+      \strng{fullhashraw}{7e6cdab759449ba758d7a0b90187c5f1}
+      \strng{bibnamehash}{7e6cdab759449ba758d7a0b90187c5f1}
+      \strng{authorbibnamehash}{7e6cdab759449ba758d7a0b90187c5f1}
+      \strng{authornamehash}{7e6cdab759449ba758d7a0b90187c5f1}
+      \strng{authorfullhash}{7e6cdab759449ba758d7a0b90187c5f1}
+      \strng{authorfullhashraw}{7e6cdab759449ba758d7a0b90187c5f1}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{1474-6670}
+      \field{journaltitle}{IFAC Proceedings Volumes}
+      \field{month}{7}
+      \field{number}{2}
+      \field{series}{9th {{IFAC World Congress}}: {{A Bridge Between Control Science}} and {{Technology}}, {{Budapest}}, {{Hungary}}, 2-6 {{July}} 1984}
+      \field{shortjournal}{IFAC Proceedings Volumes}
+      \field{title}{A {{Multiple Shooting Algorithm}} for {{Direct Solution}} of {{ Optimal Control Problems}}*}
+      \field{volume}{17}
+      \field{year}{1984}
+      \field{dateera}{ce}
+      \field{pages}{1603\bibrangedash 1608}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1016/S1474-6670(17)61205-9
+      \endverb
+    \endentry
+    \entry{gros_}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=ee05ef84f077166368da1d79a7dee18f}{%
+           family={Gros},
+           familyi={G\bibinitperiod},
+           given={Sebastien},
+           giveni={S\bibinitperiod}}}%
+        {{hash=ec732fd9120f390fd38c8132a3079900}{%
+           family={Diehl},
+           familyi={D\bibinitperiod},
+           given={Moritz},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{74a18f35f4b26094d1c8e848ae4abc2b}
+      \strng{fullhash}{74a18f35f4b26094d1c8e848ae4abc2b}
+      \strng{fullhashraw}{74a18f35f4b26094d1c8e848ae4abc2b}
+      \strng{bibnamehash}{74a18f35f4b26094d1c8e848ae4abc2b}
+      \strng{authorbibnamehash}{74a18f35f4b26094d1c8e848ae4abc2b}
+      \strng{authornamehash}{74a18f35f4b26094d1c8e848ae4abc2b}
+      \strng{authorfullhash}{74a18f35f4b26094d1c8e848ae4abc2b}
+      \strng{authorfullhashraw}{74a18f35f4b26094d1c8e848ae4abc2b}
+      \field{sortinit}{5}
+      \field{sortinithash}{20e9b4b0b173788c5dace24730f47d8c}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{langid}{english}
+      \field{title}{Numerical {{Optimal Control}} ({{Draft}})}
+      \field{urlday}{26}
+      \field{urlmonth}{11}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+      \verb{urlraw}
+      \verb https://www.syscop.de/files/2024ws/NOC/book-NOCSE.pdf
+      \endverb
+      \verb{url}
+      \verb https://www.syscop.de/files/2024ws/NOC/book-NOCSE.pdf
+      \endverb
+    \endentry
+    \entry{wachter_2006}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=dc724f071bd0fcc1e9eabf5f96209481}{%
+           family={Wächter},
+           familyi={W\bibinitperiod},
+           given={Andreas},
+           giveni={A\bibinitperiod}}}%
+        {{hash=b4cf951e494c45f4de462df04ec3b5df}{%
+           family={Biegler},
+           familyi={B\bibinitperiod},
+           given={Lorenz\bibnamedelima T.},
+           giveni={L\bibinitperiod\bibinitdelim T\bibinitperiod}}}%
+      }
+      \strng{namehash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{fullhash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{fullhashraw}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{bibnamehash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{authorbibnamehash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{authornamehash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{authorfullhash}{842d46b1a24346d113a0e8274fa09dd0}
+      \strng{authorfullhashraw}{842d46b1a24346d113a0e8274fa09dd0}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{1436-4646}
+      \field{journaltitle}{Mathematical Programming}
+      \field{langid}{english}
+      \field{month}{3}
+      \field{number}{1}
+      \field{shortjournal}{Math. Program.}
+      \field{title}{On the Implementation of an Interior-Point Filter Line-Search Algorithm for Large-Scale Nonlinear Programming}
+      \field{volume}{106}
+      \field{year}{2006}
+      \field{dateera}{ce}
+      \field{pages}{25\bibrangedash 57}
+      \range{pages}{33}
+      \verb{doi}
+      \verb 10.1007/s10107-004-0559-y
+      \endverb
+    \endentry
+    \entry{mombaur_2005}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=d14cf043e2aab5f9b904ac0b76d882a1}{%
+           family={Mombaur},
+           familyi={M\bibinitperiod},
+           given={K.D.},
+           giveni={K\bibinitperiod}}}%
+        {{hash=77eae1b99cbd1ebdb266589388212547}{%
+           family={Bock},
+           familyi={B\bibinitperiod},
+           given={H.G.},
+           giveni={H\bibinitperiod}}}%
+        {{hash=494cf01a8e0a89bfcb662072110233a3}{%
+           family={Schloder},
+           familyi={S\bibinitperiod},
+           given={J.P.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=1d9ee8cfc4a77b831127c6fbd3e65d51}{%
+           family={Longman},
+           familyi={L\bibinitperiod},
+           given={R.W.},
+           giveni={R\bibinitperiod}}}%
+      }
+      \strng{namehash}{a650b12e0b50e3d29d11ba5dbcd9fd26}
+      \strng{fullhash}{98adbda9aec89d6ee5c0fa26d3dea305}
+      \strng{fullhashraw}{98adbda9aec89d6ee5c0fa26d3dea305}
+      \strng{bibnamehash}{a650b12e0b50e3d29d11ba5dbcd9fd26}
+      \strng{authorbibnamehash}{a650b12e0b50e3d29d11ba5dbcd9fd26}
+      \strng{authornamehash}{a650b12e0b50e3d29d11ba5dbcd9fd26}
+      \strng{authorfullhash}{98adbda9aec89d6ee5c0fa26d3dea305}
+      \strng{authorfullhashraw}{98adbda9aec89d6ee5c0fa26d3dea305}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1941-0468}
+      \field{journaltitle}{IEEE Transactions on Robotics}
+      \field{month}{12}
+      \field{number}{6}
+      \field{title}{Self-Stabilizing Somersaults}
+      \field{volume}{21}
+      \field{year}{2005}
+      \field{dateera}{ce}
+      \field{pages}{1148\bibrangedash 1157}
+      \range{pages}{10}
+      \verb{doi}
+      \verb 10.1109/TRO.2005.855990
+      \endverb
+    \endentry
+    \entry{andersson2019}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=09710eddb25e528b0d0bae5a6fd11eb9}{%
+           family={Andersson},
+           familyi={A\bibinitperiod},
+           given={Joel\bibnamedelimb A\bibnamedelima E},
+           giveni={J\bibinitperiod\bibinitdelim A\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+        {{hash=2ffda07362b7874e2f74f66dc2a225ac}{%
+           family={Gillis},
+           familyi={G\bibinitperiod},
+           given={Joris},
+           giveni={J\bibinitperiod}}}%
+        {{hash=0fa126623a6142cf731907bb8a8df131}{%
+           family={Horn},
+           familyi={H\bibinitperiod},
+           given={Greg},
+           giveni={G\bibinitperiod}}}%
+        {{hash=a28ab6b1da316879310a82410e4e8dc4}{%
+           family={Rawlings},
+           familyi={R\bibinitperiod},
+           given={James\bibnamedelima B},
+           giveni={J\bibinitperiod\bibinitdelim B\bibinitperiod}}}%
+        {{hash=ec732fd9120f390fd38c8132a3079900}{%
+           family={Diehl},
+           familyi={D\bibinitperiod},
+           given={Moritz},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{b04d0d55940f67bd98ae0c9236807a4e}
+      \strng{fullhash}{d4ec04d8cc225f8dfb9d40f7c454951a}
+      \strng{fullhashraw}{d4ec04d8cc225f8dfb9d40f7c454951a}
+      \strng{bibnamehash}{b04d0d55940f67bd98ae0c9236807a4e}
+      \strng{authorbibnamehash}{b04d0d55940f67bd98ae0c9236807a4e}
+      \strng{authornamehash}{b04d0d55940f67bd98ae0c9236807a4e}
+      \strng{authorfullhash}{d4ec04d8cc225f8dfb9d40f7c454951a}
+      \strng{authorfullhashraw}{d4ec04d8cc225f8dfb9d40f7c454951a}
+      \field{sortinit}{6}
+      \field{sortinithash}{b33bc299efb3c36abec520a4c896a66d}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{journaltitle}{Mathematical Programming Computation}
+      \field{number}{1}
+      \field{title}{{CasADi} -- {A} software framework for nonlinear optimization and optimal control}
+      \field{volume}{11}
+      \field{year}{2019}
+      \field{pages}{1\bibrangedash 36}
+      \range{pages}{36}
+      \verb{doi}
+      \verb 10.1007/s12532-018-0139-4
+      \endverb
+    \endentry
+    \entry{unitreeH1-2}{misc}{}{}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{https://www.unitree.com/h1}
+      \field{title}{Universal Humanoid Robot {{H1}}\_{{Bipedal Robot}}\_{{Humanoid Intelligent Robot Company}} |{} {{Unitree Robotics}}}
+      \field{urlday}{5}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{frison_hpipm_2020}{misc}{}{}
+      \name{author}{2}{}{%
+        {{hash=655f2fe78711c1720070739d183b435d}{%
+           family={Frison},
+           familyi={F\bibinitperiod},
+           given={Gianluca},
+           giveni={G\bibinitperiod}}}%
+        {{hash=ec732fd9120f390fd38c8132a3079900}{%
+           family={Diehl},
+           familyi={D\bibinitperiod},
+           given={Moritz},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {arXiv}%
+      }
+      \strng{namehash}{16a3a76a9c7f259153a361292fb9d819}
+      \strng{fullhash}{16a3a76a9c7f259153a361292fb9d819}
+      \strng{fullhashraw}{16a3a76a9c7f259153a361292fb9d819}
+      \strng{bibnamehash}{16a3a76a9c7f259153a361292fb9d819}
+      \strng{authorbibnamehash}{16a3a76a9c7f259153a361292fb9d819}
+      \strng{authornamehash}{16a3a76a9c7f259153a361292fb9d819}
+      \strng{authorfullhash}{16a3a76a9c7f259153a361292fb9d819}
+      \strng{authorfullhashraw}{16a3a76a9c7f259153a361292fb9d819}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{6}
+      \field{month}{6}
+      \field{number}{{arXiv}:2003.02547}
+      \field{shorttitle}{{HPIPM}}
+      \field{title}{{HPIPM}: a high-performance quadratic programming framework for model predictive control}
+      \field{year}{2020}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.48550/arXiv.2003.02547
+      \endverb
+    \endentry
+    \entry{kiessling_2025}{thesis}{}{}
+      \name{author}{1}{}{%
+        {{hash=273cf53242e844bd0eeaa7a384a3c8cd}{%
+           family={Kiessling},
+           familyi={K\bibinitperiod},
+           given={David},
+           giveni={D\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {KU Leuven}%
+      }
+      \strng{namehash}{273cf53242e844bd0eeaa7a384a3c8cd}
+      \strng{fullhash}{273cf53242e844bd0eeaa7a384a3c8cd}
+      \strng{fullhashraw}{273cf53242e844bd0eeaa7a384a3c8cd}
+      \strng{bibnamehash}{273cf53242e844bd0eeaa7a384a3c8cd}
+      \strng{authorbibnamehash}{273cf53242e844bd0eeaa7a384a3c8cd}
+      \strng{authornamehash}{273cf53242e844bd0eeaa7a384a3c8cd}
+      \strng{authorfullhash}{273cf53242e844bd0eeaa7a384a3c8cd}
+      \strng{authorfullhashraw}{273cf53242e844bd0eeaa7a384a3c8cd}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Algorithmic Advances in Feasible-Iterate and SQP Methods for Direct Optimal Control}
+      \field{type}{phdthesis}
+      \field{year}{2025}
+    \endentry
+    \entry{hahn_2011}{article}{}{}
+      \name{author}{5}{}{%
+        {{hash=526fe5ecc4d7700e805a5ecde06c75eb}{%
+           family={Hahn},
+           familyi={H\bibinitperiod},
+           given={Daniel},
+           giveni={D\bibinitperiod}}}%
+        {{hash=7c8ff599892f4a1d73e86ff4853fab64}{%
+           family={Olvermann},
+           familyi={O\bibinitperiod},
+           given={Matthias},
+           giveni={M\bibinitperiod}}}%
+        {{hash=64e79177a1e6007138edad1015eeb15a}{%
+           family={Richtberg},
+           familyi={R\bibinitperiod},
+           given={Jan},
+           giveni={J\bibinitperiod}}}%
+        {{hash=a477d756b5833094e6c8827ee46dff58}{%
+           family={Seiberl},
+           familyi={S\bibinitperiod},
+           given={Wolfgang},
+           giveni={W\bibinitperiod}}}%
+        {{hash=d97418b5e0e3760aab11ceb3f544f403}{%
+           family={Schwirtz},
+           familyi={S\bibinitperiod},
+           given={Ansgar},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{0d3a986ff099982c0b998428391868b6}
+      \strng{fullhash}{60f1deb574fa5a173500ac7eb2c647b1}
+      \strng{fullhashraw}{60f1deb574fa5a173500ac7eb2c647b1}
+      \strng{bibnamehash}{0d3a986ff099982c0b998428391868b6}
+      \strng{authorbibnamehash}{0d3a986ff099982c0b998428391868b6}
+      \strng{authornamehash}{0d3a986ff099982c0b998428391868b6}
+      \strng{authorfullhash}{60f1deb574fa5a173500ac7eb2c647b1}
+      \strng{authorfullhashraw}{60f1deb574fa5a173500ac7eb2c647b1}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{28}
+      \field{issn}{0021-9290}
+      \field{journaltitle}{Journal of Biomechanics}
+      \field{month}{7}
+      \field{number}{11}
+      \field{title}{Knee and Ankle Joint Torque–Angle Relationships of Multi-Joint Leg Extension}
+      \field{volume}{44}
+      \field{year}{2011}
+      \field{dateera}{ce}
+      \field{pages}{2059\bibrangedash 2065}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1016/j.jbiomech.2011.05.011
+      \endverb
+    \endentry
+    \entry{toth_2017}{book}{}{}
+      \name{author}{3}{}{%
+        {{hash=9c20b027fe3b53bf957d6c6af26e72aa}{%
+           family={Toth},
+           familyi={T\bibinitperiod},
+           given={Csaba\bibnamedelima D.},
+           giveni={C\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=94607fb5cb3c98eadac461e99116b5e0}{%
+           family={O'Rourke},
+           familyi={O\bibinitperiod},
+           given={Joseph},
+           giveni={J\bibinitperiod}}}%
+        {{hash=55b50ffcd234c0c68e946c2df619c264}{%
+           family={Goodman},
+           familyi={G\bibinitperiod},
+           given={Jacob\bibnamedelima E.},
+           giveni={J\bibinitperiod\bibinitdelim E\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {CRC Press}%
+      }
+      \strng{namehash}{125014e1c17208f3eece60433fcc3e53}
+      \strng{fullhash}{125014e1c17208f3eece60433fcc3e53}
+      \strng{fullhashraw}{125014e1c17208f3eece60433fcc3e53}
+      \strng{bibnamehash}{125014e1c17208f3eece60433fcc3e53}
+      \strng{authorbibnamehash}{125014e1c17208f3eece60433fcc3e53}
+      \strng{authornamehash}{125014e1c17208f3eece60433fcc3e53}
+      \strng{authorfullhash}{125014e1c17208f3eece60433fcc3e53}
+      \strng{authorfullhashraw}{125014e1c17208f3eece60433fcc3e53}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{22}
+      \field{isbn}{978-1-4987-1142-5}
+      \field{langid}{english}
+      \field{month}{11}
+      \field{title}{Handbook of {{Discrete}} and {{Computational Geometry}}}
+      \field{year}{2017}
+      \field{dateera}{ce}
+    \endentry
+    \entry{tracy_2023}{online}{}{}
+      \name{author}{3}{}{%
+        {{hash=786e635a410ab7ed376b86609752c398}{%
+           family={Tracy},
+           familyi={T\bibinitperiod},
+           given={Kevin},
+           giveni={K\bibinitperiod}}}%
+        {{hash=2277e386ab16e1d6af63d6d52686edad}{%
+           family={Howell},
+           familyi={H\bibinitperiod},
+           given={Taylor\bibnamedelima A.},
+           giveni={T\bibinitperiod\bibinitdelim A\bibinitperiod}}}%
+        {{hash=80368904822b04c7e38316bb5a9dfd29}{%
+           family={Manchester},
+           familyi={M\bibinitperiod},
+           given={Zachary},
+           giveni={Z\bibinitperiod}}}%
+      }
+      \strng{namehash}{2e9e7bee2ca4820383936429d5b59155}
+      \strng{fullhash}{2e9e7bee2ca4820383936429d5b59155}
+      \strng{fullhashraw}{2e9e7bee2ca4820383936429d5b59155}
+      \strng{bibnamehash}{2e9e7bee2ca4820383936429d5b59155}
+      \strng{authorbibnamehash}{2e9e7bee2ca4820383936429d5b59155}
+      \strng{authornamehash}{2e9e7bee2ca4820383936429d5b59155}
+      \strng{authorfullhash}{2e9e7bee2ca4820383936429d5b59155}
+      \strng{authorfullhashraw}{2e9e7bee2ca4820383936429d5b59155}
+      \field{sortinit}{7}
+      \field{sortinithash}{108d0be1b1bee9773a1173443802c0a3}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{18}
+      \field{eprintclass}{cs.RO}
+      \field{eprinttype}{arXiv}
+      \field{month}{5}
+      \field{pubstate}{prepublished}
+      \field{title}{Differentiable {{Collision Detection}} for a {{Set}} of {{Convex Primitives}}}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.48550/arXiv.2207.00669
+      \endverb
+      \verb{eprint}
+      \verb 2207.00669
+      \endverb
+    \endentry
+    \entry{jones_2006}{article}{}{}
+      \name{author}{3}{}{%
+        {{hash=3348267a6b2fe079df2a2399ff0bbc0d}{%
+           family={Jones},
+           familyi={J\bibinitperiod},
+           given={M.W.},
+           giveni={M\bibinitperiod}}}%
+        {{hash=a8a4d32900bf84678c2f45cce594b14e}{%
+           family={Baerentzen},
+           familyi={B\bibinitperiod},
+           given={J.A.},
+           giveni={J\bibinitperiod}}}%
+        {{hash=d15d85327ec9299e0fb8ecef32f605db}{%
+           family={Sramek},
+           familyi={S\bibinitperiod},
+           given={M.},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{5953ac78b258e4c116ffffa861d22e23}
+      \strng{fullhash}{5953ac78b258e4c116ffffa861d22e23}
+      \strng{fullhashraw}{5953ac78b258e4c116ffffa861d22e23}
+      \strng{bibnamehash}{5953ac78b258e4c116ffffa861d22e23}
+      \strng{authorbibnamehash}{5953ac78b258e4c116ffffa861d22e23}
+      \strng{authornamehash}{5953ac78b258e4c116ffffa861d22e23}
+      \strng{authorfullhash}{5953ac78b258e4c116ffffa861d22e23}
+      \strng{authorfullhashraw}{5953ac78b258e4c116ffffa861d22e23}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{1941-0506}
+      \field{journaltitle}{IEEE Transactions on Visualization and Computer Graphics}
+      \field{month}{7}
+      \field{number}{4}
+      \field{shorttitle}{{{3D}} Distance Fields}
+      \field{title}{{{3D}} Distance Fields: A Survey of Techniques and Applications}
+      \field{volume}{12}
+      \field{year}{2006}
+      \field{dateera}{ce}
+      \field{pages}{581\bibrangedash 599}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1109/TVCG.2006.56
+      \endverb
+    \endentry
+    \entry{zhu_2025}{inproceedings}{}{}
+      \name{author}{6}{}{%
+        {{hash=ea12a8f79c50560f55d827a1f1bef730}{%
+           family={Zhu},
+           familyi={Z\bibinitperiod},
+           given={Xiankun},
+           giveni={X\bibinitperiod}}}%
+        {{hash=27825add635e404916113a7436f4e916}{%
+           family={Xin},
+           familyi={X\bibinitperiod},
+           given={Yucheng},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=df274dc69d494116ec6e6e8b97ca88b7}{%
+           family={Li},
+           familyi={L\bibinitperiod},
+           given={Shoujie},
+           giveni={S\bibinitperiod}}}%
+        {{hash=1ae40da41d42fc582b3884d3de244e68}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Houde},
+           giveni={H\bibinitperiod}}}%
+        {{hash=12587ab9a8f9c4ab35a84cc809f8ca1e}{%
+           family={Xia},
+           familyi={X\bibinitperiod},
+           given={Chongkun},
+           giveni={C\bibinitperiod}}}%
+        {{hash=b8c614392e8a78a44ca4763ed2f70c6a}{%
+           family={Liang},
+           familyi={L\bibinitperiod},
+           given={Bin},
+           giveni={B\bibinitperiod}}}%
+      }
+      \strng{namehash}{7cab1ce873458fb09fd78ba834cf7cff}
+      \strng{fullhash}{1595b61e08af48932765eb982464ccdd}
+      \strng{fullhashraw}{1595b61e08af48932765eb982464ccdd}
+      \strng{bibnamehash}{7cab1ce873458fb09fd78ba834cf7cff}
+      \strng{authorbibnamehash}{7cab1ce873458fb09fd78ba834cf7cff}
+      \strng{authornamehash}{7cab1ce873458fb09fd78ba834cf7cff}
+      \strng{authorfullhash}{1595b61e08af48932765eb982464ccdd}
+      \strng{authorfullhashraw}{1595b61e08af48932765eb982464ccdd}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2025 {{IEEE International Conference}} on {{Robotics}} and {{ Automation}} ({{ICRA}})}
+      \field{month}{5}
+      \field{title}{Efficient {{Collision Detection Framework}} for {{Enhancing Collision-Free Robot Motion}}}
+      \field{year}{2025}
+      \field{pages}{16162\bibrangedash 16168}
+      \range{pages}{7}
+      \verb{doi}
+      \verb 10.1109/ICRA55743.2025.11128733
+      \endverb
+    \endentry
+    \entry{yang_2025}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=9c245130418606dd988ed12a97044d62}{%
+           family={Yang},
+           familyi={Y\bibinitperiod},
+           given={Wen},
+           giveni={W\bibinitperiod}}}%
+        {{hash=629bf29eee20fa3c6b0d2d5df66a766b}{%
+           family={Jin},
+           familyi={J\bibinitperiod},
+           given={Wanxin},
+           giveni={W\bibinitperiod}}}%
+      }
+      \strng{namehash}{255f36e2647ac98ea740581604aeb49a}
+      \strng{fullhash}{255f36e2647ac98ea740581604aeb49a}
+      \strng{fullhashraw}{255f36e2647ac98ea740581604aeb49a}
+      \strng{bibnamehash}{255f36e2647ac98ea740581604aeb49a}
+      \strng{authorbibnamehash}{255f36e2647ac98ea740581604aeb49a}
+      \strng{authornamehash}{255f36e2647ac98ea740581604aeb49a}
+      \strng{authorfullhash}{255f36e2647ac98ea740581604aeb49a}
+      \strng{authorfullhashraw}{255f36e2647ac98ea740581604aeb49a}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{issn}{2377-3766}
+      \field{journaltitle}{IEEE Robotics and Automation Letters}
+      \field{month}{5}
+      \field{number}{5}
+      \field{shorttitle}{{{ContactSDF}}}
+      \field{title}{{{ContactSDF}}: {{Signed Distance Functions}} as {{Multi-Contact Models}} for {{Dexterous Manipulation}}}
+      \field{volume}{10}
+      \field{year}{2025}
+      \field{pages}{4212\bibrangedash 4219}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/LRA.2025.3548503
+      \endverb
+    \endentry
+    \entry{jaitly_2025}{inproceedings}{}{}
+      \name{author}{4}{}{%
+        {{hash=18e5e489aa64f6d4ccaa22daeaee7565}{%
+           family={Jaitly},
+           familyi={J\bibinitperiod},
+           given={Akshay},
+           giveni={A\bibinitperiod}}}%
+        {{hash=2d312e146ed32dd4d1419f3f7e6c2d62}{%
+           family={Jha},
+           familyi={J\bibinitperiod},
+           given={Devesh\bibnamedelima K.},
+           giveni={D\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+        {{hash=89bb6311673d8087a30c41f22bfac607}{%
+           family={Ota},
+           familyi={O\bibinitperiod},
+           given={Kei},
+           giveni={K\bibinitperiod}}}%
+        {{hash=4bdb15aad0eefb9798e324f4110d5c41}{%
+           family={Shirai},
+           familyi={S\bibinitperiod},
+           given={Yuki},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \strng{namehash}{e4153777384edbf61d021287d198d0de}
+      \strng{fullhash}{4066ad1bb828659f27f4c3a56b71e1c6}
+      \strng{fullhashraw}{4066ad1bb828659f27f4c3a56b71e1c6}
+      \strng{bibnamehash}{e4153777384edbf61d021287d198d0de}
+      \strng{authorbibnamehash}{e4153777384edbf61d021287d198d0de}
+      \strng{authornamehash}{e4153777384edbf61d021287d198d0de}
+      \strng{authorfullhash}{4066ad1bb828659f27f4c3a56b71e1c6}
+      \strng{authorfullhashraw}{4066ad1bb828659f27f4c3a56b71e1c6}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2025 {{IEEE}}/{{RSJ International Conference}} on {{Intelligent Robots}} and {{Systems}} ({{IROS}})}
+      \field{issn}{2153-0866}
+      \field{month}{10}
+      \field{title}{Analytic {{Conditions}} for {{Differentiable Collision Detection}} in {{Trajectory Optimization}}}
+      \field{year}{2025}
+      \field{dateera}{ce}
+      \field{pages}{6659\bibrangedash 6666}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/IROS60139.2025.11246568
+      \endverb
+    \endentry
+    \entry{liu_2023}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=95029785aad9da9ab69c7194c8ac7415}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={Baolin},
+           giveni={B\bibinitperiod}}}%
+        {{hash=e1b76a718961fb9bfa565a71da55a1e2}{%
+           family={Jiang},
+           familyi={J\bibinitperiod},
+           given={Gedong},
+           giveni={G\bibinitperiod}}}%
+        {{hash=5a1e2acca0780a5de1b37e9469e6c888}{%
+           family={Zhao},
+           familyi={Z\bibinitperiod},
+           given={Fei},
+           giveni={F\bibinitperiod}}}%
+        {{hash=b838b472b69d4408918e01b83c33f0d1}{%
+           family={Mei},
+           familyi={M\bibinitperiod},
+           given={Xuesong},
+           giveni={X\bibinitperiod}}}%
+      }
+      \strng{namehash}{6eec5c402d0300d55a8eda0fba9531ac}
+      \strng{fullhash}{1e8e79434842779c67026eeefbc2f12d}
+      \strng{fullhashraw}{1e8e79434842779c67026eeefbc2f12d}
+      \strng{bibnamehash}{6eec5c402d0300d55a8eda0fba9531ac}
+      \strng{authorbibnamehash}{6eec5c402d0300d55a8eda0fba9531ac}
+      \strng{authornamehash}{6eec5c402d0300d55a8eda0fba9531ac}
+      \strng{authorfullhash}{1e8e79434842779c67026eeefbc2f12d}
+      \strng{authorfullhashraw}{1e8e79434842779c67026eeefbc2f12d}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{2377-3766}
+      \field{journaltitle}{IEEE Robotics and Automation Letters}
+      \field{month}{11}
+      \field{number}{11}
+      \field{title}{Collision-{{Free Motion Generation Based}} on {{Stochastic Optimization}} and {{Composite Signed Distance Field Networks}} of {{ Articulated Robot}}}
+      \field{volume}{8}
+      \field{year}{2023}
+      \field{dateera}{ce}
+      \field{pages}{7082\bibrangedash 7089}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/LRA.2023.3311357
+      \endverb
+    \endentry
+    \entry{john_1985}{incollection}{}{}
+      \name{author}{1}{}{%
+        {{hash=d3e6821d953dbcb3c23b14cf8d8cf171}{%
+           family={John},
+           familyi={J\bibinitperiod},
+           given={Fritz},
+           giveni={F\bibinitperiod}}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=e8c0a53be2ecdb425986f260de8d6132}{%
+           family={Giorgi},
+           familyi={G\bibinitperiod},
+           given={Giorgio},
+           giveni={G\bibinitperiod}}}%
+        {{hash=2a1096c0b2739f1333b68878044e5adb}{%
+           family={Kjeldsen},
+           familyi={K\bibinitperiod},
+           given={Tinne\bibnamedelima Hoff},
+           giveni={T\bibinitperiod\bibinitdelim H\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Basel}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{d3e6821d953dbcb3c23b14cf8d8cf171}
+      \strng{fullhash}{d3e6821d953dbcb3c23b14cf8d8cf171}
+      \strng{fullhashraw}{d3e6821d953dbcb3c23b14cf8d8cf171}
+      \strng{bibnamehash}{d3e6821d953dbcb3c23b14cf8d8cf171}
+      \strng{authorbibnamehash}{d3e6821d953dbcb3c23b14cf8d8cf171}
+      \strng{authornamehash}{d3e6821d953dbcb3c23b14cf8d8cf171}
+      \strng{authorfullhash}{d3e6821d953dbcb3c23b14cf8d8cf171}
+      \strng{authorfullhashraw}{d3e6821d953dbcb3c23b14cf8d8cf171}
+      \strng{editorbibnamehash}{47de810e2ac2fdd131f44b5729241626}
+      \strng{editornamehash}{47de810e2ac2fdd131f44b5729241626}
+      \strng{editorfullhash}{47de810e2ac2fdd131f44b5729241626}
+      \strng{editorfullhashraw}{47de810e2ac2fdd131f44b5729241626}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Traces and {{Emergence}} of {{Nonlinear Programming}}}
+      \field{isbn}{978-3-0348-0439-4}
+      \field{langid}{english}
+      \field{title}{Extremum {{Problems}} with {{Inequalities}} as {{Subsidiary Conditions}}}
+      \field{year}{1985}
+      \field{pages}{197\bibrangedash 215}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1007/978-3-0348-0439-4_9
+      \endverb
+    \endentry
+    \entry{bischoff_kobbelt_2009}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=cf1c2102c543cdb4272df4b81aca6419}{%
+           family={Bischoff},
+           familyi={B\bibinitperiod},
+           given={S.},
+           giveni={S\bibinitperiod}}}%
+        {{hash=a3ed6aa1f94f87b38cb4e67e9a520c81}{%
+           family={Kobbelt},
+           familyi={K\bibinitperiod},
+           given={L.},
+           giveni={L\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Padova, Italy}%
+      }
+      \list{publisher}{1}{%
+        {{IEEE} Comput. Soc}%
+      }
+      \strng{namehash}{80871652e4fe407c16030210631a53d9}
+      \strng{fullhash}{80871652e4fe407c16030210631a53d9}
+      \strng{fullhashraw}{80871652e4fe407c16030210631a53d9}
+      \strng{bibnamehash}{80871652e4fe407c16030210631a53d9}
+      \strng{authorbibnamehash}{80871652e4fe407c16030210631a53d9}
+      \strng{authornamehash}{80871652e4fe407c16030210631a53d9}
+      \strng{authorfullhash}{80871652e4fe407c16030210631a53d9}
+      \strng{authorfullhashraw}{80871652e4fe407c16030210631a53d9}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Proceedings. First International Symposium on 3D Data Processing Visualization and Transmission}
+      \field{isbn}{978-0-7695-1521-2}
+      \field{langid}{english}
+      \field{title}{Ellipsoid decomposition of 3D-models}
+      \field{year}{2002}
+      \field{dateera}{ce}
+      \field{pages}{480\bibrangedash 488}
+      \range{pages}{9}
+      \verb{doi}
+      \verb 10.1109/TDPVT.2002.1024103
+      \endverb
+    \endentry
+    \entry{elkhoury_2013}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=e6ae4fc241f1ee64df068531e86f49fb}{%
+           family={El\bibnamedelima Khoury},
+           familyi={E\bibinitperiod\bibinitdelim K\bibinitperiod},
+           given={Antonio},
+           giveni={A\bibinitperiod}}}%
+        {{hash=e912189b158ada9a5662c2620dc49b09}{%
+           family={Lamiraux},
+           familyi={L\bibinitperiod},
+           given={Florent},
+           giveni={F\bibinitperiod}}}%
+        {{hash=2e752323056b283fab2709ae40eabda5}{%
+           family={Taïx},
+           familyi={T\bibinitperiod},
+           given={Michel},
+           giveni={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{4afabcdda3f75860eb6011918cd8476f}
+      \strng{fullhash}{4afabcdda3f75860eb6011918cd8476f}
+      \strng{fullhashraw}{4afabcdda3f75860eb6011918cd8476f}
+      \strng{bibnamehash}{4afabcdda3f75860eb6011918cd8476f}
+      \strng{authorbibnamehash}{4afabcdda3f75860eb6011918cd8476f}
+      \strng{authornamehash}{4afabcdda3f75860eb6011918cd8476f}
+      \strng{authorfullhash}{4afabcdda3f75860eb6011918cd8476f}
+      \strng{authorfullhashraw}{4afabcdda3f75860eb6011918cd8476f}
+      \field{sortinit}{8}
+      \field{sortinithash}{a231b008ebf0ecbe0b4d96dcc159445f}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2013 {{IEEE International Conference}} on {{Robotics}} and {{ Automation}}}
+      \field{issn}{1050-4729}
+      \field{month}{5}
+      \field{title}{Optimal Motion Planning for Humanoid Robots}
+      \field{year}{2013}
+      \field{pages}{3136\bibrangedash 3141}
+      \range{pages}{6}
+      \verb{doi}
+      \verb 10.1109/ICRA.2013.6631013
+      \endverb
+    \endentry
+    \entry{sdfSmoothMin}{misc}{}{}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{https://iquilezles.org/articles/smin/}
+      \field{title}{Inigo {{Quilez}} :: Computer Graphics, Maths, Shaders, Fractals, Demoscene}
+      \field{urlday}{5}
+      \field{urlmonth}{9}
+      \field{urlyear}{2026}
+      \field{urldateera}{ce}
+    \endentry
+    \entry{lewiner_2003}{article}{}{}
+      \name{author}{4}{}{%
+        {{hash=fd0625bd4191406f07749d5665d240bf}{%
+           family={Lewiner},
+           familyi={L\bibinitperiod},
+           given={Thomas},
+           giveni={T\bibinitperiod}}}%
+        {{hash=f41bf3c31f6a165cb14cd952d76e7a99}{%
+           family={Lopes},
+           familyi={L\bibinitperiod},
+           given={Hélio},
+           giveni={H\bibinitperiod}}}%
+        {{hash=9c3b3228db46870cf3b2d8b2a87c94f2}{%
+           family={Vieira},
+           familyi={V\bibinitperiod},
+           given={Antônio\bibnamedelima Wilson},
+           giveni={A\bibinitperiod\bibinitdelim W\bibinitperiod}}}%
+        {{hash=e316284811a410743240797917044d89}{%
+           family={Tavares},
+           familyi={T\bibinitperiod},
+           given={Geovan},
+           giveni={G\bibinitperiod}}}%
+      }
+      \strng{namehash}{a0c0eae72acaa2b87706a6c3f6dcc6f3}
+      \strng{fullhash}{39c92544662d6f1414ad9844de79dd41}
+      \strng{fullhashraw}{39c92544662d6f1414ad9844de79dd41}
+      \strng{bibnamehash}{a0c0eae72acaa2b87706a6c3f6dcc6f3}
+      \strng{authorbibnamehash}{a0c0eae72acaa2b87706a6c3f6dcc6f3}
+      \strng{authornamehash}{a0c0eae72acaa2b87706a6c3f6dcc6f3}
+      \strng{authorfullhash}{39c92544662d6f1414ad9844de79dd41}
+      \strng{authorfullhashraw}{39c92544662d6f1414ad9844de79dd41}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1086-7651}
+      \field{journaltitle}{Journal of Graphics Tools}
+      \field{langid}{english}
+      \field{month}{1}
+      \field{number}{2}
+      \field{shortjournal}{Journal of Graphics Tools}
+      \field{title}{Efficient {{Implementation}} of {{Marching Cubes}}' {{Cases}} with {{ Topological Guarantees}}}
+      \field{volume}{8}
+      \field{year}{2003}
+      \field{dateera}{ce}
+      \field{pages}{1\bibrangedash 15}
+      \range{pages}{15}
+      \verb{doi}
+      \verb 10.1080/10867651.2003.10487582
+      \endverb
+    \endentry
+    \entry{huppler_2009}{inproceedings}{}{}
+      \name{author}{1}{}{%
+        {{hash=27e85ca4de0fcf701b97a7317cd402e8}{%
+           family={Huppler},
+           familyi={H\bibinitperiod},
+           given={Karl},
+           giveni={K\bibinitperiod}}}%
+      }
+      \name{editor}{2}{}{%
+        {{hash=eda0c65e61d71da3d72b5185cafc56ae}{%
+           family={Nambiar},
+           familyi={N\bibinitperiod},
+           given={Raghunath},
+           giveni={R\bibinitperiod}}}%
+        {{hash=82c65f7a34b4f4e1b6af3ed791ee2f11}{%
+           family={Poess},
+           familyi={P\bibinitperiod},
+           given={Meikel},
+           giveni={M\bibinitperiod}}}%
+      }
+      \list{location}{1}{%
+        {Berlin, Heidelberg}%
+      }
+      \list{publisher}{1}{%
+        {Springer}%
+      }
+      \strng{namehash}{27e85ca4de0fcf701b97a7317cd402e8}
+      \strng{fullhash}{27e85ca4de0fcf701b97a7317cd402e8}
+      \strng{fullhashraw}{27e85ca4de0fcf701b97a7317cd402e8}
+      \strng{bibnamehash}{27e85ca4de0fcf701b97a7317cd402e8}
+      \strng{authorbibnamehash}{27e85ca4de0fcf701b97a7317cd402e8}
+      \strng{authornamehash}{27e85ca4de0fcf701b97a7317cd402e8}
+      \strng{authorfullhash}{27e85ca4de0fcf701b97a7317cd402e8}
+      \strng{authorfullhashraw}{27e85ca4de0fcf701b97a7317cd402e8}
+      \strng{editorbibnamehash}{16aa0479093bf0f4b000a20136e6484d}
+      \strng{editornamehash}{16aa0479093bf0f4b000a20136e6484d}
+      \strng{editorfullhash}{16aa0479093bf0f4b000a20136e6484d}
+      \strng{editorfullhashraw}{16aa0479093bf0f4b000a20136e6484d}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{Performance {{Evaluation}} and {{Benchmarking}}}
+      \field{isbn}{978-3-642-10424-4}
+      \field{langid}{english}
+      \field{title}{The {{Art}} of {{Building}} a {{Good Benchmark}}}
+      \field{year}{2009}
+      \field{dateera}{ce}
+      \field{pages}{18\bibrangedash 30}
+      \range{pages}{13}
+      \verb{doi}
+      \verb 10.1007/978-3-642-10424-4_3
+      \endverb
+    \endentry
+    \entry{staude_1886}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=3b594ffd3e16520446970bf8b4a4ad24}{%
+           family={Staude},
+           familyi={S\bibinitperiod},
+           given={Otto},
+           giveni={O\bibinitperiod}}}%
+      }
+      \strng{namehash}{3b594ffd3e16520446970bf8b4a4ad24}
+      \strng{fullhash}{3b594ffd3e16520446970bf8b4a4ad24}
+      \strng{fullhashraw}{3b594ffd3e16520446970bf8b4a4ad24}
+      \strng{bibnamehash}{3b594ffd3e16520446970bf8b4a4ad24}
+      \strng{authorbibnamehash}{3b594ffd3e16520446970bf8b4a4ad24}
+      \strng{authornamehash}{3b594ffd3e16520446970bf8b4a4ad24}
+      \strng{authorfullhash}{3b594ffd3e16520446970bf8b4a4ad24}
+      \strng{authorfullhashraw}{3b594ffd3e16520446970bf8b4a4ad24}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{1432-1807}
+      \field{journaltitle}{Mathematische Annalen}
+      \field{langid}{german}
+      \field{month}{6}
+      \field{number}{2}
+      \field{shortjournal}{Math. Ann.}
+      \field{title}{Ueber neue Focaleigenschaften der Flaechen 2. Grades}
+      \field{volume}{27}
+      \field{year}{1886}
+      \field{dateera}{ce}
+      \field{pages}{253\bibrangedash 271}
+      \range{pages}{19}
+      \verb{doi}
+      \verb 10.1007/BF01452059
+      \endverb
+    \endentry
+    \entry{gonzalez_2010}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=e4c2149aa24c2e62abfca2ce95992f9c}{%
+           family={González},
+           familyi={G\bibinitperiod},
+           given={Álvaro},
+           giveni={Á\bibinitperiod}}}%
+      }
+      \strng{namehash}{e4c2149aa24c2e62abfca2ce95992f9c}
+      \strng{fullhash}{e4c2149aa24c2e62abfca2ce95992f9c}
+      \strng{fullhashraw}{e4c2149aa24c2e62abfca2ce95992f9c}
+      \strng{bibnamehash}{e4c2149aa24c2e62abfca2ce95992f9c}
+      \strng{authorbibnamehash}{e4c2149aa24c2e62abfca2ce95992f9c}
+      \strng{authornamehash}{e4c2149aa24c2e62abfca2ce95992f9c}
+      \strng{authorfullhash}{e4c2149aa24c2e62abfca2ce95992f9c}
+      \strng{authorfullhashraw}{e4c2149aa24c2e62abfca2ce95992f9c}
+      \field{sortinit}{9}
+      \field{sortinithash}{0a5ebc79d83c96b6579069544c73c7d4}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{1874-8953}
+      \field{journaltitle}{Mathematical Geosciences}
+      \field{langid}{english}
+      \field{month}{1}
+      \field{number}{1}
+      \field{title}{Measurement of {{Areas}} on a {{Sphere Using Fibonacci}} and {{ Latitude}}--{{Longitude Lattices}}}
+      \field{volume}{42}
+      \field{year}{2010}
+      \field{pages}{49\bibrangedash 64}
+      \range{pages}{16}
+      \verb{doi}
+      \verb 10.1007/s11004-009-9257-x
+      \endverb
+    \endentry
+    \entry{marples_2024}{article}{}{}
+      \name{author}{2}{}{%
+        {{hash=ce716e2a99dea038cfce7067a0d97273}{%
+           family={Marples},
+           familyi={M\bibinitperiod},
+           given={Callum\bibnamedelima Robert},
+           giveni={C\bibinitperiod\bibinitdelim R\bibinitperiod}}}%
+        {{hash=38606db17f0b9170dc2a95f0e8bbb3e2}{%
+           family={Williams},
+           familyi={W\bibinitperiod},
+           given={Philip\bibnamedelima Michael},
+           giveni={P\bibinitperiod\bibinitdelim M\bibinitperiod}}}%
+      }
+      \strng{namehash}{1854fbbd3d568d8e3b1a80caa3ec7cd0}
+      \strng{fullhash}{1854fbbd3d568d8e3b1a80caa3ec7cd0}
+      \strng{fullhashraw}{1854fbbd3d568d8e3b1a80caa3ec7cd0}
+      \strng{bibnamehash}{1854fbbd3d568d8e3b1a80caa3ec7cd0}
+      \strng{authorbibnamehash}{1854fbbd3d568d8e3b1a80caa3ec7cd0}
+      \strng{authornamehash}{1854fbbd3d568d8e3b1a80caa3ec7cd0}
+      \strng{authorfullhash}{1854fbbd3d568d8e3b1a80caa3ec7cd0}
+      \strng{authorfullhashraw}{1854fbbd3d568d8e3b1a80caa3ec7cd0}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{1}
+      \field{issn}{1572-9265}
+      \field{journaltitle}{Numerical Algorithms}
+      \field{langid}{english}
+      \field{month}{4}
+      \field{number}{4}
+      \field{shortjournal}{Numer Algor}
+      \field{title}{Patch area and uniform sampling on the surface of any ellipsoid}
+      \field{volume}{95}
+      \field{year}{2024}
+      \field{dateera}{ce}
+      \field{pages}{1801\bibrangedash 1827}
+      \range{pages}{27}
+      \verb{doi}
+      \verb 10.1007/s11075-023-01628-4
+      \endverb
+    \endentry
+    \entry{williamson_1987}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=3933405ccdeb7025933f78a7b253e7ce}{%
+           family={Williamson},
+           familyi={W\bibinitperiod},
+           given={J.\bibnamedelimi F.},
+           giveni={J\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{3933405ccdeb7025933f78a7b253e7ce}
+      \strng{fullhash}{3933405ccdeb7025933f78a7b253e7ce}
+      \strng{fullhashraw}{3933405ccdeb7025933f78a7b253e7ce}
+      \strng{bibnamehash}{3933405ccdeb7025933f78a7b253e7ce}
+      \strng{authorbibnamehash}{3933405ccdeb7025933f78a7b253e7ce}
+      \strng{authornamehash}{3933405ccdeb7025933f78a7b253e7ce}
+      \strng{authorfullhash}{3933405ccdeb7025933f78a7b253e7ce}
+      \strng{authorfullhashraw}{3933405ccdeb7025933f78a7b253e7ce}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0031-9155}
+      \field{journaltitle}{Physics in Medicine \& Biology}
+      \field{langid}{english}
+      \field{month}{10}
+      \field{number}{10}
+      \field{shortjournal}{Phys. Med. Biol.}
+      \field{title}{Random Selection of Points Distributed on Curved Surfaces}
+      \field{volume}{32}
+      \field{year}{1987}
+      \field{dateera}{ce}
+      \field{pages}{1311}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1088/0031-9155/32/10/009
+      \endverb
+    \endentry
+    \entry{melfi_2004}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=abe935eb11d3bead628b6cce76aa2170}{%
+           family={Melfi},
+           familyi={M\bibinitperiod},
+           given={Giuseppe},
+           giveni={G\bibinitperiod}}}%
+        {{hash=b399ccaa478c62731dd30e7280b9288f}{%
+           family={Schoier},
+           familyi={S\bibinitperiod},
+           given={Gabriella},
+           giveni={G\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {: Cleup}%
+      }
+      \strng{namehash}{2de0d44126ff79f98222f62173563b2b}
+      \strng{fullhash}{2de0d44126ff79f98222f62173563b2b}
+      \strng{fullhashraw}{2de0d44126ff79f98222f62173563b2b}
+      \strng{bibnamehash}{2de0d44126ff79f98222f62173563b2b}
+      \strng{authorbibnamehash}{2de0d44126ff79f98222f62173563b2b}
+      \strng{authornamehash}{2de0d44126ff79f98222f62173563b2b}
+      \strng{authorfullhash}{2de0d44126ff79f98222f62173563b2b}
+      \strng{authorfullhashraw}{2de0d44126ff79f98222f62173563b2b}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{XLII Riunione Scientifica della Società Italiana di Statistica}
+      \field{title}{Simulation of random distribution on surfaces}
+      \field{year}{2004}
+      \field{pages}{173\bibrangedash 176}
+      \range{pages}{4}
+    \endentry
+    \entry{thomson_1904}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=51752128b7be2a840dffff2523d634d4}{%
+           family={Thomson},
+           familyi={T\bibinitperiod},
+           given={J.J.},
+           giveni={J\bibinitperiod}}}%
+      }
+      \list{publisher}{1}{%
+        {Taylor \& Francis}%
+      }
+      \strng{namehash}{51752128b7be2a840dffff2523d634d4}
+      \strng{fullhash}{51752128b7be2a840dffff2523d634d4}
+      \strng{fullhashraw}{51752128b7be2a840dffff2523d634d4}
+      \strng{bibnamehash}{51752128b7be2a840dffff2523d634d4}
+      \strng{authorbibnamehash}{51752128b7be2a840dffff2523d634d4}
+      \strng{authornamehash}{51752128b7be2a840dffff2523d634d4}
+      \strng{authorfullhash}{51752128b7be2a840dffff2523d634d4}
+      \strng{authorfullhashraw}{51752128b7be2a840dffff2523d634d4}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{1}
+      \field{issn}{1941-5982}
+      \field{journaltitle}{The London, Edinburgh, and Dublin Philosophical Magazine and Journal of Science}
+      \field{month}{3}
+      \field{number}{39}
+      \field{shorttitle}{{XXIV}. On the structure of the atom}
+      \field{title}{{XXIV}. On the structure of the atom: an investigation of the stability and periods of oscillation of a number of corpuscles arranged at equal intervals around the circumference of a circle; with application of the results to the theory of atomic structure}
+      \field{volume}{7}
+      \field{year}{1904}
+      \field{dateera}{ce}
+      \field{pages}{237\bibrangedash 265}
+      \range{pages}{29}
+      \verb{doi}
+      \verb 10.1080/14786440409463107
+      \endverb
+    \endentry
+    \entry{vogel_1979}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=91445b1dede0fc6cce3585e4ba475c93}{%
+           family={Vogel},
+           familyi={V\bibinitperiod},
+           given={Helmut},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{91445b1dede0fc6cce3585e4ba475c93}
+      \strng{fullhash}{91445b1dede0fc6cce3585e4ba475c93}
+      \strng{fullhashraw}{91445b1dede0fc6cce3585e4ba475c93}
+      \strng{bibnamehash}{91445b1dede0fc6cce3585e4ba475c93}
+      \strng{authorbibnamehash}{91445b1dede0fc6cce3585e4ba475c93}
+      \strng{authornamehash}{91445b1dede0fc6cce3585e4ba475c93}
+      \strng{authorfullhash}{91445b1dede0fc6cce3585e4ba475c93}
+      \strng{authorfullhashraw}{91445b1dede0fc6cce3585e4ba475c93}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{issn}{0025-5564}
+      \field{journaltitle}{Mathematical Biosciences}
+      \field{month}{6}
+      \field{number}{3}
+      \field{title}{A Better Way to Construct the Sunflower Head}
+      \field{volume}{44}
+      \field{year}{1979}
+      \field{pages}{179\bibrangedash 189}
+      \range{pages}{11}
+      \verb{doi}
+      \verb 10.1016/0025-5564(79)90080-4
+      \endverb
+    \endentry
+    \entry{dolan_2004}{report}{}{}
+      \name{author}{3}{}{%
+        {{hash=888ad0047b3dd3377ac1942d3bf3b58b}{%
+           family={Dolan},
+           familyi={D\bibinitperiod},
+           given={E.\bibnamedelimi D.},
+           giveni={E\bibinitperiod\bibinitdelim D\bibinitperiod}}}%
+        {{hash=ea65293aaeaf178dcb26ef23e7a9c4e6}{%
+           family={More},
+           familyi={M\bibinitperiod},
+           given={J.\bibnamedelimi J.},
+           giveni={J\bibinitperiod\bibinitdelim J\bibinitperiod}}}%
+        {{hash=702b85878ee1a0b30e42398d8fa93aa9}{%
+           family={Munson},
+           familyi={M\bibinitperiod},
+           given={T.\bibnamedelimi S.},
+           giveni={T\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+      }
+      \list{institution}{1}{%
+        {Argonne National Lab., Argonne, IL (US)}%
+      }
+      \strng{namehash}{894e1cd2b91005a2c7ea1060a2c6a097}
+      \strng{fullhash}{894e1cd2b91005a2c7ea1060a2c6a097}
+      \strng{fullhashraw}{894e1cd2b91005a2c7ea1060a2c6a097}
+      \strng{bibnamehash}{894e1cd2b91005a2c7ea1060a2c6a097}
+      \strng{authorbibnamehash}{894e1cd2b91005a2c7ea1060a2c6a097}
+      \strng{authornamehash}{894e1cd2b91005a2c7ea1060a2c6a097}
+      \strng{authorfullhash}{894e1cd2b91005a2c7ea1060a2c6a097}
+      \strng{authorfullhashraw}{894e1cd2b91005a2c7ea1060a2c6a097}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{24}
+      \field{eid}{ANL/MCS-TM-273}
+      \field{langid}{english}
+      \field{month}{5}
+      \field{title}{Benchmarking Optimization Software with {{COPS}} 3.0.}
+      \field{year}{2004}
+      \field{dateera}{ce}
+      \verb{doi}
+      \verb 10.2172/834714
+      \endverb
+    \endentry
+    \entry{NLopt}{misc}{}{}
+      \name{author}{1}{}{%
+        {{hash=f271cef1e5ae0aff0d07deccf21fd368}{%
+           family={Johnson},
+           familyi={J\bibinitperiod},
+           given={Steven\bibnamedelima G.},
+           giveni={S\bibinitperiod\bibinitdelim G\bibinitperiod}}}%
+      }
+      \strng{namehash}{f271cef1e5ae0aff0d07deccf21fd368}
+      \strng{fullhash}{f271cef1e5ae0aff0d07deccf21fd368}
+      \strng{fullhashraw}{f271cef1e5ae0aff0d07deccf21fd368}
+      \strng{bibnamehash}{f271cef1e5ae0aff0d07deccf21fd368}
+      \strng{authorbibnamehash}{f271cef1e5ae0aff0d07deccf21fd368}
+      \strng{authornamehash}{f271cef1e5ae0aff0d07deccf21fd368}
+      \strng{authorfullhash}{f271cef1e5ae0aff0d07deccf21fd368}
+      \strng{authorfullhashraw}{f271cef1e5ae0aff0d07deccf21fd368}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{howpublished}{\url{https://github.com/stevengj/nlopt}}
+      \field{title}{The {NLopt} nonlinear-optimization package}
+      \field{year}{2007}
+    \endentry
+    \entry{kraft_1994}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=1b8969ea21b1ab928b992d82a573d33e}{%
+           family={Kraft},
+           familyi={K\bibinitperiod},
+           given={Dieter},
+           giveni={D\bibinitperiod}}}%
+      }
+      \strng{namehash}{1b8969ea21b1ab928b992d82a573d33e}
+      \strng{fullhash}{1b8969ea21b1ab928b992d82a573d33e}
+      \strng{fullhashraw}{1b8969ea21b1ab928b992d82a573d33e}
+      \strng{bibnamehash}{1b8969ea21b1ab928b992d82a573d33e}
+      \strng{authorbibnamehash}{1b8969ea21b1ab928b992d82a573d33e}
+      \strng{authornamehash}{1b8969ea21b1ab928b992d82a573d33e}
+      \strng{authorfullhash}{1b8969ea21b1ab928b992d82a573d33e}
+      \strng{authorfullhashraw}{1b8969ea21b1ab928b992d82a573d33e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{1}
+      \field{issn}{0098-3500}
+      \field{journaltitle}{{ACM} Transactions on Mathematical Software ({TOMS})}
+      \field{month}{9}
+      \field{number}{3}
+      \field{shortjournal}{{ACM} Trans. Math. Softw.}
+      \field{shorttitle}{Algorithm 733}
+      \field{title}{Algorithm 733: {TOMP}–Fortran modules for optimal control calculations}
+      \field{volume}{20}
+      \field{year}{1994}
+      \field{dateera}{ce}
+      \field{pages}{262\bibrangedash 281}
+      \range{pages}{20}
+      \verb{doi}
+      \verb 10.1145/192115.192124
+      \endverb
+    \endentry
+    \entry{koenig_2004}{inproceedings}{}{}
+      \name{author}{2}{}{%
+        {{hash=f21e936179fd2f3731a7ef53c532b2cc}{%
+           family={Koenig},
+           familyi={K\bibinitperiod},
+           given={N.},
+           giveni={N\bibinitperiod}}}%
+        {{hash=e9a345a82a1b429b0d7a25ea1b76d257}{%
+           family={Howard},
+           familyi={H\bibinitperiod},
+           given={A.},
+           giveni={A\bibinitperiod}}}%
+      }
+      \strng{namehash}{b03e6b2085497da7c20890ba74ee3d19}
+      \strng{fullhash}{b03e6b2085497da7c20890ba74ee3d19}
+      \strng{fullhashraw}{b03e6b2085497da7c20890ba74ee3d19}
+      \strng{bibnamehash}{b03e6b2085497da7c20890ba74ee3d19}
+      \strng{authorbibnamehash}{b03e6b2085497da7c20890ba74ee3d19}
+      \strng{authornamehash}{b03e6b2085497da7c20890ba74ee3d19}
+      \strng{authorfullhash}{b03e6b2085497da7c20890ba74ee3d19}
+      \strng{authorfullhashraw}{b03e6b2085497da7c20890ba74ee3d19}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2004 {{IEEE}}/{{RSJ International Conference}} on {{Intelligent Robots}} and {{Systems}} ({{IROS}})}
+      \field{eventtitle}{2004 {{IEEE}}/{{RSJ International Conference}} on {{Intelligent Robots}} and {{Systems}} ({{IROS}})}
+      \field{month}{9}
+      \field{title}{Design and Use Paradigms for {{Gazebo}}, an Open-Source Multi-Robot Simulator}
+      \field{volume}{3}
+      \field{year}{2004}
+      \field{dateera}{ce}
+      \field{pages}{2149\bibrangedash 2154 vol.3}
+      \range{pages}{-1}
+      \verb{doi}
+      \verb 10.1109/IROS.2004.1389727
+      \endverb
+    \endentry
+    \entry{todorov_2012}{inproceedings}{}{}
+      \name{author}{3}{}{%
+        {{hash=b8e6506859bb7959c60c94c70a288a87}{%
+           family={Todorov},
+           familyi={T\bibinitperiod},
+           given={Emanuel},
+           giveni={E\bibinitperiod}}}%
+        {{hash=3b79ca47f08451987877fd8682e971e5}{%
+           family={Erez},
+           familyi={E\bibinitperiod},
+           given={Tom},
+           giveni={T\bibinitperiod}}}%
+        {{hash=58112cb88a80c1bc045b6eaab26a8695}{%
+           family={Tassa},
+           familyi={T\bibinitperiod},
+           given={Yuval},
+           giveni={Y\bibinitperiod}}}%
+      }
+      \list{organization}{1}{%
+        {IEEE}%
+      }
+      \strng{namehash}{abe7dc5f7371f04e3c8e93075cd4d474}
+      \strng{fullhash}{abe7dc5f7371f04e3c8e93075cd4d474}
+      \strng{fullhashraw}{abe7dc5f7371f04e3c8e93075cd4d474}
+      \strng{bibnamehash}{abe7dc5f7371f04e3c8e93075cd4d474}
+      \strng{authorbibnamehash}{abe7dc5f7371f04e3c8e93075cd4d474}
+      \strng{authornamehash}{abe7dc5f7371f04e3c8e93075cd4d474}
+      \strng{authorfullhash}{abe7dc5f7371f04e3c8e93075cd4d474}
+      \strng{authorfullhashraw}{abe7dc5f7371f04e3c8e93075cd4d474}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{booktitle}{2012 IEEE/RSJ International Conference on Intelligent Robots and Systems}
+      \field{title}{MuJoCo: A physics engine for model-based control}
+      \field{year}{2012}
+      \field{pages}{5026\bibrangedash 5033}
+      \range{pages}{8}
+      \verb{doi}
+      \verb 10.1109/IROS.2012.6386109
+      \endverb
+    \endentry
+    \entry{lee_2018}{article}{}{}
+      \name{author}{9}{}{%
+        {{hash=33677778f5fc7d85c6933c9a90931091}{%
+           family={Lee},
+           familyi={L\bibinitperiod},
+           given={Jeongseok},
+           giveni={J\bibinitperiod}}}%
+        {{hash=afe0b6ffd925e1f03131cdd656638255}{%
+           family={Grey},
+           familyi={G\bibinitperiod},
+           given={Michael\bibnamedelima X.},
+           giveni={M\bibinitperiod\bibinitdelim X\bibinitperiod}}}%
+        {{hash=d235634814ed266793a4de24b71955e6}{%
+           family={Ha},
+           familyi={H\bibinitperiod},
+           given={Sehoon},
+           giveni={S\bibinitperiod}}}%
+        {{hash=2750e238d5f8fc792a35ea91c60ef5e7}{%
+           family={Kunz},
+           familyi={K\bibinitperiod},
+           given={Tobias},
+           giveni={T\bibinitperiod}}}%
+        {{hash=1facc8a3777097f447ec0159e3667765}{%
+           family={Jain},
+           familyi={J\bibinitperiod},
+           given={Sumit},
+           giveni={S\bibinitperiod}}}%
+        {{hash=3ce930850dac715b5e3796455c3b5597}{%
+           family={Ye},
+           familyi={Y\bibinitperiod},
+           given={Yuting},
+           giveni={Y\bibinitperiod}}}%
+        {{hash=a77cf8d8e3ec4a0f44508c534df6e5af}{%
+           family={Srinivasa},
+           familyi={S\bibinitperiod},
+           given={Siddhartha\bibnamedelima S.},
+           giveni={S\bibinitperiod\bibinitdelim S\bibinitperiod}}}%
+        {{hash=bea76e6f0bb1d4014aa9c82e6d26c63a}{%
+           family={Stilman},
+           familyi={S\bibinitperiod},
+           given={Mike},
+           giveni={M\bibinitperiod}}}%
+        {{hash=f5c7bbcb64010ff9557a4a84200a4f49}{%
+           family={Liu},
+           familyi={L\bibinitperiod},
+           given={C.\bibnamedelimi Karen},
+           giveni={C\bibinitperiod\bibinitdelim K\bibinitperiod}}}%
+      }
+      \strng{namehash}{e5ab1d3d9f2538a16c067199988e0324}
+      \strng{fullhash}{94186b349187d5f0993a32cff4fdc2c3}
+      \strng{fullhashraw}{94186b349187d5f0993a32cff4fdc2c3}
+      \strng{bibnamehash}{e5ab1d3d9f2538a16c067199988e0324}
+      \strng{authorbibnamehash}{e5ab1d3d9f2538a16c067199988e0324}
+      \strng{authornamehash}{e5ab1d3d9f2538a16c067199988e0324}
+      \strng{authorfullhash}{94186b349187d5f0993a32cff4fdc2c3}
+      \strng{authorfullhashraw}{94186b349187d5f0993a32cff4fdc2c3}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{shorttitle}
+      \field{day}{6}
+      \field{issn}{2475-9066}
+      \field{journaltitle}{Journal of Open Source Software}
+      \field{langid}{english}
+      \field{month}{2}
+      \field{number}{22}
+      \field{shorttitle}{{{DART}}}
+      \field{title}{{{DART}}: {{Dynamic Animation}} and {{Robotics Toolkit}}}
+      \field{volume}{3}
+      \field{year}{2018}
+      \field{dateera}{ce}
+      \field{pages}{500}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.21105/joss.00500
+      \endverb
+    \endentry
+    \entry{karney_2026}{article}{}{}
+      \name{author}{1}{}{%
+        {{hash=a56106d85c1de45f4493bc54b939041e}{%
+           family={Karney},
+           familyi={K\bibinitperiod},
+           given={Charles\bibnamedelimb F.\bibnamedelimi F.},
+           giveni={C\bibinitperiod\bibinitdelim F\bibinitperiod\bibinitdelim F\bibinitperiod}}}%
+      }
+      \strng{namehash}{a56106d85c1de45f4493bc54b939041e}
+      \strng{fullhash}{a56106d85c1de45f4493bc54b939041e}
+      \strng{fullhashraw}{a56106d85c1de45f4493bc54b939041e}
+      \strng{bibnamehash}{a56106d85c1de45f4493bc54b939041e}
+      \strng{authorbibnamehash}{a56106d85c1de45f4493bc54b939041e}
+      \strng{authornamehash}{a56106d85c1de45f4493bc54b939041e}
+      \strng{authorfullhash}{a56106d85c1de45f4493bc54b939041e}
+      \strng{authorfullhashraw}{a56106d85c1de45f4493bc54b939041e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{day}{17}
+      \field{issn}{1432-1394}
+      \field{journaltitle}{Journal of Geodesy}
+      \field{langid}{english}
+      \field{month}{2}
+      \field{number}{2}
+      \field{shortjournal}{J Geod}
+      \field{title}{Jacobi’s Solution for Geodesics on a Triaxial Ellipsoid}
+      \field{volume}{100}
+      \field{year}{2026}
+      \field{dateera}{ce}
+      \field{pages}{17}
+      \range{pages}{1}
+      \verb{doi}
+      \verb 10.1007/s00190-026-02030-3
+      \endverb
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+
