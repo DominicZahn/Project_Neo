@@ -106,25 +106,26 @@ For low sample sizes, those methods show overpowering noise and therefore are no
   \end{subfigure}
   \hspace{4em}
   \begin{subfigure}[b]{0.4\textwidth}
-    \includegraphics[width=\textwidth]{figures/05_benchmark/compare/10/gradientRejection_front-crop.pdf}
-    \caption{Rejection Sampling ($10$)}
-    \label{fig:eval:sampling:compare:rejection:low}
+    \includegraphics[width=\textwidth]{figures/05_benchmark/compare/1000/fibonacciThomson_front-crop.pdf}
+    \caption{Our Method ($10^3$)}
+    \label{fig:eval:sampling:compare:fibonacci:high}
   \end{subfigure}
   \\
   \vspace{2em}
   \begin{subfigure}[b]{0.4\textwidth}
-    \includegraphics[draft,width=\textwidth,height=5cm]{figures/05_benchmark/compare/1000/fibonacciThomson_front.pdf}
-    \caption{Our Method ($10^3$)}
-    \label{fig:eval:sampling:compare:fibonacci:high}
+    \includegraphics[width=\textwidth]{figures/05_benchmark/compare/10/gradientRejection_front-crop.pdf}
+    \caption{Rejection Sampling ($10$)}
+    \label{fig:eval:sampling:compare:rejection:low}
   \end{subfigure}
   \hspace{4em}
   \begin{subfigure}[b]{0.4\textwidth}
-    \includegraphics[draft,width=\textwidth,height=5cm]{figures/05_benchmark/compare/1000/gradientRejection_front.pdf}
+    \includegraphics[width=\textwidth]{figures/05_benchmark/compare/1000/gradientRejection_front-crop.pdf}
     \caption{Rejection Sampling ($10^3$)}
     \label{fig:eval:sampling:compare:rejection:high}
   \end{subfigure}
   \caption{
-  TODO
+  We display the results of gradient rejection sampling (b,d) and our method (a,c) for $10$ and $10^3$ samples.
+  When comparing low sample sizes in (a) and (c) it is apparent, that the gradient rejection result is dominated by noise that gets reduced with higher sample sizes like it can be seen in (d).
   }
   \label{fig:eval:sampling:compare}
 \end{figure}
@@ -161,7 +162,7 @@ However, as they are still roughly placed in the correct spot, we use them as st
   }
   \label{fig:eval:sampling:fibonacci:algoSpiral}
 \end{figure}
-Fibonacci Lattices are constructed by leveraging the well-known golden angle to pick points on a spiral.
+Fibonacci Lattices are constructed by leveraging golden angle to pick points on a spiral.
 Gonz{'a}lez picked the Fermat spiral \cite{vogel_1979} to have an equal angle to area turn, while provindg an offset to the poles.
 This spiral, combined with the golden angle, produces a sampling that spreads the points across the whole sphere, while resulting in isotropic spacing \cite{gonzalez_2010}.
 \\
@@ -414,7 +415,7 @@ While the hip joints offer a huge range of motion, which is barely used, ankles 
 It is reasonable to assume that having the humanoid bend over could violate its dynamic stability constraint; therefore, the robot exploits squatting or upper body rotation to avoid collisions.
 Crouching, in particular, is bound by the lower joint limit of the knees, as shown in \cref{fig:eval:results:limits}. \par
 After we analyzed the generated motions, we found four distinct types, as well as clear hardware limitation of the employed H1-2 for fixed-feet bipedal object evasion.
-Our benchmark, found these shortcomings and made them visible.
+Our benchmark found these shortcomings and made them visible.
 
 \subsubsection{Motion Classes} \label{sec:eval:app:motionClasses}
 \begin{figure}[h]
