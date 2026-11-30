@@ -1,3 +1,18 @@
 \section*{Zusammenfassung}
-
-Hier kommt die Zusammenfassung hin.
+Im Rahmen dieser Masterarbeit haben wir einen optimalen Bewegungsgenerator zur Kollisionsvermeidung bei sich nähernden Objekten entwickelt.
+Als Roboter kam der H1-2 von Unitree zum Einsatz, da er über eine menschenähnliche Statur verfügt und hochdynamische Bewegungen ausführen kann.
+Im Gegensatz zu den meisten aktuellen Arbeiten haben wir uns für einen auf optimaler Regelung basierenden Open-Loop-Ansatz entschieden, wobei der Schwerpunkt auf der Bewegungsgenerierung und der Formulierung von Ausweichbedingungen lag, die sicherstellen, dass der Roboterkörper nicht vom Objekt getroffen wird.
+Der Roboter wird für Ausweichmanöver im zweibeinigen Stand modelliert.
+Daher verwenden wir ausschließlich die Neigungsgelenke des Unterkörpers des Roboters sowie das Rumpfgelenk. Dieses Modell bietet bereits einen ausreichenden Bewegungsumfang und reduziert gleichzeitig die Größe unseres zu optimierenden Zustandsraums.
+Als ersten Schritt im Entwicklungsprozess konzentrierten wir uns auf die Erstellung einer optimalen Regelungsformulierung, die in der Lage ist, unter beliebigen Einschränkungen zuverlässig dynamisch stabile Bewegungen zu erzeugen.
+Für unseren Systemtest reproduzieren wir die „Bullet-Dodge“-Bewegung aus dem Film „Matrix“, bei der sich der Protagonist nach hinten beugt, um herannahenden Projektilen auszuweichen. Durch die Untersuchung der ermittelten Bewegung sowie der Gelenk- und Drehmomentprofile bestätigen wir die korrekte Funktion unserer Bewegungssynthese.
+Zudem stellen wir fest, dass die Bewegung den Roboter an seine definierten Hardware-Grenzen bringt. Insbesondere die Knöchelgelenke erweisen sich als einschränkender Faktor, wenn es darum geht, extreme Bewegungen am H1-2 zu erzeugen.
+Um die Formulierung auf einen vollständigen Pfadplaner zur Objektvermeidung zu erweitern, der die
+Objektposition während der gesamten Bewegung berücksichtigt, mussten wir den Abstand
+zwischen Objekt und Roboter zuverlässig ermitteln. Für diesen Fall wählten wir eine auf dem Signed Distance Field basierende
+Kollisionshülle. Diese liefert nicht nur eine analytische Lösung für den Abstand, sondern zeichnet sich auch durch stetige Ableitungen aus, was eine hervorragende Eigenschaft für unser auf automatischer Differentiation basierendes Framework darstellt.
+Diese endgültige Formulierung wurde unter Verwendung von Pinocchio als Bibliothek für die Starrkörperdynamik und acados als Solver für nichtlineare optimale Steuerung implementiert.
+Um eingehende Tests und Bewertungen durchführen zu können, haben wir einen Benchmark erstellt.
+Als Ergebnis liefert dieser eine Sammlung von zu testenden Objektbahnen.
+Diese sind gleichmäßig über die ellipsoidische Aufprallhülle verteilt, was zu einer repräsentativen Erfolgsquote führt.
+Unser eigener Bewegungsgenerator konnte 85\% der Objekte ausweichen, die auf seinen Oberkörper abgefeuert wurden.
