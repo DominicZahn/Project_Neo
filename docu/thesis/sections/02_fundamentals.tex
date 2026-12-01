@@ -29,7 +29,7 @@ The whole rigid body system may also be subject to various forces, while joints 
 We borrow this figure from Featherstone \cite{featherstone_2008}.
 (a) shows a single rigid body $B$ under the influence of a force $\bm f$.
 The produced acceleration is denoted as $\bm a$.
-On the right, (b) shows an articulated body consisting of two bodies $B$ and $B’$.
+On the right, (b) shows an articulated body consisting of two bodies.
 $B$ and $B’$ are connected by a joint, which constitute a mechanical constraint.
 }
 \label{fig:rbd:featherstone:rbd:bodies}
@@ -39,8 +39,8 @@ The figure shows body $B$, which is influenced by the force $\bm f$ and constrai
 We can describe the relationship between force and motion of a rigid body with the equations of motion.
 
 \paragraph{Equations of Motion}
-The Equations of Motion can be derived from the Newton-Euler equations and then by eliminating constraint forces using different methods.
-As we are solely using the equations of motion at a high level, we skip that part and directly present it:
+The Equations of Motion can be derived from the Newton-Euler equations and then by eliminating constraint forces using different methods, or by applying Lagrange equations.
+As we are solely using the Equations of Motion at a high level, we skip that part and directly present it:
 \begin{equation}
 \bm \tau = M(\bm q)\bm{\ddot q}+C(\bm q, \bm{\dot q}) \label{eq:rbd:motionEq:general}
 \end{equation}
@@ -72,13 +72,13 @@ To find the resulting joint accelerations, for an articulated multibody system s
 \end{figure}
 However, in forward dynamics, not only joint accelerations, but also joint constraint forces, such as ground reaction forces, are unknown.
 As a result, we are using propagation methods to calculate coefficients locally and propagate them to their neighbors.
-The fastest method is the \acrfull{aba}, with complexity $O(n_B)$, where $n_B$ is the number of bodies in the kinematic tree.
+On method is the \acrfull{aba}, with complexity $O(n_B)$, where $n_B$ is the number of bodies in the kinematic tree.
 \
 The algorithm is split into three passes to calculate:
 \begin{enumerate}
-\item velocities and bias terms (Outward Pass),
-\item group inertias and bias forces (Inward Pass) and
-\item accelerations (Outward Pass)
+\item velocities and bias terms (outward pass),
+\item group inertias and bias forces (inward pass) and
+\item accelerations (outward pass)
 \end{enumerate}
 During the first pass, we start from the root of the kinematic tree and move towards the leaves.
 It calculates the local velocities and bias forces for each body $B_i$.
@@ -101,24 +101,24 @@ For the remainder of this thesis, we will use rigid contacts, which can be formu
 The following equations and methods can be found in \cite{carpentier_2021}, which describes the algorithms used to handle constrained dynamics in the rigid body dynamics library Pinocchio \cite{pinocchioweb}.
 \\
 Carpentier et al. state that the constrained equations of motion follow the least-action, or Maupertuis principle.
-It declares that the acceleration of the system $\bm{\ddot q}$ should be as close as possible to the free-falling case $\bm{\ddot q}\text{free}$ \cite{carpentier_2021} in terms of a kinematic metric.
+It declares that the acceleration of the system $\bm{\ddot q}$ should be as close as possible to the free-falling case $\bm{\ddot q}_\text{free}$ \cite{carpentier_2021} in terms of a kinematic metric.
 As a consequence, the principle can be written as the following optimization problem:
 \begin{subequations}
 \label{eq:consDyn:default}
-\begin{align}
-\min{\bm {\ddot q}(\cdot)} \quad & \frac 1 2 | \bm{\ddot q} - \bm{\ddot q_\text{free}}(\bm q, \bm{\dot q}, \bm \tau) |^2_M \label{eq:consDyn:default:obj} \\
-\text{s.t.} \quad & f_c(\bm q) = 0 \label{eq:consDyn:default:cons}
-\end{align}
+  \begin{align}
+  \min_{\bm {\ddot q}(\cdot)} \quad & \frac 1 2 | \bm{\ddot q} - \bm{\ddot q_\text{free}}(\bm q, \bm{\dot q}, \bm \tau) |^2_M \label{eq:consDyn:default:obj} \\
+  \text{s.t.} \quad & f_c(\bm q) = 0 \label{eq:consDyn:default:cons}
+  \end{align}
 \end{subequations}
-The kinematic metric used by Carpentier et al. is a norm with respect to the mass-inertia matrix $M$.
+The kinematic metric used by Carpentier et al. \cite{carpentier_2021} is a norm with respect to the mass-inertia matrix $M$.
 \Cref{eq:consDyn:default:cons} shows the implicit constraint function $f_C$, which, for example, forces a foot to stay at a specific ground position.
 We derive the constraint \cref{eq:consDyn:default:cons} two times, which introduces the Jacobian $J_{f_c}$ and its derivative, to form:
 \begin{equation}
-J_{f_c}(\bm{q}),\bm{\ddot q} + \underbrace{\dot{J}{f_c}(\bm{q},\bm{\dot q}),\bm{\dot q}}{\gamma_{f_c}(\bm{q},\bm{\dot q})} = 0
-\label{eq:consDyn:default:jacobian}
+  J_{f_c}(\bm{q})\bm{\ddot q} + \underbrace{\dot{J}_{f_c}(\bm{q},\bm{\dot q})\bm{\dot q}}_{\gamma_{f_c}(\bm{q},\bm{\dot q})} = 0
+  \label{eq:consDyn:default:jacobian}
 \end{equation}
 The second term $\gamma_{f_c}(\bm{q},\bm{\dot q})$ can be understood as acceleration drift.
-\Cref{eq:consDyn:default:obj, eq:consDyn:default:jacobian} combine to an equality-constrained \acrfull{qp}.
+\Cref{eq:consDyn:default:obj,eq:consDyn:default:jacobian} combine to an equality-constrained \acrfull{qp}.
 The solution of this well-known problem class can be found with the \acrfull{kkt} condition:
 \begin{equation}
 \underbrace{\begin{bmatrix}
@@ -149,41 +149,41 @@ It can be considered symmetric positive definite for positive mass $M$.
 The Jacobian $J_{f_c}$, however, can reach rank-deficient states when the robot's configuration uses redundant contacts or reaches singularities.
 \\
 Therefore, it is not always possible to find the inverse of the \acrshort{kkt} matrix.
-Carpentier et al. mention different generic methods to solve it numerically.
+Carpentier et al. \cite{carpentier_2021} mention different generic methods to solve it numerically.
 However, none of these are specifically tailored to explicitly exploit the structure of the \acrshort{kkt} matrix in a typical robotics scenario.
 \par
 To fill this gap, they propose in \cite{carpentier_2021} an alternative method, which is based on the idea of proximal algorithms \cite{parikh_2014}.
 Those are typically used to solve nonsmooth, constrained, large-scale or distributed optimization problems \cite{parikh_2014}.
 At the heart of each proximal algorithm is a proximal operator of the form:
 \begin{equation}
-\operatorname{prox}{f,\alpha}(\bm y) \overset{\text{def}}{=} \arg\min{\bm x \in \mathcal{X}} ; f(\bm x) + \frac{1}{2\alpha} | \bm x - \bm y|2^2
-\label{eq:consDyn:prox:operator}
+  \operatorname{prox}_{f,\alpha}(\bm y) \overset{\text{def}}{=} \arg\min_{\bm x \in \mathcal{X}} \; f(\bm x) + \frac{1}{2\alpha} \| \bm x - \bm y\|_2^2
+  \label{eq:consDyn:prox:operator}
 \end{equation}
 It still searches for the minimal value $\bm x$ of the function $f(\bm x)$, but does so on a smooth variant.
 By adding the second term, the proximal operator ensures the smoothness of the function but changes the resulting saddle points.
 To remove that perturbation, the proximal operator is used in the recursion:
 \begin{equation}
-\bm x{k+1} = \operatorname{prox}{f,\alpha}(\bm x_k)
-\label{eq:consDyn:prox:algo}
+  \bm x_{k+1} = \operatorname{prox}_{f,\alpha}(\bm x_k)
+  \label{eq:consDyn:prox:algo}
 \end{equation}
 In addition to limiting the number of iterations with the step size $\alpha$, a tolerance stops the algorithm when the solution is sufficiently close to the optimal value.
 \par
 Carpentier et al. \cite{carpentier_2021} apply the proximal algorithm concept to finding the solution of an ill-conditioned \acrshort{kkt} condition \cref{eq:consDyn:default:KKT}:
 \begin{equation}
-\underbrace{\begin{bmatrix}
-\alpha I_m & J{f_c} \\
-J_{f_c}^{t} & M
-\end{bmatrix}}_{K(\bm{q})}
-\begin{bmatrix}
-\bm{\lambda} \\
-\bm{\ddot{q}}
-\end{bmatrix}
-=
-\begin{bmatrix}
--\gamma_{f_c}- \alpha I_m \\
-M \bm{\ddot q}_{\mathrm{free}}
-\end{bmatrix}
-\label{eq:consDyn:prox:KKT}
+  \underbrace{\begin{bmatrix}
+  \alpha I_m & J_{f_c} \\
+  J_{f_c}^{t} & M
+  \end{bmatrix}}_{K(\bm{q})}
+  \begin{bmatrix}
+  \bm{\lambda} \\
+  \bm{\ddot{q}}
+  \end{bmatrix}
+  =
+  \begin{bmatrix}
+  -\gamma_{f_c}- \alpha I_m \\
+  M \bm{\ddot q}_{\mathrm{free}}
+  \end{bmatrix}
+  \label{eq:consDyn:prox:KKT}
 \end{equation}
 They claim to achieve sufficient results even with small iteration counts and provide an algorithm to calculate contact forces and accelerations in their rigid-body dynamics library, Pinocchio \cite{pinocchioweb,carpentier2019pinocchio}.
 \par
@@ -199,14 +199,14 @@ At first, the definition of a stable motion seems as simple as “do not tip ove
 \caption{Different points used to formulate stability criteria and controls. They are sketched out for an exemplary human walking motion \cite{sharbafi_2017}.}
 \label{fig:dynStab:points}
 \end{figure}
-The most intuitive and simplest solution is the \acrfull{gcom}.
+The most simple solution is the \acrfull{gcom}.
 As visualized in \cref{fig:dynStab:points}, it is a direct orthogonal projection of the \acrshort{com} onto the ground.
 If it is inside the region of support, also called \acrfull{pos}, the pose is considered statically stable.
 However, as the name suggests, this works only for static equilibrium.
 During, for example, walking motions, the \acrshort{gcom} regularly leaves the \acrshort{pos}, while the humanoid moves stably.
 \par
 This is where dynamic stability comes into play.
-Therefore, we shift our focus to dynamic properties of the walking motions.
+Therefore, we shift our focus to dynamic properties of for example walking motions.
 Mombaur and Vallery describe all of the points shown in \cref{fig:dynStab:points} in a sub-chapter of \cite{sharbafi_2017}.
 They also go into more detail on how each point is computed and can be used to realize, for example, a walking controller.
 In this section, we are presenting only a selection.
@@ -216,7 +216,7 @@ The immediate reactions will most of the time be a step that brings the body to 
 An approximate point at which the person has to place their foot can be described by the calculation of the \acrfull{cp} \cite{pratt_2006}.
 To compute it, we model the human as a \acrfull{lip} and use the equations of motion to derive the “Linear Inverted Pendulum Orbital Energy” \cite{kajita_1991}
 \begin{equation}
-E_\text{LIP} = \frac 1 2 \dot x^2 - \frac{g}{2z_0}\bm x^2,
+  E_\text{LIP} = \frac 1 2 \dot x^2 - \frac{g}{2z_0} x^2,
 \label{eq:dynStab:cp:E}
 \end{equation}
 where $x$ is the horizontal position, $g$ the gravitational acceleration and $z_0$ the constant height.
@@ -224,8 +224,8 @@ For equilibrium ($E_\text{LIP}=0$), the \acrshort{com} stops and comes to rest o
 With lower or higher orbital energy, the \acrshort{com} either accelerates past the foot or changes direction before reaching above it.
 By usage of the saddle point of \cref{eq:dynStab:cp:E} and its stable eigenvector we land on
 \begin{equation}
-x_\text{capture} = \dot x \sqrt{\frac{z_0}{g}}
-\label{eq:dynStab:cp:x}
+  x_\text{capture} = \dot x \sqrt{\frac{z_0}{g}}
+  \label{eq:dynStab:cp:x}
 \end{equation}
 to describe the desired foot placement for bespoke equilibrium.
 A \acrshort{cp} inside the \acrshort{pos} indicates that no step is needed, so the robot or human is considered stable.
@@ -238,8 +238,8 @@ The \acrshort{cop} results from external forces, while the \acrshort{zmp} is the
 As a result, the \acrshort{zmp} is computed from the internal properties and accelerations, in contrast to the more externally focused \acrshort{cop}.
 The \acrshort{zmp} can be formulated as follows:
 \begin{equation}
-\bm p_\text{ZMP} = \frac{\bm n \times M^{gi}}{R_{gi} \cdot \bm n}
-\label{eq:dynStab:ZMP}
+  \bm p_\text{ZMP} = \frac{\bm n \times M^{gi}}{R_{gi} \cdot \bm n}
+  \label{eq:dynStab:ZMP}
 \end{equation}
 $M^{gi}$ is the moment that is induced by gravity, acceleration, and change of angular momentum in the segments, while $R^{gi}$ sums up the gravity and inertia forces at the \acrshort{com}.
 Besides $R_{gi}$ and $M^{gi}$, the normal vector $\bm n$ must be known to calculate the position of the \acrshort{zmp}.
@@ -264,29 +264,29 @@ In robotics, its most popular applications are in real-time control or motion ge
 In this section, we closely follow the philosophy and implementation of acados \cite{verschueren_2021}, as this is the software we use in this project.
 A general non-linear optimal control problem can be formulated as follows:
 \begin{subequations}
-\label{eq:oc:noc}
-\begin{align}
-& \qquad \textbf{Objective Function} \nonumber \\
-\min_{\bm x(\cdot),\bm u(\cdot)} \quad
-& \int_0^{T_f} l\left(\bm x(t), \bm u(t)\right) dt
-+ m(\bm x(T_f)) \label{eq:oc:noc:obj} \\
-% Dynamics
-& \qquad \textbf{System Dynamics} \nonumber \\
-\textrm{s.t.} \quad & \bm{\dot x}(t) = f(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:dyn} \\
-% Inequality Constraints
-& \qquad \textbf{Inequality Constraint} \nonumber \\
-& 0 \leq g(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:inEqCons} \\
-% Equality Constraints
-& \qquad \textbf{Equality Constraint} \nonumber \\
-& 0 = h(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:eqCons}
-\end{align}
+  \label{eq:oc:noc}
+  \begin{align}
+    & \qquad \textbf{Objective Function} \nonumber \\
+    \min_{\bm x(\cdot),\bm u(\cdot)} \quad
+      & \int_0^{T_f} l\left(\bm x(t), \bm u(t)\right) dt
+      + m(\bm x(T_f)) \label{eq:oc:noc:obj} \\
+    % Dynamics
+    & \qquad \textbf{System Dynamics} \nonumber \\
+    \textrm{s.t.} \quad & \bm{\dot x}(t) = f(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:dyn} \\
+    % Equality Constraints
+    & \qquad \textbf{Equality Constraint} \nonumber \\
+    & 0 \leq g(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:eqCons} \\
+    % Inequality Constraints
+    & \qquad \textbf{Inequality Constraint} \nonumber \\
+    & 0 = h(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:inEqCons}
+  \end{align}
 \end{subequations}
 The problem is defined by the system dynamics $f(\bm x(t),\bm u(t))$, states $\bm x(t)$, and controls $\bm u(t)$.
 \Cref{eq:oc:noc:obj} is the objective function for which the states and controls will be optimized; this can, for example, be the total energy of the system.
 Additionally, equality (\cref{eq:oc:noc:eqCons}) and inequality (\cref{eq:oc:noc:inEqCons}) constraints are formulated.
 Constraints are used to limit, for example, the previously mentioned \acrshort{zmp} to a \acrshort{pos} to ensure dynamic stability.
 \\
-To turn this into a solvable \acrfull{nlp}, it is formulated over the time horizon $\left[0, T_f\right]$; time, states, and controls are continuous.
+To turn this into a solvable \acrfull{nlp}, it is formulated over the time horizon $\left[0, T_f\right]$, where states, and controls are continuous.
 Controls are mostly discretized through piecewise polynomials or constants.
 To transfer the states $\bm x$, there are in general two classes of approaches: direct and indirect.
 Direct methods first discretize and then optimize, while indirect methods choose an inverse idea.
@@ -298,15 +298,15 @@ A popular solution is direct multiple shooting \cite{bock_1984}, where the state
 Direct shooting methods introduce a discrete time grid $t_k$, which leads to discrete states $\bm x_k$.
 The idea is to “shoot” from state $\bm x_k$ to the next one using the piecewise-defined control $\bm u_k$ to simulate with the forward integration:
 \begin{equation}
-\bm x_{k+1} = \bm \Phi_k(\bm x_k, \bm u_k), \quad k=0,\dots,N-1
-\label{eq:oc:forwardInt}
+  \bm x_{k+1} = \bm \Phi_k(\bm x_k, \bm u_k), \quad k=0,\dots,N-1
+  \label{eq:oc:forwardInt}
 \end{equation}
-Despite the differing naming schema, \cref{fig:oc:multiple} from Gros and Diehl \cite{gros_} displays the bespoke intervals, controls, and states well.
+Despite the differing naming schema, \cref{fig:oc:multiple} from Gros and Diehl \cite{gros_}, displays the bespoken intervals, controls and states well.
 \begin{figure}[h]
-\centering
-\includegraphics[width=0.7\textwidth]{figures/02_fundamentals/nocses/multiple.pdf}
-\caption{This example of a multiple shooting approach was taken from \cite{gros_}. The piecewise constant controls here, $\bm q_k$, are used to forward integrate the states and create a discrete \acrshort{nlp}, like \cref{eq:oc:multiple}.}
-\label{fig:oc:multiple}
+  \centering
+  \includegraphics[width=0.7\textwidth]{figures/02_fundamentals/nocses/multiple.pdf}
+  \caption{This example of a multiple shooting approach was taken from \cite{gros_}. The piecewise constant controls here $\bm q_k$ are used to forward integrate the states and create a discrete \acrshort{nlp}, like \cref{eq:oc:multiple}.}
+  \label{fig:oc:multiple}
 \end{figure}
 To be precise, the approach visualized in \cref{fig:oc:multiple} is direct multiple shooting.
 In contrast to direct single shooting, it uses multiple intervals over which the method is optimized simultaneously.
@@ -317,22 +317,22 @@ The general multiple shooting method was first published by Brock and Plitt \cit
 \\
 After applying direct multiple shooting to \cref{eq:oc:noc}, we obtain the discrete \acrshort{nlp} formulation:
 \begin{subequations}
-\label{eq:oc:multiple}
-\begin{align}
-& \qquad \textbf{Objective Function} \nonumber \\
-\min_{\substack{\bm x_0, \dots, \bm x_N, \ \bm u_0, \dots, \bm u_{N-1}}} \quad
-& \sum_{k=0}^{N-1} (t_{k+1}-t_k) \cdot l\left(\bm x_k, \bm u_k\right) dt
-+ m(\bm x_N) \label{eq:oc:multiple:obj} \\
-% Continuity
-& \qquad \textbf{Continuity Constraint} \nonumber \\
-\textrm{s.t.} \quad & \bm x_{k+1} = \bm \Phi(\bm x_k, \bm u_k) & k = 0,\dots,N-1 \label{eq:oc:multiple:dyn} \\
-% Inequality Constraints
-& \qquad \textbf{Inequality Constraint} \nonumber \\
-& 0 \leq g_k(\bm x_k,\bm u_k) & k=1,\dots,N-1 \label{eq:oc:multiple:ineqCons} \\
-% Equality Constraints
-& \qquad \textbf{Equality Constraint} \nonumber \\
-& 0 = h_k(\bm x_k,\bm u_k) & k=1,\dots,N-1. \label{eq:oc:multiple:eqCons}
-\end{align}
+  \label{eq:oc:multiple}
+  \begin{align}
+    & \qquad \textbf{Objective Function} \nonumber \\
+    \min_{\substack{\bm x_0, \dots, \bm x_N, \\ \bm u_0, \dots, \bm u_{N-1}}} \quad
+    & \sum_{k=0}^{N-1} (t_{k+1}-t_k) \cdot l\left(\bm x_k, \bm u_k\right) dt
+      + m(\bm x_N) \label{eq:oc:multiple:obj} \\
+    % Continuity
+    & \qquad \textbf{Continuity Constraint} \nonumber \\
+    \textrm{s.t.} \quad & \bm x_{k+1} = \bm \Phi(\bm x_k, \bm u_k) & k = 0,\dots,N-1 \label{eq:oc:multiple:dyn} \\
+    % Inequality Constraints
+    & \qquad \textbf{Inequality Constraint} \nonumber \\
+    & 0 \leq g_k(\bm x_k,\bm u_k) & k=1,\dots,N-1 \label{eq:oc:multiple:ineqCons} \\
+    % Equality Constraints
+    & \qquad \textbf{Equality Constraint} \nonumber \\
+    & 0 = h_k(\bm x_k,\bm u_k) & k=1,\dots,N-1. \label{eq:oc:multiple:eqCons}
+  \end{align}
 \end{subequations}
 Such problems are now solvable with standard \acrfull{nlp} solvers like \acrfull{ipopt} \cite{wachter_2006} or specifically catered ones that abuse the structure of the system.
 Acados does this, by using an \acrfull{sqp} algorithm to break the solution up into a cascade of smaller \acrfull{qp} formulations, which are easier to solve.
