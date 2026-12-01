@@ -12,14 +12,14 @@
   \label{fig:neo:results:banner}
 \end{figure}
 In the last section we identified the dodge constraint \cref{eq:neo:constraints:dodge} as a major shortcoming of our \textit{Morpheus} method.
-During the swing up motion, the approaching object  able to hit the robot before it reaches its final pose.
+During the swing up motion, the approaching object is able to hit the robot before it reaches its final pose.
 Another problem are approaching objects with steep collision angles.
 Those objects can not be avoided by the robot ducking underneath a certain height, as the end pose and positioning of the upper body has to be adjusted accordingly.
 \\
 The solution is a safety distance that should be kept all the time between the robot and the approaching object.
 Calculating the distance between object and robot body also enables the generator to find minimal evasion motions, where the robot perturbs away from the object, without the need for spacious or unstable motions.
 The next step is therefore to improve our previous formulation by inclusion of a more detailed dodge constraint.
-This will form a descendant of the \textit{Morpheus} motion generator we call \textit{Neo}.
+This will form a successor of the \textit{Morpheus} motion generator we call \textit{Neo}.
 \par
 We start of by tackling the challenge of estimating the distance between robot and approaching object (\cref{sec:neo:distance}).
 Afterwards the formulation is adjusted to better suit the changes made in the dodge constraint.
@@ -47,19 +47,19 @@ By rescaling this intersection to the original volumes surface the closest point
 \\
 Building a full motion planner around such methods leads to bi-level formulations, where two levels of optimization need to be solved.
 In every iteration of the motion generator, the lower level separation-distance has to be computed.
-Especially for a system, where we use analytical derivations this setup poses problems, as the solver would like to have the separation distance as a mathematical expression.
+Especially for a system, where we use analytical derivations this setup poses problems, as the solver would like to have the separation distance as a closed form mathematical expression.
 \\
 So called distance functions define, for each point in space, the distance to a specified object \cite{jones_2006}.
-As the name already suggests, \textit{signed} distance functions differentiate themselves from normal distance function by providing a direction.
+As the name already suggests, \textit{signed} distance functions differentiate themselves from normal distance functions by providing a direction.
 They are for example defined as negative inside the described shape, while retaining positive values outside of it.
 We will stick with that notation for the rest of this work.
-A \acrfull{sdf} functions easy to evaluate and compose properties show themselves when used in path-planning for robotic arms \cite{zhu_2025}, autonomous navigation of \acrshort{uav}s \cite{jacquet_2025} or dexterous manipulation \cite{yang_2025}.
+A \acrfull{sdf} functions easy to evaluate and compose properties shows when used in path-planning for robotic arms \cite{zhu_2025}, autonomous navigation of \acrshort{uav}s \cite{jacquet_2025} or dexterous manipulation \cite{yang_2025}.
 \\
 An application of such analytically defined solutions is the "Minimum-Offset-To-Touch" (MOTT) constraint from Jaitly et al. \cite{jaitly_2025}.
 It defines the distance between two objects by calculating the minimal offset of an object towards another before they overlap.
 Liu et al. \cite{liu_2023} also showcase the abilities of the \acrshort{sdf}.
 They propose a system that uses neural networks to learn the \acrshort{sdf} of a complex shape.
-With some further adjustments this lands itself well towards embedding it inside a stochastic optimization motion generator.
+With some further adjustments this lends itself well towards embedding it inside a stochastic optimization motion generator.
 Both result in a single level problem formulation, as the distance can be computed directly, without solving a nested separation-distance optimization.
 \par
 As in the case of our optimal object avoidance motion generator, a distance from an arbitary point to a collision hull is required.
@@ -87,7 +87,7 @@ In contrast, the \acrshort{sdf} definition of an ellipsoid
   \end{align}
 \end{subequations}
 is smooth and differentiable at every point.
-\Cref{eq:neo:distance:ellipsoid} presented by Quilez, is a bounded approximation, as there is no exact analytical solution for triaxial ellipsoids.
+\Cref{eq:neo:distance:ellipsoid} presented by Quilez \cite{sdfEllipsoid}, is a bounded approximation, as there is no exact analytical solution for triaxial ellipsoids.
 However, as the solution is zero bound on the surface, and has a good approximation of the euclidean distance, its differentiable property make it the most suitable primitive for a simple to define \acrshort{sdf}.
 For true high fidelity collision hulls other more complex \acrshort{sdf} construction methods are advised.
 \begin{figure}
