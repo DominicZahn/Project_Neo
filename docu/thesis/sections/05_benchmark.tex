@@ -6,7 +6,6 @@ To overcome this issue we are proposing the following test and benchmark setup.
 First we are identifying required properties of such a setup and constructing it around those (\cref{sec:eval:setup}).
 During this process we develop a method to select uniformly spaced starting positions.
 A spread of suitable launch velocities is implicitly calculated to avoid oversaturated focus points (\cref{sec:eval:algo}).
-\\
 The resulting method is than used to benchmark the \textit{Neo} method from \cref{sec:neo} and measure a success rate for the defined setup (\cref{sec:eval:algo}).
 From the information gathered in this tests we identify limitations for our robot motion generator setup.
 Additionally, we are able to extract four motion classes that are mainly generated to avoid approaching objects (\cref{sec:eval:app:motionClasses}).
@@ -31,7 +30,7 @@ First we are deriving the necessary properties of a suitable benchmark setup.
 While Hupplers characteristics are formulated for computer systems, we can use them to identify properties for our benchmark.
 \\
 A \textit{relevant} benchmark for motion generation of collision avoidance should represent an amount of successfully avoided objects, as this is "something important" to the user \cite{huppler_2009}.
-One of the common metrics in this field is success rate \cite{yang_2026,zhang_2026}.
+One of the common metrics in this field is a success rate \cite{yang_2026,zhang_2026}.
 \\
 To produce a success rate that truthfully reflects the strength and weaknesses of the motion generator for a specific robot a \textit{verifiable} setup is required.
 In our context, \textit{verifiable} boils down to a testing method, which tests a range of collision avoidance scenarios, where the object approaches the robot from vastly different angles and covers various impact locations.
@@ -132,19 +131,6 @@ For low sample sizes, those methods show overpowering noise and therefore are no
 This can be seen in \cref{fig:eval:sampling:compare:rejection:low,fig:eval:sampling:compare:rejection:high} were, we display the uniformity of gradient rejection sampling for $10$ and $10^3$ samples.
 We can see the noise vanishing for high sample sizes, while dominating the resulting uniformity in \cref{fig:eval:sampling:compare:rejection:low}.
 In comparison sampling with Fibonacci lattices on a unit sphere and than transforming to an ellipsoid, achieves good results for low sample sizes, while introducing non uniformity for high samples (\cref{fig:eval:sampling:compare:fibonacci:low,fig:eval:sampling:compare:fibonacci:high}).
-% To quantify uniformity we used the in Marples et al. 2024 \cite{marples_2024} defined points per segment metric.
-% \todo[inline]{describe area weighted \acrshort{rsd}}
-%
-% \begin{figure}
-%   \centering
-%   \includegraphics[width=0.4\textwidth]{figures/05_benchmark/marples/segments.pdf}
-%   \caption{
-%   This figure from Marples et al. 2024 \cite{marples_2024} displays their segment definition for setting a quantifiable uniformity metric.
-% }
-%   \label{fig:eval:sampling:uniformitySegments}
-% \end{figure}
-% Segments are defined like shown in \cref{fig:eval:sampling:uniformitySegments}, which was taken from Marples et al. 2024 \cite{marples_2024}.
-% For the comparison and noise analysis in \cref{fig:eval:sampling:compare} we used $\Delta  \theta = \SI{1}{\deg}$ and $\Delta  \Phi = \SI{1}{\deg}$.
 \par
 We propose a combination of Fibonacci Lattices \cite{gonzalez_2010} stratified by a repellent potential, similar to an electrostatic potential \cite{thomson_1904}, to achieve a uniform sampling technique, that is also valid for small sample sizes.
 First our sampling places points on a sphere with the Fibonacci lattice strategy, which is described in \cref{sec:eval:sampling:fibonacci}.
@@ -201,7 +187,7 @@ In order to produce a reproducible sampling, the optimization algorithm has a fi
 NLopt \cite{NLopt}, with its implementation of the \acrshort{slsqp} \cite{kraft_1994} solver, was chosen for solving \cref{eq:eval:sampling:thomson}.
 
 \paragraph{Resulting Sampling Algorithm} \label{sec:eval:sampling:algo}
-We proposed an ellipsoid sampling algorithm to produces a uniform spread of points $\bm p_{i,\mathcal I}$ across the chosen impact ellipsoid surface $\mathcal I$.
+We proposed an ellipsoid sampling algorithm to produce a uniform spread of points $\bm p_{i,\mathcal I}$ across the chosen impact ellipsoid surface $\mathcal I$.
 \\
 \begin{figure}
   \centering
@@ -230,11 +216,11 @@ We proposed an ellipsoid sampling algorithm to produces a uniform spread of poin
   }
   \label{fig:eval:sampling:overview}
 \end{figure}
-The algorithm starts of by sampling a unit sphere by utilizing Fibonacci lattices \cite{gonzalez_2010} (\cref{fig:eval:sampling:overview:fibonacci}).
+The algorithm starts of by sampling a unit sphere, utilizing Fibonacci lattices \cite{gonzalez_2010} (\cref{fig:eval:sampling:overview:fibonacci}).
 Afterwards we transform the underlying sphere and sampled points to an ellipsoid (\cref{fig:eval:sampling:overview:transform}).
 \\
 To reinstate the introduced uniformity, we optimize the inter-point distance (\cref{fig:eval:sampling:overview:thomson}).
-This last step is analog to solving the Thomson problem \cite{thomson_1904}, with a formulation like the one mentioned in Dolan et al. 2004 \cite{dolan_2004}.
+This last step is to the electrostatic potential optimization in Dolan et al. 2004 \cite{dolan_2004}.
 We extended Dolans optimization with an ellipsoid constraint and cut-off limitations $\overline z$ and $\underline z$.
 The full optimization can be found in \cref{eq:eval:sampling:thomson}.
 For the implementation NLopt \cite{NLopt}, with its implementation of the \acrshort{slsqp} \cite{kraft_1994} solver, was chosen.
@@ -283,7 +269,7 @@ We cut the surface on the top and bottom to primarily test for horizontally appr
 \par
 From the sampled impact locations we are able to derive velocities $\bm v$ and $\bm p_{i,0}$.
 In \cref{fig:eval:algoStructure:impactArea} object start positions $\bm p_{i,0}$ are marked as blue points.
-The distance $d$ between impact location $\bm p_{i,\mathcal I}$ and $\bm p_{i,0}$ (blue points in \cref{fig:eval:algoStructure:impactArea}) is set by the user to control the trajectory.
+The distance $d$ between impact location $\bm p_{i,\mathcal I}$ and $\bm p_{i,0}$ (blue points in \cref{fig:eval:algoStructure:impactArea}) are set by the user to control the trajectory.
 % start position p_0 based on d
 Velocities are in the direction of surface normals $\bm n_i$.
 % velocity magnitude based on d
@@ -329,13 +315,13 @@ However, this would also include the errors of the chosen whole-body controller 
     \label{fig:eval:results:convTop}
   \end{subfigure}
   \hfill
-  \begin{subfigure}[b]{0.45\textwidth}
+  \begin{subfigure}[b]{0.5\textwidth}
     \includegraphics[width=\textwidth]{figures/05_benchmark/ZZ_results/conv/iso.pdf}
     \caption{Isometric View}
     \label{fig:eval:results:convIso}
   \end{subfigure}
-  \vfill
-  % \hfill
+  \vspace{1cm}
+  \\
   \begin{subfigure}[b]{0.45\textwidth}
     \includegraphics[width=\textwidth]{figures/05_benchmark/ZZ_results/conv/front.pdf}
     \caption{Front View (YZ)}
@@ -347,7 +333,11 @@ However, this would also include the errors of the chosen whole-body controller 
     \caption{Side View (XZ)}
     \label{fig:eval:results:convSide}
   \end{subfigure}
-  \caption{orange: no convergence, gray lines are not converged runs}
+  \caption{
+    The figure gives and overview over all runs of the benchmark.
+    Each point is either colored orange, for a failed run or green, when an evasion motion was found by the tested controller.
+    Gray lines visualize the trajectory of failed runs with red markers on the impact locations.
+  }
   \label{fig:eval:results:conv}
 \end{figure}
 
@@ -360,7 +350,7 @@ Overall, \textit{Neo} achieved an 85.0\% (425) success rate.
 % distance figure
 \begin{figure}
   \centering
-  \includegraphics[width=0.7\textwidth]{figures/05_benchmark/ZZ_results/plots/distance.pdf}
+  \includegraphics[width=0.8\textwidth]{figures/05_benchmark/ZZ_results/plots/distance.pdf}
   \caption{Distance of traveling object throughout the evasion motions over all successfully evaded object trajectories, with the minimal distance being clearly above the safety distance to the collision hull}
   \label{fig:eval:results:distance}
 \end{figure}
@@ -382,7 +372,7 @@ Before we take a closer look at the non-converged cases, we visualize in \cref{f
 \Cref{fig:eval:results:distance} displays the sequence of distances for every individual successful object trajectory.
 For better visualization, a convex hull around all sequences is drawn.
 Most of the generated motions come closest to the robot around the middle of the trajectory.
-We also view the safety distance $d_\text{safe}$ in the form of a blue limit.
+We also draw the safety distance $d_\text{safe}$ in the form of a blue limit.
 As is typical for optimal control, the solutions found run the robot as close as allowed to the limitations, sometimes even going down to the minimal allowed distance.
 \\
 Another interesting insight is that for a minority of trajectories the robot is closest to the object before or after the mid time.
@@ -407,7 +397,7 @@ While hips and knees seem to be sufficiently powered, especially the ankle torqu
 A likely explanation lies in the general strategy we employ.
 Most collision avoidance work on humanoids like \cite{yang_2026,kohlbrenner_2026} allows multiple capture steps.
 Therefore, the robot does not need to apply high torques on its ankle as it steps away from the approaching object.
-Our strategy, however, keeps the robot in a bipedal stance in order to avoid risking collisions with the environment, particularly other platforms possibly roaming the floor, requesting higher ankle and knee torques.
+Our strategy, however, keeps the robot in a bipedal stance in order to avoid risking collisions with the environment, requesting higher ankle and knee torques.
 \\
 Another interesting point is the usage of high torque and range of motion usage in the torso joint.
 It was found that some of the explored motions, especially for steep or sideways approaching objects, were solved by aggressively moving the torso around the object to minimize the amount of time outside the default pose.
@@ -469,5 +459,5 @@ On the flip side, \textit{Neo} managed to find four major motion classes to evad
 The motion generator managed to explore these through optimization instead of using predefined motion primitives.
 It especially rediscovered our previous bullet-dodge evasion maneuver, which we manually formulated in \cref{eq:morpheus:constraints}.
 This shows that the backwards lean over motion can not only be employed to amaze in theaters full of actions fans, but also serve as valid strategy to evade approaching objects.
-The classic and inverse neo moves however, force the robotics hardware towards its limits and balancing on the edge of stability.
+The classic and inverse neo moves however, force the robotics hardware towards its limits, balancing on the edge of stability.
 
