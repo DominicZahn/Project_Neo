@@ -1,69 +1,71 @@
 \section{Discussion} \label{sec:discussion}
-\textit{Morpheus}' goal was to achieve stable motion synthesize on the H1-2 platform, outlining the main formulation and objective functions.
- \Cref{fig:morpheus:results:banner} and \cref{fig:morpheus:results:graphs} show the motion generators ability for stable motion synthesize on the H1-2 platform, by successfully finding torque trajectories to execute the bullet-dodge move from the movie "The Matrix".
-The torque profile additionally shows that the motion generator explores the capabilities of the hardware by driving the joints to their limits, especially in the ankle area.
-From further research we found, that Unitree inherently modelled its H1-2 after the average human body.
+\textit{Morpheus}' goal was to achieve stable motion synthesis on the H1-2 platform, outlining the main formulation and objective functions.
+ \Cref{fig:morpheus:results:banner} and \cref{fig:morpheus:results:graphs} show the motion generator's ability to synthesize stable motion on the H1-2 platform by successfully finding torque trajectories to execute the bullet-dodge move from the movie "The Matrix".
+The torque profile also shows that the motion generator explores the hardware's capabilities by driving the joints to their limits, especially in the ankle area.
+From further research, we found that Unitree inherently modeled its H1-2 after the average human body.
 This philosophy does not only have advantages.
-While it is easier to therefore transfer human motions to the robot, it still holds the same limitations.
-Its electric motors can not produce the same torque peaks as a human muscle does.
-An example are the knee joints, which for a human are able to generate around $\SI{230}{\N\m}$ in orthogonal joint position, while the H1-2 is limited to $\SI{130}{\N\m}$.
+While it is easier to transfer human motions to the robot, it still holds the same limitations.
+Its electric motors cannot produce the same torque peaks as human muscles do.
+For example, the knee joints can generate around $\SI{230}{\N\m}$ in orthogonal joint position, while the H1-2 is limited to $\SI{130}{\N\m}$.
 \\
-Another limitation for bipedal dynamic motions are the short feet and the ankle placed at the far end of it.
-Other more statically focused robots like Talos from PAL-Robotics or the H1-1 variant use feet, which resamble a T-shape.
-As a result such humanoids extend their \acrshort{pos} to the back, what increases the allowed area for the \acrshort{zmp}.
-The by \textit{Morpheus} generated bullet-dodge motion would benefit from such a larger symmetrical \acrshort{pos}.
+Another limitation for bipedal dynamic motions is the short feet and the ankle placed at the far end.
+Other, more statically focused robots like Talos from PAL-Robotics or the H1-1 variant use feet that resemble a T-shape.
+As a result, such humanoids extend their \acrshort{pos} backward, increasing the allowed area for the \acrshort{zmp}.
+The \textit{Morpheus}-generated bullet-dodge motion would benefit from such a larger symmetrical \acrshort{pos}.
+An alternative solution to increase the effective \acrshort{pos} in sagittal direction is a different stance.
+This could, however, result in worse stability in other directions.
 \\
 The experiments with \textit{Morpheus} also made a problem with our stability objective function \cref{eq:morpheus:constraints:stability} visible.
-Through our experiments with the bullet-dodge motion it showed, that forcing the \acrshort{zmp} into the middle of the \acrshort{pos} hinders the motion generator to find highly dynamic motions, that push the edge of stability.
-Even though a centered \acrshort{zmp} creates motions, that are more stable against perturbations, it limits our \textit{Morpheus} approach to pushing the head lower than $\SI{0.5}{\m}$ from its initial pose.
-A much more suitable solution is to not optimize for stability, but define a limit at which the robot is considered unstable.
-As a result we left the stability objective out for successor \textit{Neo} and produced a deep squat.
+The bullet-dodge motion showed that forcing the \acrshort{zmp} into the middle of the \acrshort{pos} hinders the motion generator from finding highly dynamic motions that push the edge of stability.
+Although a centered \acrshort{zmp} creates motions that are more stable against perturbations, it limits our \textit{Morpheus} approach from pushing the head lower than $\SI{0.5}{\m}$ from its initial pose.
+A much more suitable solution is not to optimize for stability, but to define a limit at which the robot is considered unstable.
+As a result, we left the stability objective out for successor \textit{Neo} and produced a deeper squat.
 \par
-\textit{Neo} lifts the motion specific head constraint, as well as the lean objective functions.
-When comparing the results with the ones from \textit{Morpheus}, we find a much higher usage of joint torques in knee and ankle.
-However, the motion is also dodging the object through out the full motion instead for solely setting end constraints.
-The combined evasion recovery motion is also kept mostly upright, by the inclusion of the pose objective.
-While the torque profiles still show some momentum gain at the start it is much less of a problem compared to the previous bullet-dodge.
-As we can already see there is a disadvantage to this.
-The pose objective function not only penalizes parking the robot in an optimium, but also finding more momentum, or energy efficient moves during the evasion process.
-Though the head targeted object is avoided by fully squatting downwards, which requires high torques in the ankles and knees.
-For a certain height this might be a good strategy, but as we can see in the in-depth benchmark it hinders the motion synthesizer in finding leaned forward solutions.
+\textit{Neo} lifts the motion-specific head constraint and the lean objective functions.
+When comparing the results with those from \textit{Morpheus}, we find much higher usage of joint torques in the knee and ankle.
+However, the motion also dodges the object throughout the full motion instead of solely setting end constraints.
+The combined evasion-recovery motion is also kept mostly upright by including the pose objective.
+While the torque profiles still show some momentum gain at the start, it is much less of a problem compared to the previous bullet-dodge.
+As we can already see, there is a disadvantage to this.
+The pose objective function not only penalizes parking the robot in an optimum, but also finding more momentum- or energy-efficient moves during the evasion process.
+Though the head-targeted object is avoided by fully squatting downwards, which requires high torques in the ankles and knees.
+For a certain height, this might be a good strategy, but as we can see in the in-depth benchmark, it hinders the motion synthesizer in finding leaned-forward solutions.
 \\
-Another indication for penalized lean forward motions is, that only lean backwards motions are found.
-Even for objects, which are approaching from the behind the robot a leaned back move (reverse neo) is generated.
-The from \textit{Morpheus} generated motion shows that forwarded leaned poses are \acrshort{zmp} position optimal and can lead to dynamically stable motions.
-In conclusion this specific motion must be penalized by the joint objective term we added for \textit{Neo}.
+Another indication of penalized lean-forward motions is that only lean-backward motions are found.
+Even for objects that are approaching from behind the robot, a leaned-back move (reverse neo) is generated.
+The motion generated by \textit{Morpheus} shows that forward-leaning poses are \acrshort{zmp} position optimal and can lead to dynamically stable motions.
+In conclusion, this specific motion must be penalized by the joint objective term we added for \textit{Neo}.
 \\
 The global success rate and the object trajectories of the failed scenarios tell the same story.
-Mostly objects from the back with a low height or downwards angle are having convergence issues.
-These are all situations, where large hip joint angles are required.
-Another possible reason could be the torque limitation of the robot as this poses also demand high torques.
-The results of our benchmark also show, that the solutions utilize the full ability of the robot in most joints.
-Ankles and knees are for going up to the limits for nearly all the trajectories, which also points into the direction of possible hardware limitations.
+Mostly, objects from the back with a low height or downward angle have convergence issues.
+These are all situations where large hip joint angles are required.
+Another possible reason could be the robot's torque limitation, as these motions demands high torques over a long time period.
+On the upside the results of our benchmark show that the solutions utilize the full ability of the robot in most joints.
+Ankles and knees reach the limits for nearly all trajectories, which also points to possible hardware limitations.
 \par
-\Cref{fig:eval:results:distance} demonstrates the correct estimation of robot to object distance via the \acrshort{sdf}-based collision hull and that the object is closing in as much as it is allowed to.
-Despite our dodge constraint \cref{eq:neo:constraints:dodge} only being enforced on the $90$ shooting nodes over the $\SI{2.5}{\s}$ no trajectory was found, that created a distance, which undergoes the safety distance.
-In a real or simulation application a grid this thin would probably be enough to detect collisions.
+\Cref{fig:eval:results:distance} demonstrates the correct estimation of robot-to-object distance via the \acrshort{sdf}-based collision hull and that the object is closing in as much as allowed.
+Although our dodge constraint \cref{eq:neo:constraints:dodge} is enforced only on the $90$ shooting nodes over the $\SI{2.5}{\s}$, no trajectory was found that violated the safety distance.
+In a real or simulation application, a grid this thin would probably be enough to detect collisions.
 \par
-The overarching benchmark is also found to have a \textit{verifiable} success rate that has \textit{repeatable} test runs, which are also \textit{relevant} for \textit{economical} sample sizes and rates \textit{fair} for vastly different methods.
+The overarching benchmark is also found to have a \textit{verifiable} success rate with \textit{repeatable} test runs, which are also \textit{relevant} for \textit{economical} sample sizes and \textit{fair} rates across vastly different methods.
 \\
-\Cref{fig:eval:sampling:overview} and \cref{fig:eval:sampling:compare} visualize the \textit{fairness} of the success rate in form of uniformly spread impact locations.
-This spread allows the benchmark to cover the impact volume equally and result in a success rate, where every sample has the approximately same weight.
-However, a potentially crocked sampling spread can be reached by an extremely low sample size with a flat impact surface in the $xy$-plane.
-The root cause is the euclidean distance, which is substantially shorter than the surface distance for samples at the sharper edge of the triaxial ellipsoid.
-To achieve such distance calculations more advanced methods \cite{karney_2026} would be required.
-Another shortcoming is the currently employed solver.
-\acrshort{slsqp} is sufficient for small sample sizes under $10^4$, for larger samples a different one like \acrshort{ipopt} would be required.
+\Cref{fig:eval:sampling:overview} and \cref{fig:eval:sampling:compare} visualize the \textit{fairness} of the success rate in the form of uniformly spread impact locations.
+This spread allows the benchmark to cover the impact volume equally and results in a success rate where every sample has approximately the same weight.
+However, a potentially skewed sampling spread can be achieved with an extremely low sample size and a flat impact surface in the $xy$-plane.
+The root cause is the Euclidean distance, which is substantially shorter than the surface distance for samples at the sharper edge of the triaxial ellipsoid.
+To compute these distances, more advanced methods \cite{karney_2026} would be required.
+Another shortcoming is the solver currently employed.
+\acrshort{slsqp} is sufficient for small sample sizes under $10^3$, for larger samples a different one like \acrshort{ipopt} would be required.
 \\
-Through out the whole benchmarking process in \cref{sec:eval:algo} the only point where randomness could come in is during the optimization of the inter-point distance.
-As these can be seeded a full reproducible algorithm was defined.
+Throughout the benchmarking process in \cref{sec:eval:algo}, the only point where randomness could come in is during the optimization of the inter-point distance.
+Since these can be seeded, a fully reproducible algorithm was defined.
 \\
-Even though \cref{sec:eval:app} employs the benchmark method to solely the path planning component of the collision avoidance problem, it is also an option to evaluate a fully closed pipeline like \cite{kohlbrenner_2026}.
-Here a sufficient simulation, that was not the training ground for any of the controllers, has to be selected.
-This results in an evaluation of the complete system, which also includes errors form the detection tracking as well as motion execution system.
-To avoid these we benchmarked the isolated path planning component.
-A drawback of the removal of the input and output systems is, that the path planning algorithm allows decides if a sufficient solution was found.
+Even though \cref{sec:eval:app} employs the benchmark method solely for the path-planning component of the collision-avoidance problem, it is also an option to evaluate a fully closed pipeline like \cite{kohlbrenner_2026}.
+Here, a sufficient simulation that was not used as the training ground for any of the controllers has to be selected.
+This results in an evaluation of the complete system, which also includes errors from detection, tracking, and the motion execution system.
+To avoid this, we benchmarked the isolated path-planning component.
+A drawback of removing the input and output systems is that the path-planning algorithm decides whether a sufficient solution was found.
 This could be extended by introducing an independent stability check.
-However, as there is no ground truth stability criteria, this will screw the test towards specific methods.
+However, as there is no ground-truth stability criterion, this will skew the test towards specific methods.
 
 
