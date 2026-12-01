@@ -6,7 +6,7 @@ Through out each subject we will recommend suitable literature for in-depth rese
 We start of by going right into rigid body dynamics.
 
 \subsection{Rigid Body Dynamics} \label{sec:fundamentals:rbd}
-The following equations are taken from Featherstones 2008 "Rigid Body Dynamics Algorithms" Book.
+The following equations are taken from Featherstones 2008 "Rigid Body Dynamics Algorithms" Book \cite{featherstone_2008}.
 These are also the fundamentals for the algorithms implemented in for example Pinocchio \cite{pinocchioweb,carpentier2019pinocchio} and \acrfull{rbdl} \cite{Felis2016}.
 \\
 In its book Featherstone describes rigid body systems as collection of bodies connected by joints.
@@ -27,45 +27,32 @@ The whole rigid body system may also stand under the influence of various forces
   \end{subfigure}
   \caption{
     We lend this figure from Featherstone \cite{featherstone_2008}.
-    (a) shows a single rigid body $B$ under the influence of a $\bm f$.
+    (a) shows a single rigid body $B$ under the influence of a force $\bm f$.
     The produced acceleration is denoted as $\bm a$.
     On the right (b) shows an articulated body consisting of two bodies $B$ and $B'$.
-    The joint between both hinders the acceleration of $B$.
+    $B$ and $B'$ are connected by a joint, which constitute a mechanical constraint.
   }
   \label{fig:rbd:featherstone:rbd:bodies}
 \end{figure}
 An exemplary system build from multiple bodies and joints is shown in \cref{fig:rbd:featherstone:rbd:bodies:articulated}.
 The figure shows body $B$, which influenced by the force $\bm f$ and constrained through the joint towards $B'$.
-We can describe the context between force and motion of a rigid body with the equations of motions.
+We can describe the relationship between force and motion of a rigid body with the equations of motions.
 
-\paragraph{Equations of Motions}
-When a single rigid body $B$ is experiencing the force $\bm f$ its motion is described by
-\begin{equation}
-    \bm f = M \bm a + \bm p \label{eq:rbd:motionEq:rigid},
-\end{equation}
-where the inertia $M$ and bias force $\bm p$ are characteristics of the body and $\bm a$ the resulting acceleration.
-For an articulated body, like the one shown in \cref{fig:rbd:featherstone:rbd:bodies:articulated} of multiple rigid bodies the equation is analogue to the one of a single body:
-\begin{equation}
-    \bm f = M^A \bm a + \bm p^A \label{eq:rbd:motionEq:articulated}
-\end{equation}
-The difference lies only in the inertia $I^A$ and bias force $\bm p^A$, which now also includes the ones from $B'$.
-Through reformulation towards the use of generalized forces $\bm \tau$, as well as adding joint angle dependency, we specialize \cref{eq:rbd:motionEq:articulated} to the classical formulation of the equation of motions:
+\paragraph{Equations of Motion}
+The Equation of Motion can be derived from the Newton-Euler equations and than elimination of constraint forces using different methods.
+As we are solely using the Equation of Motion on a high-level we skip that part and directly present it:
 \begin{equation}
   \bm \tau = M(\bm q)\bm{\ddot q}+C(\bm q, \bm{\dot q}) \label{eq:rbd:motionEq:general}
 \end{equation}
-In \cref{eq:rbd:motionEq:general} $\bm q$ represents the joint angles, with joint velocities $\bm{\dot q}$ and accelerations $\bm{\ddot q}$.
+In \cref{eq:rbd:motionEq:general} $\bm q$ represents the generalized coordinates, with joint velocities $\bm{\dot q}$ and accelerations $\bm{\ddot q}$.
 $M(\bm q)$ denotes the generalized inertia matrix of the articulated body system.
 As the relative positioning of the rigid bodies towards each other changes, the overall inertia of the system has to depend on the joint angle $\bm q$ as well.
-The generalized bias force is renamed to $C(\bm q, \bm{\dot q})$, in order to better fit its representation for Coriolis, centrifugal forces, gravity, and any other forces acting on the system that are accounted by the generalized force vector $\bm \tau$.
-Because of that the generalized bias force is also a function of the joint angles $\bm q$ and velocities $\bm{\dot q}$.
-\\
-This results in \cref{eq:rbd:motionEq:general} being constructed from the variables $\bm q$ and $\bm \tau$, as well as the coefficients $M$ and $C$.
+The vecotr of generalized Coriolis, centrifugal and gravitational forces is called $C(\bm q, \bm{\dot q})$, while the generalized force vector is $\bm \tau$.
 
 \paragraph{Forward Dynamics and Inverse Dynamics}
-Based on the previously formulated generalized equation of motion (\cref{eq:rbd:motionEq:general}) we are able to calculate either the generalized forces $\bm \tau$ or joint velocities $\bm{\dot q}$.
-As those describe the dynamics of our system, it is either called forward or inverse dynamics.
-Inverse dynamics calculates the resulting generalized forces from joint angles, velocities and accelerations, it can be solved with the \acrfull{rnea}.
-To find the produced joint accelerations, for an articulated body with $\bm \tau$ the problem of forward dynamics has to be solved.
+Based on the previously formulated generalized equation of motion (\cref{eq:rbd:motionEq:general}) we are able to calculate either the generalized forces $\bm \tau$ or joint accelerations $\bm{\ddot q}$.
+Inverse dynamics calculates the resulting generalized forces from joint angles, velocities and accelerations, it can be solved with the \acrfull{rnea} \cite{luh_1980}.
+To find the produced joint accelerations, for an articulated multibody system subject to with $\bm \tau$ the problem of forward dynamics has to be solved.
 \par
 \begin{figure}
   \centering
@@ -85,7 +72,7 @@ To find the produced joint accelerations, for an articulated body with $\bm \tau
 \end{figure}
 However in forward dynamics not only joint accelerations, but also joint constraint forces, like for example ground reaction forces, are unknown.
 As a result we are using propagation methods to calculate coefficients locally and propagate them to their neighbors.
-The fastest method is the \acrfull{aba}, with a complexity of $O(n_B)$ if $n_B$ is the amount of bodies in the kinematic tree.
+The fastest method is the \acrfull{aba}, with a complexity of $O(n_B)$ if $n_B$ is the number of bodies in the kinematic tree.
 \\
 The algorithm is split into three passes to calculate:
 \begin{enumerate}
@@ -95,35 +82,26 @@ The algorithm is split into three passes to calculate:
 \end{enumerate}
 During the first pass we start from the root of the kinematic tree and move towards the leafs.
 It calculates the local velocities and bias forces for each body $B_i$.
-The next pass computes inwards the in \cref{fig:rbd:featherstone:rbd:aba} shown articulated bodies $A_i$ inertia and bias forces.
+The next pass computes inwards the in \cref{fig:rbd:featherstone:rbd:aba} shown articulated multibody system $A_i$ inertia and bias forces.
 In a final pass the algorithm moves outwards, building on top of the previously calculated elements to find the accelerations at each body $B_i$.
 \\
 For a detailed rundown of the algorithm and its equations we recommend chapter 7.3 in Featherstones book.
-%
-% \begin{figure}
-%   \centering
-%   \includegraphics[width=0.6\textwidth]{figures/02_fundamentals/featherstone/rnea.pdf}
-%   \caption{
-%     TODO \acrshort{rnea}
-%   }
-%   \label{fig:rbd:featherstone:rbd:rnea}
-% \end{figure}
-%
+
 \subsection{Contact Formulation} \label{sec:fundamentals:contacts}
 Contact Formulations are an important part in robotics and can be modelled in different forms.
 Soft contacts handle connections as a spring-damper system between for example feet and ground.
-Another common solution are rigid contacts, where bodies are connected rigidly, allowing for no movement \footnote{Here we ignore voluntary constraint violations like the Baumgarte Stabilization method \cite{flores_2010}, which would result in miner allowed accelerations between the contact bodies.}.
+Another common solution are rigid contacts, where bodies are connected rigidly, allowing for no movement \footnote{Here we ignore voluntary constraint violations like the Baumgarte Stabilization method \cite{flores_2010}, which would result in minor allowed accelerations between the contact bodies.}.
 \\
 As our overarching application is a humanoid, that performs dynamic high force inducing motions, we opt for rigid contacts.
 The inclusion of stepping, would than lead us to a multi-phase formulation.
 However, as we are planning to keep the robot in a bipedal stance, this is not the case and we are able to stick with a single phase.
-Hence, this decision the following will stick to rigid contacts, that can be formulated as constrained equations of motion.
+For the reminder of this thesis we will stick with rigid contacts, which can be formulated by constrained equations of motions.
 
 \paragraph{Constrained Dynamics}
 The following equations and methods can be found in \cite{carpentier_2021}, which describes the algorithms used to handle constrained dynamics in the rigid body dynamics library Pinocchio \cite{pinocchioweb}.
 \\
 Carpentier et al. states that the constrained equations of motion follow the least-action, or Maupertuis principle.
-It declares, that the acceleration of the system $\bm{\ddot q}$ should be as close as possible to the free-falling case $\bm{\ddot q}_\text{free}$ \cite{carpentier_2021} in terms of the kinematic metric.
+It declares, that the acceleration of the system $\bm{\ddot q}$ should be as close as possible to the free-falling case $\bm{\ddot q}_\text{free}$ \cite{carpentier_2021} in terms of a kinematic metric.
 As a consequence the principle can be written as following optimization problem: 
 \begin{subequations}
   \label{eq:consDyn:default}
@@ -136,7 +114,7 @@ The kinematic metric used by Carpentier et al. is a norm with respect to the mas
 \Cref{eq:consDyn:default:cons} shows the implicit constraint function $f_C$, which forces for example a foot to stay at a specific ground position.
 We derive the constraint \cref{eq:consDyn:default:cons} two times, which introduces the Jacobian $J_{f_c}$ and its derivative, to form:
 \begin{equation}
-  J_{f_c}(\bm{q})\,\bm{\dot q} + \underbrace{\dot{J}_{f_c}(\bm{q},\bm{\dot q})\,\bm{\dot q}}_{\gamma_{f_c}(\bm{q},\bm{\dot q})} = 0
+  J_{f_c}(\bm{q})\,\bm{\ddot q} + \underbrace{\dot{J}_{f_c}(\bm{q},\bm{\dot q})\,\bm{\dot q}}_{\gamma_{f_c}(\bm{q},\bm{\dot q})} = 0
   \label{eq:consDyn:default:jacobian}
 \end{equation}
 The second term $\gamma_{f_c}(\bm{q},\bm{\dot q})$ can be understood as acceleration drift.
@@ -218,14 +196,14 @@ At first the definition of a stable motion seems as simple as, "do not tip over"
 \begin{figure}[h]
   \centering
   \includegraphics[width=0.3\textwidth]{figures/02_fundamentals/bioInspired/dynPoints.pdf}
-  \caption{Multiple different stability criteria, which are sketched out for an exemplary human working motion \cite{sharbafi_2017}.}
+  \caption{Different points used to formulate stability criteria and controls. They are sketched out for an exemplary human walking motion \cite{sharbafi_2017}.}
   \label{fig:dynStab:points}
 \end{figure}
-The most intuitive and simplest solution is the ground projected \acrfull{com} (GCoM).
+The most intuitive and simplest solution is the \acrfull{gcom}.
 As visualized in \cref{fig:dynStab:points} it is a direct orthogonal projection of the \acrshort{com} onto the ground.
-Is it inside the region of support or also called \acrfull{pos}, the pose is considered statically stable.
-However as the name already suggests, this solely works for static poses.
-During for example walking motions the GCoM regularly leaves the \acrshort{pos}, while the humanoid moves in a stable manner.
+If it is inside the region of support or also called \acrfull{pos}, the pose is considered statically stable.
+However as the name already suggests, this solely works for static equilibrium.
+During for example walking motions the \acrshort{gcom} regularly leaves the \acrshort{pos}, while the humanoid moves in a stable manner.
 \par
 This is were dynamic stability comes into play.
 Therefore we shift our focus to dynamic properties of the walking motions.
@@ -234,22 +212,36 @@ They also go into more detail, how each point is computed and can be used to rea
 In this section we are presenting only a selection.
 \\
 Let us think about an example situations, where a human is pushed from a bipedal stance.
-The immediate reactions will most of the time be a step to stop the momentum and come to a hold.
-The exact point at which the person places their foot can be described by the \acrfull{cp} \cite{pratt_2006}.
-To compute it we model the human as a linear inverted pendulum and solve the associated differential equation.
-For a \acrshort{cp} inside the \acrshort{pos} there is no need to take a step, so the robot or human is considered stable.
+The immediate reactions will most of the time be a step that brings the body to a complete stop.
+An approximate point at which the person has to place their foot can be described by the calculation of the \acrfull{cp} \cite{pratt_2006}.
+To compute it we model the human as a \acrfull{lip} and use the equations of motions to derive the "Linear Inverted Pendulum Orbital Energy" \cite{kajita_1991}
+\begin{equation}
+  E_\text{LIP} = \frac 1 2 \dot x^2 - \frac{g}{2z_0}\bm x^2,
+  \label{eq:dynStab:cp:E}
+\end{equation}
+where $x$ is the horizontal position, $g$ the gravitational acceleration and $z_0$ the constant height.
+For an equilibrium $E_\text{LIP}=0$ the \acrshort{com} stops and comes to a rest over the foot.
+In case of lower or higher orbital energy, the \acrshort{com} either accelerates past the foot or changes direction before reaching above it.
+By usage of the saddle point of \cref{eq:dynStab:cp:E} and its stable eigenvector we land on
+\begin{equation}
+  x_\text{capture} = \dot x \sqrt{\frac{z_0}{g}}
+  \label{eq:dynStab:cp:x}
+\end{equation}
+to describe the desired foot placement for bespoken equilibrium.
+A \acrshort{cp} inside the \acrshort{pos} indicates, that there is no need to take a step, so the robot or human is considered stable.
 \\
 Another important point is the \acrfull{cop}.
 It is the point, where all of the distributed forces across the contact patch can be expressed by a single equivalent force \cite{kajita_2014}.
 In the case of nonsliding motions, level ground and no external forces, apart form ground reaction forces, it is equivalent to the \acrfull{zmp} \cite{vukobratovic_1990}.
 Despite both describe the same location ,they are computed from different sources.
-The \acrshort{cop} results from external forces, while the \acrshort{zmp} is defined by the moment $M^{gi}$, that is induced by gravity, acceleration and change of angular momentum in the segments, as well as the sum of gravity and inertia forces $R^{gi}$ at the \acrshort{com}.
+The \acrshort{cop} results from external forces, while the \acrshort{zmp} is the point on the ground for which the resultant moment of all forces is zero.
 As a result the \acrshort{zmp} is computed from the internal properties and accelerations, in contrast to the more externally focused \acrshort{cop}.
 The \acrshort{zmp} can be formulated as follows:
 \begin{equation}
   \bm p_\text{ZMP} = \frac{\bm n \times M^{gi}}{R_{gi} \cdot \bm n}
   \label{eq:dynStab:ZMP}
 \end{equation}
+$M^{gi}$ is the moment, that is induced by gravity, acceleration and change of angular momentum in the segments, while $R^{gi}$ sums up the gravity and inertia forces at the \acrshort{com}.
 Besides $R_{gi}$ and $M^{gi}$ the normal vector $\bm n$ has to be known in order to calculate the position of the \acrshort{zmp}.
 \\
 Kajita et al. list three limitations to the \acrshort{zmp}:
@@ -259,7 +251,7 @@ Kajita et al. list three limitations to the \acrshort{zmp}:
   \item additional hand contacts
 \end{itemize}
 \par
-Through out this section we gave a rough overview about some legged robots stability metrics.
+Through out this section we gave a rough overview about some important points used for dynamic stability.
 For the interested reader, we recommend "Stability and Robustness of Bipedal Walking" \cite{sharbafi_2017} as well as "Introduction to Humanoid Robotics" \cite{kajita_2014} as more indepth works in the field of walking control.
 General system stability criteria like Lyapunov Stability \cite{lyapunov_1992} were diligently left out to put focus on legged motion specific ones, like the \acrshort{zmp}.
 \par
@@ -281,17 +273,17 @@ A general non-linear optimal control problem can be formulated as follows:
     % Dynamics
     & \qquad \textbf{System Dynamics} \nonumber \\
     \textrm{s.t.} \quad & \bm{\dot x}(t) = f(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:dyn} \\
-    % Equality Constraints
-    & \qquad \textbf{Equality Constraint} \nonumber \\
-    & 0 \leq g(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:eqCons} \\
     % Inequality Constraints
     & \qquad \textbf{Inequality Constraint} \nonumber \\
-    & 0 = h(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:ineqCons}
+    & 0 \leq g(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:inEqCons} \\
+    % Equality Constraints
+    & \qquad \textbf{Equality Constraint} \nonumber \\
+    & 0 = h(\bm x(t),\bm u(t)) & \forall t \in \left[0,T_f \right] \label{eq:oc:noc:eqCons}
   \end{align}
 \end{subequations}
 The problem is defined by the dynamics $f(\bm x(t),\bm u(t))$, states $\bm x(t)$ and controls $\bm u(t)$ of the system.
 \Cref{eq:oc:noc:obj} is the objective function for which the states and controls will be optimized, this can for example be the total energy of the system.
-Additionally equality (\cref{eq:oc:noc:eqCons}) and inequality (\cref{eq:oc:noc:eqCons}) constraints are formulated.
+Additionally equality (\cref{eq:oc:noc:eqCons}) and inequality (\cref{eq:oc:noc:inEqCons}) constraints are formulated.
 Constraints are used to limit for example the previously mentioned \acrshort{zmp} to a \acrshort{pos} to ensure dynamic stability.
 \\
 To turn this into a solvable \acrfull{nlp} is described over a duration $\left[0,T_f\right]$, time, states and controls are continuous.
@@ -334,12 +326,12 @@ After applying direct multiple shooting to \cref{eq:oc:noc}, we obtain the discr
     % Continuity
     & \qquad \textbf{Continuity Constraint} \nonumber \\
     \textrm{s.t.} \quad & \bm x_{k+1} = \bm \Phi(\bm x_k, \bm u_k) & k = 0,\dots,N-1 \label{eq:oc:multiple:dyn} \\
-    % Equality Constraints
-    & \qquad \textbf{Equality Constraint} \nonumber \\
-    & 0 \leq g_k(\bm x_k,\bm u_k) & k=1,\dots,N-1 \label{eq:oc:multiple:eqCons} \\
     % Inequality Constraints
     & \qquad \textbf{Inequality Constraint} \nonumber \\
-    & 0 = h(\bm x_k,\bm u_k) & k=1,\dots,N-1. \label{eq:oc:multiple:ineqCons}
+    & 0 \leq g_k(\bm x_k,\bm u_k) & k=1,\dots,N-1 \label{eq:oc:multiple:ineqCons} \\
+    % Equality Constraints
+    & \qquad \textbf{Equality Constraint} \nonumber \\
+    & 0 = h_k(\bm x_k,\bm u_k) & k=1,\dots,N-1. \label{eq:oc:multiple:eqCons}
   \end{align}
 \end{subequations}
 Such problems are now solvable with standard \acrfull{nlp} solvers like \acrfull{ipopt} \cite{wachter_2006} or specifically catered ones, that abuse the structure of the system.
