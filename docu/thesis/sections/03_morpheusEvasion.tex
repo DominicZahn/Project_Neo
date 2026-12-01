@@ -6,7 +6,7 @@
   }
   \caption{
     The motion is generated over $T_f=\SI{1.5}{\second}$ with $N=48$ shooting nodes for a head reduction of $\Delta h=\SI{0.5}{\metre}$.
-    We visualize the every eighth state.
+    We visualize every eighth state.
     As demanded by the stability objective function the red marked \acrshort{zmp} inside the \acrshort{pos} remains mostly centered.
   }
   \label{fig:morpheus:results:banner}
@@ -17,7 +17,7 @@ An intuitive and easy solution is to move the head downwards and out of the way 
 The working title of this first generator is \textit{Morpheus} after the famous character from "The Matrix".
 Like the character in the movie, this formulation is the steppingstone for our more advanced \textit{Neo} formulation in \cref{sec:neo}.
 \par
-\textit{Morpheus} idea is to formulate a well rounded whole-body locomotion optimal control problem, that is able to reliably generate motions for the humanoid H1-2 in the context of object avoidance.
+\textit{Morpheus}' idea is to formulate a well rounded whole-body locomotion optimal control problem, that is able to reliably generate motions for the humanoid H1-2 in the context of object avoidance.
 We start of by discussing the trade-offs taken during model selection (\cref{sec:morpheus:model}) and than move towards describing the exact problem formulation in \cref{sec:morpheus:formulation}.
 There we also present the choice of states, controls, dynamics, constraints, and objective function.
 An investigation of the available hardware limits of the H1-2 rounds up the formulation.
@@ -44,7 +44,7 @@ This however would lead to complications in calculating the joint velocities as 
 Therefore, we decided to stick to euler angles for an easy to use system.
 In total our joint vector has the size of $n_q=6+n_j$.
 \\
-The goal of our motion generator is to reduce the head height while remaining in bipedal stance.
+The goal of our motion generator is to reduce the head height and lean backwards while remaining in bipedal stance.
 To achieve this, we do not need to employ joints outside the sagittal plane and can reduce the problem size therefore to seven joints: two ankle, knee, and hip joints plus the torso joint.
 
 \begin{figure}
@@ -62,7 +62,7 @@ After we finished selecting our robot model, we move to defining the optimal con
 \subsection{Optimal Control Formulation} \label{sec:morpheus:formulation}
 To achieve highly dynamic motion synthesis, we select for our controls $\bm u$ the joint torques $\bm \tau$ of the robot.
 These controls are a common choice and were for example used to generate somersault motions, like Mombaur et al. \cite{mombaur_2005} showed.
-Additionally, it gives the open-loop controller as much controller as possible and closely ties to the real robots control inputs.
+Additionally, it gives the open-loop controller as much control as possible and closely ties to the real robots control inputs.
 As a result the states $\bm x$ of our system are composed from joint positions $\bm q$ and velocities $\bm{\dot q}$, which boils done to:
 \begin{subequations}
   \label{eq:morpheus:dyn}
@@ -83,7 +83,7 @@ The following presents the full formulation of our optimal control problem:
     & \qquad \textbf{Objective Function} \nonumber \\
     \min_{\bm x(\cdot),\bm u(\cdot)} \quad
       & \int_0^{T_f} \frac 1 2 \left(\omega_s l_s(\bm x)^2 + \omega_r l_r(\bm{u})^2 \right) dt
-      + \frac 1 2 \omega_h m_h(\bm x_f)^2 \label{morpheus:constraints:obj} \\
+    + \frac 1 2 \omega_h m_h(\bm x_f)^2 \label{morpheus:constraints:obj} \\
     % Dynamics
     & \qquad \textbf{System Dynamics} \nonumber \\
     \textrm{s.t.} \quad & \bm{\dot x} =
@@ -134,7 +134,7 @@ For our humanoid collision avoidance robot the main feature is to perform a matr
 In order to avoid the head targeted approaching object we require the robot to lower its height more than $\Delta h$.
 As this is a hard limit, it is formulated as a constraint in \cref{eq:morpheus:constraints:dodge}.
 \par
-To resemble a full matrix style dodge, we would like to maximize the lean back of H1-2.
+To resemble a full matrix style dodge, we would like to maximize the lean back of the H1-2.
 Therefore, the head position $\bm p_\text{head}$ needs to be pushed into the negative $x$ direction.
 For acados to work properly we have to formulate our objective function in the following way:
 \begin{equation}
@@ -144,12 +144,12 @@ For acados to work properly we have to formulate our objective function in the f
   \label{eq:morpheus:acados:obj}
 \end{equation}
 As the reader might have noticed this forces every Lagrange or Mayer term to be defined in the range of $[0,+\inf]$.
-So therefore the intuitive solution of directly formulating the Mayer term 
+So the intuitive solution of directly formulating the Mayer term 
 \begin{equation}
   m_h(\bm x_f) = \bm{p_\text{head}}|_x
   \label{eq:morpheus:naive}
 \end{equation}
-results in a quadratic function with its optimum at $p_\text{head}|_x = 0$.
+results in a quadratic function with its optimum at $\bm p_\text{head}|_x = 0$.
 \Cref{fig:morpheus:objHead:naiv} displays $m_h(\bm x_f)^2$ and marks the values for when the head is over the front $\overline{PoS}|_x$ and back $\underline{PoS}|_x$ of the \acrshort{pos}.
 \begin{figure}
   \centering
@@ -165,7 +165,7 @@ results in a quadratic function with its optimum at $p_\text{head}|_x = 0$.
     \label{fig:morpheus:objHead:sigmoid}
   \end{subfigure}
   \caption{
-    The resulting value range are displayed for (a) the in \cref{eq:morpheus:sigmoid} and (b) \cref{eq:morpheus:sigmoid} after squaring them.
+    The resulting value range is displayed for the naive approach (a) in \cref{eq:morpheus:naive} and (b) sigmoid solution \cref{eq:morpheus:sigmoid}.
     It is easy to see, that for (a) the objective function would pull the robot into the center, while (b) emphasizes a lean over.
     For better clarity of direction the values of at the edge of the \acrshort{pos} are marked.
   }
@@ -210,7 +210,7 @@ Because we are optimizing over the full time we model it as the Lagrange objecti
 \\
 The last part of our objective function is a regularization term $l_r$.
 Like the other components it was normalized to offer a value range of $\left[0,1\right]$.
-For the regularization the individual torque limits of the joints are used $\bm \tau_\text{max}$.
+For the regularization the individual torque limits of the joints $\bm \tau_\text{max}$ are used.
 These are the same we will later use to constraint the available torque.
 \par
 As a result we are able to weigh the objective function terms in order of importance.
@@ -244,8 +244,7 @@ As Unitree provides an officially supported \verb|urdf| model, we use the joint 
 \\
 However, when taking a closer look at the torque, or as it is called in the \verb|urdf| file, \verb|effort| they used significantly reduced values, compared to their values on the official Website \cite{unitreeH1-2}.
 The intention is likely to set a safety margin for controllers and especially for learning based methods.
-As our goal is the synthesis of motions right on the edge of the hardware capabilities, we have to trust the executing \acrfull{wbc} to limit torques and protect them from overworking the motors.
-Still, we would like the motion generator to use as much of the available torque as possible, driving the robot to its limits, will not overshooting.
+As our goal is the synthesis of motions right on the edge of the hardware capabilities, we would like the motion generator to use as much of the available torque as possible, driving the robot to its limits, will not overshooting.
 The result are torque limits we directly collected from the Unitree website \cite{unitreeH1-2} with addition to some of our own analysis of the robots internals.
 \\
 \begin{table}[H]
@@ -413,7 +412,7 @@ The figure was generated by capturing every tenth frame, starting from the first
 \end{figure}
 All joint angles $\bm q_i$ as well as torques $\bm \tau_i$ are plotted with there hardware limits in \cref{fig:morpheus:results:graphs}.
 \par
-The reader will quickly notice, that, as a consequence of our contact frame definition, the left and right side trajectories for joint angles as well as torques are nearly identical.
+The reader will notice, that, as a consequence of our contact frame definition, the left and right side trajectories for joint angles as well as torques are nearly identical.
 Small divergence in torque is probably due to the piece-wise constant torque control.
 \\
 While neither the available range of motion nor the maximum torques were a limitation for the torso joint (\cref{fig:morpheus:results:graphs:torso}), a clear indication towards such constraints can be found for the ankles and hips (\cref{fig:morpheus:results:graphs:leftAnkle,fig:morpheus:results:graphs:rightAnkle,fig:morpheus:results:graphs:leftHip,fig:morpheus:results:graphs:rightHip}).
@@ -426,12 +425,12 @@ Outside this window, Hahn et al. report a torque limit of $\SI{130.3 \pm 25.5}{\
 This lowered peak torque matches the capabilities of the H1-2, for single pitch joint usage.
 It is therefore apparent, that while Unitrees H1-2 has stronger knee joints, its ankles are a weak point, especially, when it comes to motions where the feet are mostly orthogonal to the lower shank.
 The result is, that some motions, which are easy to execute for humans pose problems for the H1-2 hardware.
-In our case however is the motion mostly limited in areas where a human would also struggle to develop enough strength.
-At then end of the motion the robot is bend over backwards, generating requiring high torques, with at its joint angle limits.
+In our case the motion is mostly limited in areas where a human would also struggle to develop enough strength.
+At the end of the motion the robot is bend over backwards, requiring high torques, while near joint angle limits.
 \\
 This shows that the combination of our \textit{Morpheus} generator with the H1-2 Unitree humanoid is well suited to find human like motions.
 \par
-An indicator of the hardware limitation is the generated motion and its joint trajectories itself.
+% An indicator of the hardware limitation is the generated motion and its joint trajectories itself.
 \Cref{fig:morpheus:results:banner} shows, that the generated motion abuses the fact, that we do not set head height requirements for the time until it reaches its final pose.
 The result is a swing up move in the middle of the motion, which can be observed in the approximate time range from $\SI{0.25}{\s}$ to $\SI{1.0}{\s}$.
 Because of the regularization term $l_r$ (\cref{eq:morpheus:obj:regularization}) and torque limits (\cref{eq:morpheus:constraints:joint}) its is probably more feasible to find a solution that keeps the robot in motion and preserve momentum instead of holding constant torque on the motors for a leaned over pose.
