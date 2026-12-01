@@ -1,95 +1,92 @@
 \section{Conclusion \& Outlook} \label{sec:conclusion}
-% At the start of this thesis we identified a gap in current research for an approaching object evasion motion generator on humanoids.
-% Most of the existing results are achieved by providing an enclosed black-box approach, that reimplements already well-established components in object detection tracking and motion execution.
-% \par
-The first formulation of our motion generator was focused on producing collision avoidance motions, that keep the \acrshort{zmp} close to the center of the H1-2s \acrshort{pos}.
-Our full \textit{Morpheus} optimal control problem can be found in \cref{eq:morpheus:dyn,eq:morpheus:constraints}.
-To test the abilities of this formulation we adjust it to perform the bullet-doge motion from the movie "The Matrix", where the main character leans backwards to avoid incoming bullets.
+The first formulation of our motion generator was focused on producing collision-avoidance motions that keep the \acrshort{zmp} close to the center of the H1-2s \acrshort{pos}.
+Our full \textit{Morpheus} optimal control problem is given in \cref{eq:morpheus:dyn,eq:morpheus:constraints}.
+To test the abilities of this formulation, we adapt it to perform the bullet-dodge motion from the movie "The Matrix", where the main character leans backward to avoid incoming bullets.
 \Cref{fig:morpheus:results:banner} shows the resulting motion at every shooting node.
-From the optimized trajectories it is apparent that the found motion is limited by the maximum ankle torques.
+From the optimized trajectories, it is apparent that the found motion is limited by the maximum ankle torques.
 The mentioned torque limits, however, are already a step up from the ones provided by Unitree in their model.
-By inspection of the robotics internal hardware \cref{fig:morpheus:ankle} we found that both the pitch and roll joint are driven together.
-As our robot is modelled to solely move in the sagittal, we can allocate the peak performance of both driving motors of the pitch joint, which is almost double the torque Unitree sets as a maximum.
+By inspecting the robot's internal hardware \cref{fig:morpheus:ankle}, we found that both the pitch and roll joints are driven together.
+As our robot is modeled to move solely in the sagittal plane, we can allocate peak performance of both driving motors to the pitch joint, which is almost double the torque Unitree sets as a maximum.
 \\
-In order to create the iconic motion the head has to move downwards, during the lean back.
-Additionally, an objective function is added to force the robot in a leaned over pose.
-The last objective function was set to maximize the stability of the robot by holding the \acrshort{zmp} in the center of the \acrshort{pos}.
+To create the iconic motion, the head has to move downward during the lean-back.
+Additionally, an objective function is added to force the robot into a leaned-over pose.
+The last objective function was set to maximize the robot's stability by holding the \acrshort{zmp} at the center of the \acrshort{pos}.
 \par
-As we moved forward and introduced a more complex dodge constraint the stability objective function was replaced by a joint pose objective to hold the initial pose as long as possible.
+As we moved forward and introduced a more complex dodge constraint, the stability objective function was replaced with a joint-pose objective to hold the initial pose as long as possible.
 \textit{Neo} introduces a \acrshort{sdf}-based collision hull, merged from multiple manually fitted ellipsoids.
-The usage of ellipsoid \acrshort{sdf} functions allows us to create a skill like transition between the independent primitives.
+Using ellipsoid \acrshort{sdf} functions allows us to create a smooth transition between the independent primitives.
 The resulting distance can also be analytically evaluated and is smooth in its derivatives.
-Both are properties that synergize well with our acados and pinocchio based implementation, as both rely on automatic differentiation.
-In our example scenario of a horizontally approaching object towards the head, \textit{Neo} manged to produce a motion that uses the full capabilities of the robotic hardware, even driving the knees to its limits, during a deep squat.
+Both properties synergize well with our acados- and pinocchio-based implementation, as both rely on automatic differentiation.
+In our example scenario of a horizontally approaching object towards the head, \textit{Neo} produced a motion that uses the full capabilities of the robotic hardware, even driving the knees to their limits during a deep squat.
 \par
-To establish comparability to other collision avoidance solutions, we present a benchmark in \cref{sec:eval:setup}
-It is guided by Hupplers principles of how to build a good benchmark \cite{huppler_2009}.
-As a result it produces a meaningful success rate by assuring uniformly spread impact locations and angles.
-The in \cref{sec:eval:algo} described algorithm first selects the impact locations, through leveraging a user picked sample size and impact hull,
-Afterwards we sample them with a combination of Fibonacci lattices and inter-point optimization.
+To establish comparability to other collision avoidance solutions, we present a benchmark in \cref{sec:eval:setup}.
+It is guided by Huppler's principles for building a good benchmark \cite{huppler_2009}.
+As a result, it produces a meaningful success rate by ensuring uniformly spread impact locations and angles.
+The algorithm described in \cref{sec:eval:algo} first selects the impact locations by leveraging a user-picked sample size and impact hull, afterward, we sample them with a combination of Fibonacci lattices and inter-point optimization.
 Start positions for the objects are then chosen by projecting the uniformly spaced impact points outwards.
-As a result we achieve a benchmark that is applicable for either enclosed black-box systems or testing solely path planning algorithms.
+As a result, we achieve a benchmark applicable to either enclosed black-box systems or testing solely path-planning algorithms.
 \\
-After putting \textit{Neo} under the test of this benchmark we achieved a success rate of $85\%$ on $500$ samples targeted on the upper body and head area.
+After putting \textit{Neo} to the test with this benchmark, we achieved a success rate of $85\%$ on $500$ samples targeting the upper body and head area.
 The found motions drive the controls to their torque limits in both ankle and knee torques.
-Object trajectories that could not be evaded are likely due to the hardware and stability restriction, either of the robot or the formulation.
+Object trajectories that could not be evaded are likely due to the hardware and stability restrictions, either of the robot or the formulation.
 \par
-A problematic area seem to be objects, that approach the robot from behind, which require leaned over poses in the front or back.
-As our current solution is additionally to the torque limits also forced to keep its pose as close as possible to the initial one, we would need to adjust the objective function.
-Alternatives, would be a minimization in velocity or acceleration to keep motions smooth.
-This however could lead to solutions, where the robot is moved to completely different pose and waits there until the constraints come into effect.
-The most promising solution is a carefully weighted combination of joint pose objective and additional velocity or acceleration based terms.
+A problematic area seems to be objects that approach the robot from behind, which require leaning-over poses in the front or back.
+As our current solution is, in addition to the torque limits, also forced to keep its pose as close as possible to the initial one, we would need to adjust the objective function.
+Alternatives would be to minimize velocity or acceleration to keep motions smooth.
+This, however, could lead to solutions where the robot is moved to a completely different pose and waits there until the constraints come into effect.
+The most promising solution is a carefully weighted combination of a joint-pose objective and additional velocity- or acceleration-based terms.
 \\
-Another solution to increase the success rate we suggest an adjustment to the \acrshort{pos}.
-This can be done by either changing the feet to symmetrical T-shaped ones like the H1-1 or through a single step to the front or back.
-Both increases the size of the \acrshort{pos} in the relevant sagittal direction.
-As this could cause problems for tightly packed spaces we would need make sure that the humanoids body is not colliding with its surroundings.
-Using the same \acrshort{sdf} approach, we would be able to model the environment of the robot.
-Research like \cite{jacquet_2025} allows for approximation of real world environment by \acrshort{sdf}s.
-An additional evasion constraint could therefore serve to keep a safe distance from the robots surroundings.
+Another solution to increase the success rate is an adjustment of the \acrshort{pos}.
+This can be done either by changing the feet to symmetrical T-shaped ones like the H1-1, setting up a different initial pose or by taking a single step forward or backward.
+Both increase the size of the \acrshort{pos} in the relevant sagittal direction.
+As this could cause problems in tightly packed spaces, we would need to make sure that the humanoid's body is not colliding with its surroundings.
+Using the same \acrshort{sdf} approach, we would be able to model the robot's environment.
+Research like \cite{jacquet_2025} allows for approximation of real-world environments by \acrshort{sdf}s.
+An additional evasion constraint could therefore help keep a safe distance from the robot's surroundings.
 However, the resulting complex formulation could pose convergence problems.
-A solution are warm starts from predefined control trajectories.
-Those are typically build of motion primitives or different simpler collision avoidance methods.
-Though such warm started solver runs are biased towards the given trajectories and are not as likely as before to explore new motions.
+A solution is a warm-start from predefined control trajectories.
+These are typically built from motion primitives or other simpler collision-avoidance methods.
+However, such warm-started solver runs are biased toward the given trajectories and are less likely than before to explore new motions.
 \\
-Especially if a real time execution or general reduction of shooting nodes is planned, the dodge constraint itself needs to be moved inside the system dynamics formulation.
-This ensures, that the constraint even has to be respected during forward simulation between the shooting nodes.
-Because a more complex system dynamic formulation probably leads to convergence issues, the above applies again.
+Especially if real-time execution or a general reduction of shooting nodes is planned, the dodge constraint itself needs to be moved inside the system dynamics formulation.
+This ensures that the constraint is respected during forward simulation between the shooting nodes.
+Because a more complex system dynamics formulation probably leads to convergence issues, the above applies again.
 \par
-When it comes to the formulation of our \textit{Neo} motion generator there are even more possibilities to explore.
-We showed that the current one allows for producing feasible object avoidance motions.
+When it comes to the formulation of our \textit{Neo} motion generator, there are even more possibilities to explore.
+We showed that the current formulation allows us to produce feasible object-avoidance motions.
 But what happens if we change our formulation of dynamic stability?
 The current implementation could serve as a good test bed for developing and testing other definitions of stability.
+Simpler criteria may lead to faster and better convergence, but run a higher risk of false positives.
 \par
-Another direction for further development is the benchmark.
-With some simple adjustments the current state of the system is able to execute tests with more complex object trajectories.
-The current implementation already contains a projection step, which calculates based on the impact points the launch positions.
-Instead of linear projecting the point in the direction of the impact normal, we than align the trajectory at the middle with the impact location.
-Additionally, impact normals have to align with the trajectories tangent at the impact point.
-The launch position can than be found by backtracking the trajectory for the desired duration.
+A different direction for further development is the benchmark.
+With some simple adjustments, the current state of the system can execute tests with more complex object trajectories.
+The current implementation already includes a projection step that calculates launch positions based on impact points.
+Instead of linearly projecting the point in the direction of the impact normal, we then align the trajectory at the midpoint with the impact location.
+Additionally, impact normals must align with the trajectory tangent at the impact point.
+The launch position can then be found by backtracking the trajectory for the desired duration.
 \\
 Improvements are also possible for the success rate.
 The benchmark method has no idea or concept of the robot.
-As a result it is possible to test object trajectories, that the robot even from the standpoint of pure kinematics wont have a chance to avoid.
+As a result, it is possible to test object trajectories that the robot, even from a purely kinematic standpoint, won't have a chance to avoid.
 \par
-To close this outlook of we are taking a look at the requirements to execute this system in the real-world or a simulation.
-As we focused on the path planning component, an object detection system, as well as executing \acrshort{wbc} would be required.
+To close this outlook, we are taking a look at the requirements to execute this system in the real world or in simulation.
+As we focused on the path-planning component, an object-detection system, as well as executing \acrshort{wbc}, would be required.
 An intuitive solution would be to employ a hierarchical \acrshort{mpc} method.
-There we are able to run \textit{Neo} as a high-level motion generator that plans with a long horizon.
+There, we can run \textit{Neo} as a high-level motion generator that plans over a long horizon.
 \\
-In order for this to work it is a requirement to have a tracking algorithm, that predicts the movement of the object based on its current trajectory.
-The trajectory has to be formulated in some kind of analytical expression.
-This prediction needs to be reliable, as \textit{Neo} has to perform moves in advance to set up highly dynamic evasive motions.
+For this to work, it is necessary to have a tracking algorithm that predicts the movement of the object based on its current trajectory.
+The trajectory has to be formulated in some kind of analytical closed form expression.
+To enable \textit{Neo} to prepare highly dynamic evasive motions in advance a reliable prediction is a requirement.
 \\
-It is however unknown if the execution time of \textit{Neo} can be reduced to be suitable for such a system.
-This is also dependent of the quality of prediction.
-For well tracked objects warm starts, will be an effective tool, while differing trajectories possibly require a full rerun.
+However, it is unknown whether the execution time of \textit{Neo} can be reduced to be suitable for such a system.
+This also depends on the quality of prediction.
+For well-tracked objects, warm starts with previous solutions will be an effective tool, while differing trajectories may require a full rerun.
 \\
-To execute the motion in real-time a suitable \acrshort{wbc} with torque controls is a requirement.
-Such a controller would have to be able to follow the provided torques precisely and make adjustments to the if necessary.
+To execute the motion in real time, a suitable \acrshort{wbc} with torque control is required.
+Such a controller would need to follow the provided torques precisely and make adjustments if necessary.
 Another important point is the model quality.
-Errors in the model of the high-level controller will lead to problems in the execution by the low-level controller.
-It is therefore key to provide a model, that is as close as possible to the real robot, so that during execution there is less uncertainty and necessity for restoring stability.
+Errors in the high-level controller model will lead to problems in execution by the low-level controller.
+It is therefore key to provide a model that is as close as possible to the real robot, so that during execution there is less uncertainty and less need to restore stability.
 \\
-That an accurate assessment of the torque limits has to be done before any of the above can be executed.
-The currently employed values are well educated guesses, but might over- or underestimate the H1-2s true capabilities.
+An accurate assessment of the torque limits must be done before any of the above can be executed.
+The currently employed values are well-educated guesses, but might over- or underestimate the H1-2s' true capabilities.
